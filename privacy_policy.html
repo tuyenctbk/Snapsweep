@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - SnapSweep</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --border: #e2e8f0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .highlight {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Privacy Policy for SnapSweep</h1>
+    <div class="meta">
+      Effective Date: December 24, 2026 &bull; App ID: <code>com.soloprono.snapsweep</code>
+    </div>
+
+    <div class="highlight">
+      <strong>100% On-Device &amp; Offline:</strong> SnapSweep runs completely on your phone. It does not upload your photos, videos, or personal data to any server, and it does not request internet access.
+    </div>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>
+      SnapSweep is designed as a strictly offline gallery cleaner. We do <strong>not</strong> collect, store, transmit, sell, or share:
+    </p>
+    <ul>
+      <li>Your photos, videos, screenshots, thumbnails, or file metadata</li>
+      <li>Account details, names, email addresses, or contact lists</li>
+      <li>Location data, device identifiers, advertising IDs, or usage analytics</li>
+    </ul>
+    <p>
+      SnapSweep contains <strong>no ads</strong>, no third-party ad networks, and no remote analytics or crash-tracking SDKs. The app does not declare the Android <code>INTERNET</code> permission.
+    </p>
+
+    <h2>2. On-Device Processing Only</h2>
+    <p>
+      All clutter detection—including duplicate file matching, burst photo comparison, screenshot detection, sharpness/blur estimation, and large-file filtering—happens locally on your device using Android's MediaStore API. No image or video data ever leaves your device.
+    </p>
+
+    <h2>3. Android Permissions We Request</h2>
+    <ul>
+      <li>
+        <strong>Photo &amp; Video Access</strong> (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code>, or <code>READ_EXTERNAL_STORAGE</code> on Android 12 and earlier): Used solely to display your photos and videos inside SnapSweep, detect clutter on-device, and remove items you choose to delete. On Android 14+, you can grant access only to selected photos.
+      </li>
+      <li>
+        <strong>Notifications (Optional)</strong> (<code>POST_NOTIFICATIONS</code> on Android 13+): Used only if you enable weekly background scan alerts so the app can show an on-device reminder when clutter reaches your chosen threshold.
+      </li>
+    </ul>
+
+    <h2>4. Safe Deletion &amp; Local App Storage</h2>
+    <p>
+      SnapSweep never deletes files without your explicit action. Items you swipe or move into the Trash Queue remain untouched on disk until you tap Delete and confirm the Android system deletion prompt (or confirm deletion in the gallery review flow).
+    </p>
+    <p>
+      Your scan settings, kept-photo exclusions, trash queue, and monthly cleanup totals are stored exclusively on your device in local app storage (Room database and Jetpack DataStore). Uninstalling SnapSweep or clearing app storage removes all app records immediately.
+    </p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      Because SnapSweep does not collect any personal data or connect to the internet, it does not knowingly collect information from children under 13 (or the applicable age in your region).
+    </p>
+
+    <h2>6. Changes to This Privacy Policy</h2>
+    <p>
+      If SnapSweep introduces new features that change how data or permissions are handled, this Privacy Policy will be updated with a revised effective date before those changes take effect.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or SnapSweep, please contact:<br />
+      Email: <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+    </p>
+
+    <footer>
+      SnapSweep &bull; Package: com.soloprono.snapsweep
+    </footer>
+  </main>
+</body>
+</html>

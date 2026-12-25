@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -58,10 +60,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.EmeraldKeep
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.res.stringResource
+import com.example.R
+import com.example.data.model.BlurSensitivity
+import com.example.data.model.ScanThresholds
 import com.example.ui.theme.ThemeMode
-import com.example.ui.theme.AmberWarning
 
 @Composable
 fun SettingsDialog(
@@ -72,7 +78,17 @@ fun SettingsDialog(
     bgWorkerMessage: String?,
     isAutoPurgeEnabled: Boolean = true,
     onToggleAutoPurge: (Boolean) -> Unit = {},
+    screenshotMinAgeDays: Int = ScanThresholds.DEFAULT_SCREENSHOT_MIN_AGE_DAYS,
+    onScreenshotMinAgeDaysChanged: (Int) -> Unit = {},
+    heavyMediaMinMb: Int = ScanThresholds.DEFAULT_HEAVY_MEDIA_MIN_MB,
+    onHeavyMediaMinMbChanged: (Int) -> Unit = {},
+    blurSensitivity: BlurSensitivity = BlurSensitivity.BALANCED,
+    onBlurSensitivityChanged: (BlurSensitivity) -> Unit = {},
     weeklyWorkerMessage: String? = null,
+    weeklyNotifyThreshold: Int = 5,
+    onWeeklyNotifyThresholdChanged: (Int) -> Unit = {},
+    hasNotificationsPermission: Boolean = true,
+    onRequestNotificationsPermission: () -> Unit = {},
     onRunWeeklyWorkerNow: () -> Unit = {},
     onShowGestureGuide: () -> Unit = {},
     onRunBackgroundWorker: () -> Unit,
@@ -109,19 +125,19 @@ fun SettingsDialog(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
-                                .background(CyanPrimary.copy(alpha = 0.15f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Settings,
                                 contentDescription = null,
-                                tint = CyanPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "Settings",
+                            text = stringResource(R.string.settings),
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -133,7 +149,7 @@ fun SettingsDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.close),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -142,12 +158,12 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 // Section 1: Appearance (Theme)
-                SettingsSectionHeader(title = "Appearance", icon = Icons.Default.Palette)
+                SettingsSectionHeader(title = stringResource(R.string.settings_appearance), icon = Icons.Default.Palette)
                 Spacer(modifier = Modifier.height(10.dp))
 
                 ThemeOptionItem(
-                    title = "Dark Theme",
-                    subtitle = "Midnight slate tones, easy on the eyes",
+                    title = stringResource(R.string.theme_dark_title),
+                    subtitle = stringResource(R.string.theme_dark_subtitle),
                     icon = Icons.Default.DarkMode,
                     isSelected = currentThemeMode == ThemeMode.DARK,
                     onClick = { onThemeSelected(ThemeMode.DARK) }
@@ -156,8 +172,8 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 ThemeOptionItem(
-                    title = "Light Theme",
-                    subtitle = "Clean white design with high contrast",
+                    title = stringResource(R.string.theme_light_title),
+                    subtitle = stringResource(R.string.theme_light_subtitle),
                     icon = Icons.Default.LightMode,
                     isSelected = currentThemeMode == ThemeMode.LIGHT,
                     onClick = { onThemeSelected(ThemeMode.LIGHT) }
@@ -166,8 +182,8 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 ThemeOptionItem(
-                    title = "System Automatic",
-                    subtitle = "Matches your Android system settings",
+                    title = stringResource(R.string.theme_system_title),
+                    subtitle = stringResource(R.string.theme_system_subtitle),
                     icon = Icons.Default.SystemUpdateAlt,
                     isSelected = currentThemeMode == ThemeMode.SYSTEM,
                     onClick = { onThemeSelected(ThemeMode.SYSTEM) }
@@ -176,7 +192,7 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Section 2: Storage & Trash Auto-Purge
-                SettingsSectionHeader(title = "Trash & Purge Rules", icon = Icons.Default.DeleteSweep)
+                SettingsSectionHeader(title = stringResource(R.string.settings_trash_rules), icon = Icons.Default.DeleteSweep)
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
@@ -194,13 +210,13 @@ fun SettingsDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Auto-Purge 30-Day Trash",
+                                text = stringResource(R.string.auto_purge),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Automatically permanently deletes photos that have been in 'Recently Deleted' for > 30 days to maximize storage savings.",
+                                text = stringResource(R.string.auto_purge_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -212,8 +228,8 @@ fun SettingsDialog(
                             checked = isAutoPurgeEnabled,
                             onCheckedChange = onToggleAutoPurge,
                             colors = SwitchDefaults.colors(
-                                checkedThumbColor = Color.Black,
-                                checkedTrackColor = CyanPrimary
+                                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                checkedTrackColor = MaterialTheme.colorScheme.primary
                             ),
                             modifier = Modifier.testTag("auto_purge_switch")
                         )
@@ -222,8 +238,8 @@ fun SettingsDialog(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Section 3: Hashing & WorkManager Recurring Scans
-                SettingsSectionHeader(title = "WorkManager Recurring Scans", icon = Icons.Default.AutoAwesome)
+                // Section 2.5: Configurable Scan Rules
+                SettingsSectionHeader(title = stringResource(R.string.settings_scan_rules), icon = Icons.Default.Tune)
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
@@ -234,23 +250,229 @@ fun SettingsDialog(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Weekly Cleanup Reminder Task",
+                            text = stringResource(R.string.scan_rule_screenshot_age),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            ScanThresholds.SCREENSHOT_AGE_OPTIONS.forEach { days ->
+                                val selected = screenshotMinAgeDays == days
+                                val label = if (days == 0) {
+                                    stringResource(R.string.scan_rule_age_all)
+                                } else {
+                                    stringResource(R.string.scan_rule_age_days, days)
+                                }
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { onScreenshotMinAgeDaysChanged(days) },
+                                    label = {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                        selectedLabelColor = MaterialTheme.colorScheme.primary
+                                    ),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("screenshot_age_chip_$days")
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Text(
+                            text = stringResource(R.string.scan_rule_heavy_media),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            ScanThresholds.HEAVY_MEDIA_MB_OPTIONS.forEach { mb ->
+                                val selected = heavyMediaMinMb == mb
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { onHeavyMediaMinMbChanged(mb) },
+                                    label = {
+                                        Text(
+                                            text = stringResource(R.string.scan_rule_size_mb, mb),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                        selectedLabelColor = MaterialTheme.colorScheme.primary
+                                    ),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("heavy_media_chip_$mb")
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Text(
+                            text = stringResource(R.string.scan_rule_blur_sensitivity),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            BlurSensitivity.entries.forEach { level ->
+                                val selected = blurSensitivity == level
+                                val labelRes = when (level) {
+                                    BlurSensitivity.STRICT -> R.string.scan_rule_blur_strict
+                                    BlurSensitivity.BALANCED -> R.string.scan_rule_blur_balanced
+                                    BlurSensitivity.LENIENT -> R.string.scan_rule_blur_lenient
+                                }
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { onBlurSensitivityChanged(level) },
+                                    label = {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                        selectedLabelColor = MaterialTheme.colorScheme.primary
+                                    ),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("blur_sensitivity_chip_${level.name.lowercase()}")
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = stringResource(R.string.scan_rule_rescan_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Section 3: Hashing & WorkManager Recurring Scans
+                SettingsSectionHeader(title = stringResource(R.string.settings_recurring_scans), icon = Icons.Default.AutoAwesome)
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = stringResource(R.string.weekly_scan_title),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Recurring WorkManager task that checks weekly and alerts you if > 100 new screenshots or blurry photos accumulate.",
+                            text = stringResource(R.string.weekly_scan_dynamic_desc, weeklyNotifyThreshold),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Text(
+                            text = stringResource(R.string.weekly_threshold_label),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            listOf(5, 15, 30, 50).forEach { threshold ->
+                                val selected = weeklyNotifyThreshold == threshold
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { onWeeklyNotifyThresholdChanged(threshold) },
+                                    label = {
+                                        Text(
+                                            text = "$threshold+",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                        selectedLabelColor = MaterialTheme.colorScheme.primary
+                                    ),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("weekly_threshold_chip_$threshold")
+                                )
+                            }
+                        }
+
+                        if (!hasNotificationsPermission) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.tertiaryContainer,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.notifications_disabled_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Button(
+                                        onClick = onRequestNotificationsPermission,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = MaterialTheme.colorScheme.tertiary,
+                                            contentColor = MaterialTheme.colorScheme.onTertiary
+                                        ),
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier
+                                            .minimumInteractiveComponentSize()
+                                            .testTag("enable_notifications_button")
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.enable_notifications_btn),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                        )
+                                    }
+                                }
+                            }
+                        }
 
                         weeklyWorkerMessage?.let { msg ->
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = msg,
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
 
@@ -264,13 +486,14 @@ fun SettingsDialog(
                                 onClick = onRunBackgroundWorker,
                                 enabled = !isWorkerRunning,
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = CyanPrimary,
-                                    contentColor = Color.Black
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
                                 ),
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(38.dp)
+                                    .minimumInteractiveComponentSize()
+                                    .heightIn(min = 40.dp)
                                     .testTag("run_background_worker_settings")
                             ) {
                                 Icon(
@@ -280,8 +503,9 @@ fun SettingsDialog(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "SCAN HASHES",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                    text = stringResource(R.string.scan_hashes_btn),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    textAlign = TextAlign.Center
                                 )
                             }
 
@@ -290,7 +514,8 @@ fun SettingsDialog(
                                 shape = RoundedCornerShape(10.dp),
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(38.dp)
+                                    .minimumInteractiveComponentSize()
+                                    .heightIn(min = 40.dp)
                                     .testTag("trigger_weekly_worker_button")
                             ) {
                                 Icon(
@@ -300,8 +525,9 @@ fun SettingsDialog(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "TEST WEEKLY",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+                                    text = stringResource(R.string.test_weekly_btn),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -311,7 +537,7 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Section 4: Help & Guide
-                SettingsSectionHeader(title = "App Guide & Feedback", icon = Icons.Default.Info)
+                SettingsSectionHeader(title = stringResource(R.string.settings_guide_feedback), icon = Icons.Default.Info)
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Row(
@@ -326,7 +552,8 @@ fun SettingsDialog(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(40.dp)
+                            .minimumInteractiveComponentSize()
+                            .heightIn(min = 42.dp)
                             .testTag("show_gesture_guide_button")
                     ) {
                         Icon(
@@ -336,8 +563,9 @@ fun SettingsDialog(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Guide",
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold)
+                            text = stringResource(R.string.guide_btn),
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                            textAlign = TextAlign.Center
                         )
                     }
 
@@ -349,12 +577,14 @@ fun SettingsDialog(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(40.dp)
+                            .minimumInteractiveComponentSize()
+                            .heightIn(min = 42.dp)
                             .testTag("replay_onboarding_button")
                     ) {
                         Text(
-                            text = "Reset",
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold)
+                            text = stringResource(R.string.reset_btn),
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                            textAlign = TextAlign.Center
                         )
                     }
 
@@ -364,13 +594,14 @@ fun SettingsDialog(
                             onShowRateApp()
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = AmberWarning,
-                            contentColor = Color.Black
+                            containerColor = MaterialTheme.colorScheme.tertiary,
+                            contentColor = MaterialTheme.colorScheme.onTertiary
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(40.dp)
+                            .minimumInteractiveComponentSize()
+                            .heightIn(min = 42.dp)
                             .testTag("rate_app_settings_button")
                     ) {
                         Icon(
@@ -380,8 +611,9 @@ fun SettingsDialog(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Rate App",
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold)
+                            text = stringResource(R.string.rate_app_btn),
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
@@ -391,8 +623,8 @@ fun SettingsDialog(
                 // Section 5: Privacy Seal & Trust
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = EmeraldKeep.copy(alpha = 0.08f),
-                    border = BorderStroke(1.dp, EmeraldKeep.copy(alpha = 0.3f)),
+                    color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.08f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
@@ -412,19 +644,19 @@ fun SettingsDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Shield,
-                                contentDescription = "Security",
-                                tint = EmeraldKeep,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.size(28.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "100% On-Device Local Scanning",
+                                    text = stringResource(R.string.privacy_seal_title),
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = EmeraldKeep
+                                    color = MaterialTheme.colorScheme.secondary
                                 )
                                 Text(
-                                    text = "No media ever leaves your device. Click to view Privacy Guarantee.",
+                                    text = stringResource(R.string.privacy_seal_desc),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -439,14 +671,16 @@ fun SettingsDialog(
                                 onOpenPrivacyInfo()
                             },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = EmeraldKeep,
-                                contentColor = Color.Black
+                                containerColor = MaterialTheme.colorScheme.secondary,
+                                contentColor = MaterialTheme.colorScheme.onSecondary
                             ),
                             shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.height(34.dp)
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .heightIn(min = 38.dp)
                         ) {
                             Text(
-                                text = "INFO",
+                                text = stringResource(R.string.info_btn),
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                             )
                         }
@@ -469,7 +703,7 @@ private fun SettingsSectionHeader(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = CyanPrimary,
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(18.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
@@ -479,7 +713,7 @@ private fun SettingsSectionHeader(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp
             ),
-            color = CyanPrimary
+            color = MaterialTheme.colorScheme.primary
         )
     }
 }
@@ -497,10 +731,10 @@ private fun ThemeOptionItem(
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
-        color = if (isSelected) CyanPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+        color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
         border = BorderStroke(
             width = 1.dp,
-            color = if (isSelected) CyanPrimary else MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
         )
     ) {
         Row(
@@ -515,7 +749,7 @@ private fun ThemeOptionItem(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (isSelected) CyanPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -535,8 +769,8 @@ private fun ThemeOptionItem(
 
             Icon(
                 imageVector = if (isSelected) Icons.Default.RadioButtonChecked else Icons.Default.RadioButtonUnchecked,
-                contentDescription = if (isSelected) "Selected" else "Not Selected",
-                tint = if (isSelected) CyanPrimary else MaterialTheme.colorScheme.outline,
+                contentDescription = null,
+                tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                 modifier = Modifier.size(20.dp)
             )
         }

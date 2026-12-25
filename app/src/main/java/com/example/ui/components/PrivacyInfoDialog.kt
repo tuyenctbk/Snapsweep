@@ -45,8 +45,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.EmeraldKeep
 
 @Composable
 fun PrivacyInfoDialog(
@@ -70,7 +68,7 @@ fun PrivacyInfoDialog(
                 border = BorderStroke(
                     1.dp,
                     Brush.verticalGradient(
-                        colors = listOf(EmeraldKeep, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                        colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                     )
                 ),
                 modifier = Modifier
@@ -88,8 +86,8 @@ fun PrivacyInfoDialog(
                     // Header Badge
                     Surface(
                         shape = CircleShape,
-                        color = EmeraldKeep.copy(alpha = 0.15f),
-                        border = BorderStroke(1.dp, EmeraldKeep)
+                        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -98,7 +96,7 @@ fun PrivacyInfoDialog(
                             Icon(
                                 imageVector = Icons.Default.VerifiedUser,
                                 contentDescription = null,
-                                tint = EmeraldKeep,
+                                tint = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -108,7 +106,7 @@ fun PrivacyInfoDialog(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.sp
                                 ),
-                                color = EmeraldKeep
+                                color = MaterialTheme.colorScheme.secondary
                             )
                         }
                     }
@@ -127,7 +125,7 @@ fun PrivacyInfoDialog(
                     // Privacy Card 1: Zero Server Upload
                     PrivacyFeatureRow(
                         icon = Icons.Default.Lock,
-                        iconTint = EmeraldKeep,
+                        iconTint = MaterialTheme.colorScheme.secondary,
                         title = stringResource(R.string.privacy_on_device_title),
                         description = stringResource(R.string.privacy_on_device_desc)
                     )
@@ -137,7 +135,7 @@ fun PrivacyInfoDialog(
                     // Privacy Card 2: Local Files Scanned
                     PrivacyFeatureRow(
                         icon = Icons.Default.FolderSpecial,
-                        iconTint = CyanPrimary,
+                        iconTint = MaterialTheme.colorScheme.primary,
                         title = stringResource(R.string.privacy_files_scanned_title),
                         description = stringResource(R.string.privacy_files_scanned_desc)
                     )
@@ -147,7 +145,7 @@ fun PrivacyInfoDialog(
                     // Privacy Card 3: System Permissions Transparency
                     PrivacyFeatureRow(
                         icon = Icons.Default.Security,
-                        iconTint = Color(0xFFF59E0B), // Amber
+                        iconTint = MaterialTheme.colorScheme.tertiary,
                         title = stringResource(R.string.privacy_permissions_title),
                         description = stringResource(R.string.privacy_permissions_desc)
                     )
@@ -157,7 +155,7 @@ fun PrivacyInfoDialog(
                     // Privacy Card 4: Security Guarantee
                     PrivacyFeatureRow(
                         icon = Icons.Default.PhonelinkRing,
-                        iconTint = Color(0xFF8B5CF6), // Purple
+                        iconTint = MaterialTheme.colorScheme.primary,
                         title = stringResource(R.string.privacy_guarantee_title),
                         description = stringResource(R.string.privacy_guarantee_desc)
                     )
@@ -167,8 +165,8 @@ fun PrivacyInfoDialog(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = EmeraldKeep,
-                            contentColor = Color.Black
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
                         ),
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier

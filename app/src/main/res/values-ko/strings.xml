@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">저장공간 정리</string>
+    <string name="duplicate_photos">중복 사진</string>
+    <string name="screenshots">스크린샷</string>
+    <string name="blurry_photos">흐린 사진</string>
+    <string name="large_files">대용량 파일</string>
+    <string name="similar_photos">유사 사진</string>
+    <string name="documents">문서</string>
+    <string name="swipe_cleaner">스와이프 정리</string>
+    <string name="settings">설정</string>
+    <string name="free_up_space">용량 확보</string>
+    <string name="storage_used">사용량</string>
+    <string name="permission_required">권한 필요</string>
+    <string name="grant_permission">허용하기</string>
+
+    <string name="monthly_cleanup_report">월간 리포트</string>
+    <string name="cleanup_streak">연속 기록</string>
+    <string name="auto_purge">휴지통 자동 비우기</string>
+    <string name="auto_purge_desc">30일 후 휴지통 항목 비우기</string>
+    <string name="total_space_freed">확보한 용량</string>
+    <string name="share_report">리포트 공유</string>
+    <string name="close">닫기</string>
+    <string name="view">보기</string>
+    <string name="sort_by">정렬</string>
+    <string name="highest_clutter">정리 필요순</string>
+    <string name="largest_first">용량 큰 순</string>
+    <string name="newest_first">최신순</string>
+    <string name="oldest_first">오래된 순</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">개인정보 보호</string>
+    <string name="privacy_info_subtitle">100% 기기 내 스캔</string>
+    <string name="privacy_on_device_title">클라우드 업로드 없음</string>
+    <string name="privacy_on_device_desc">모든 스캔과 정리는 휴대폰에서 실행됩니다. 사진이 외부로 전송되지 않습니다.</string>
+    <string name="privacy_files_scanned_title">로컬 파일만 확인</string>
+    <string name="privacy_files_scanned_desc">SnapSweep은 정리 목적으로만 기기의 사진과 동영상을 확인합니다.</string>
+    <string name="privacy_permissions_title">사진 권한</string>
+    <string name="privacy_permissions_desc">미리보기를 표시하고 중복·흐린 사진을 찾는 데만 사용됩니다.</string>
+    <string name="privacy_guarantee_title">추적 없음</string>
+    <string name="privacy_guarantee_desc">사진 데이터는 절대 수집하거나 공유하지 않습니다.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">배터리 절약</string>
+    <string name="power_saving_desc">배터리 20% 미만 시 백그라운드 스캔 일시중지</string>
+    <string name="power_saving_status_active">일시중지됨 (배터리 20% 미만)</string>
+    <string name="power_saving_status_normal">활성 (배터리 정상)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">빠른 용량 확보</string>
+    <string name="onboarding_sub_1">흐린 사진, 오래된 스크린샷, 중복 사진, 대용량 영상을 몇 초 만에 찾으세요.</string>
+    <string name="onboarding_badge_1">빠른 사진 정리</string>
+
+    <string name="onboarding_title_2">100% 오프라인 보호</string>
+    <string name="onboarding_sub_2">사진은 기기에만 안전하게 남습니다. 모든 작업이 오프라인으로 작동합니다.</string>
+    <string name="onboarding_badge_2">서버 전송 없음</string>
+
+    <string name="onboarding_title_3">밀어서 간편 정리</string>
+    <string name="onboarding_sub_3">왼쪽은 휴지통, 오른쪽은 보관. 삭제 전 휴지통에서 다시 확인하세요.</string>
+    <string name="onboarding_badge_3">쉬운 스와이프</string>
+
+    <string name="onboarding_title_4">사진 접근 허용</string>
+    <string name="onboarding_sub_4">오프라인으로 갤러리를 스캔하려면 사진 접근 권한을 허용해 주세요.</string>
+    <string name="onboarding_badge_4">갤러리 권한</string>
+
+    <string name="skip">건너뛰기</string>
+    <string name="back">이전</string>
+    <string name="get_started">시작하기</string>
+    <string name="next">다음</string>
+    <string name="access_approved">허용됨</string>
+    <string name="grant_storage_access">사진 접근 허용</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">오래된 스크린샷</string>
+    <string name="category_old_screenshots_desc">예전 화면 캡처</string>
+    <string name="category_blurry_photos_title">흐린 사진</string>
+    <string name="category_blurry_photos_desc">흔들리거나 초점이 나간 사진</string>
+    <string name="category_similar_bursts_title">유사 및 연속 촬영</string>
+    <string name="category_similar_bursts_desc">중복 및 연속 사진</string>
+    <string name="category_receipts_docs_title">영수증 및 문서</string>
+    <string name="category_receipts_docs_desc">메모, 영수증, 서류</string>
+    <string name="category_travel_title">여행 및 풍경</string>
+    <string name="category_travel_desc">여행과 야외 사진</string>
+    <string name="category_food_title">음식 사진</string>
+    <string name="category_food_desc">식사와 음료 사진</string>
+    <string name="category_pets_title">반려동물</string>
+    <string name="category_pets_desc">강아지, 고양이 사진</string>
+    <string name="category_heavy_media_title">대용량 미디어</string>
+    <string name="category_heavy_media_desc">큰 사진과 동영상</string>
+    <string name="category_on_this_day_title">과거 오늘</string>
+    <string name="category_on_this_day_desc">예전 같은 날의 추억</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">일괄 삭제</string>
+    <string name="local_gallery">내 갤러리</string>
+    <string name="select_multiple">선택</string>
+    <string name="group_by">묶기:</string>
+    <string name="photos_selected">%1$d개 선택됨</string>
+    <string name="to_free">%1$s 확보</string>
+    <string name="delete_selected">선택 삭제</string>
+    <string name="delete_selected_title">선택한 사진을 삭제할까요?</string>
+    <string name="delete_selected_confirm">%1$d장의 사진을 영구 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="delete_button">삭제</string>
+    <string name="cancel">취소</string>
+
+    <string name="all_clean">정리 완료!</string>
+    <string name="all_reviewed">여기의 모든 항목을 확인했습니다.</string>
+    <string name="scan_library_again">다시 스캔</string>
+    <string name="media_properties">사진 정보</string>
+    <string name="filename">이름</string>
+    <string name="path">폴더</string>
+    <string name="date_taken">날짜</string>
+    <string name="resolution">해상도 (px)</string>
+    <string name="file_size">크기</string>
+    <string name="category">분류</string>
+    <string name="blur_metric">선명도</string>
+    <string name="unknown">알 수 없음</string>
+    <string name="undo_last_swipe">실행 취소</string>
+    <string name="keep">보관</string>
+    <string name="trash">휴지통</string>
+    <string name="item_moved_to_trash">휴지통으로 이동 • 탭하여 취소</string>
+    <string name="item_of_count">%1$d / %2$d</string>
+    <string name="sort_label">정렬:</string>
+    <string name="items_pending">%1$d개 남음</string>
+    <string name="swipe_clean_btn">정리하기</string>
+    <string name="clean_status">깨끗함!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">전체 선택</string>
+    <string name="deselect_all">해제</string>
+    <string name="select_filtered">필터 선택</string>
+    <string name="select_low_quality">저화질 선택</string>
+    <string name="filter_by">필터:</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_low_quality">저화질</string>
+    <string name="filter_screenshots">스크린샷</string>
+    <string name="filter_large_files">대용량</string>
+    <string name="filter_duplicates">중복</string>
+    <string name="no_photos_match_filter">조건에 맞는 사진이 없습니다.</string>
+    <string name="low_quality_badge">저화질</string>
+    <string name="screenshot_badge">스크린샷</string>
+    <string name="group_date_taken">날짜</string>
+    <string name="group_app_origin">출처</string>
+    <string name="group_all">전체</string>
+    <string name="loading_photos_gallery">사진 불러오는 중…</string>
+    <string name="no_photos_gallery_title">사진 없음</string>
+    <string name="no_photos_gallery_desc">사진 접근 권한이 허용되었는지 확인하세요.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">저장공간 분석</string>
+    <string name="storage_distribution_subtitle">항목별 불필요 파일</string>
+    <string name="storage_chart_screenshots">스크린샷</string>
+    <string name="storage_chart_duplicates">중복</string>
+    <string name="storage_chart_blurry">흐림</string>
+    <string name="storage_chart_heavy">대용량</string>
+    <string name="storage_chart_other">기타</string>
+    <string name="storage_chart_total">정리 대상</string>
+    <string name="storage_chart_screenshots_share">스크린샷 %1$.1f%%</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">주간 스캔</string>
+    <string name="weekly_scan_desc">매주 백그라운드에서 정리할 파일을 찾습니다.</string>
+    <string name="weekly_scan_notification_title">SnapSweep 주간 정리</string>
+    <string name="weekly_scan_notification_body">정리 대상 %1$d개(스크린샷 %2$d, 흐림 %3$d) 발견. 탭해서 정리하세요.</string>
+    <string name="auto_scheduled_status">주간 스캔: 7일마다</string>
+    <string name="run_weekly_scan_now">지금 스캔</string>
+    <string name="weekly_scan_completed">주간 스캔이 완료되었습니다.</string>
+    <string name="scan_summary_title">스캔 요약</string>
+    <string name="smart_cleanup_queues">정리 항목</string>
+    <string name="offline_ai_badge">기기 내</string>
+    <string name="local_gallery_preview">갤러리</string>
+    <string name="content_resolver_badge">내 사진</string>
+    <string name="one_tap_bulk_clean">빠른 정리</string>
+    <string name="pending_trash_queue">휴지통</string>
+    <string name="items_to_free_count">%1$d개 • %2$s</string>
+    <string name="purge_button">비우기</string>
+    <string name="bulk_delete_prompt">%1$d개 항목 정리</string>
+    <string name="screenshots_and_blurry_detected">오래된 스크린샷 및 흐린 사진</string>
+    <string name="clean_now_btn">지금 정리</string>
+    <string name="total_clutter">발견된 불필요 파일</string>
+    <string name="found_deletable_files">%1$d개 확인 대기 중</string>
+    <string name="burst_keep_best_hint">최고 사진 선택됨 • 탭하여 보관 변경</string>
+    <string name="burst_groups_count">%1$d그룹</string>
+    <string name="burst_group_label">연속 촬영 #%1$d (%2$d장)</string>
+    <string name="burst_reclaim_label">%1$s 절약</string>
+    <string name="best_shot_badge">베스트</string>
+    <string name="delete_badge">삭제</string>
+    <string name="sharpest_hint">가장 선명</string>
+    <string name="delete_duplicates_cta">중복 %1$d개 삭제 (%2$s)</string>
+    <string name="scan_clean_empty">발견된 항목 없음. 갤러리가 깨끗합니다.</string>
+    <string name="weekly_threshold_label">알림 기준 개수:</string>
+    <string name="weekly_threshold_value">%1$d개 이상</string>
+    <string name="notifications_disabled_hint">주간 알림을 받으려면 알림을 켜세요.</string>
+    <string name="enable_notifications_btn">켜기</string>
+    <string name="notifications_enabled_badge">알림 켜짐</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">휴지통</string>
+    <string name="tab_kept_photos">보관됨</string>
+    <string name="tab_cleanup_history">기록</string>
+    <string name="trash_sheet_title">휴지통</string>
+    <string name="trash_sheet_subtitle">%1$d개 • %2$s</string>
+    <string name="trash_confirm_banner">영구 삭제하여 %1$s를 확보합니다.</string>
+    <string name="trash_empty_message">휴지통이 비어 있습니다.</string>
+    <string name="restore_action">복원</string>
+    <string name="confirm_delete_all_btn">모두 삭제 (%1$s)</string>
+    <string name="kept_photos_title">보관된 사진</string>
+    <string name="kept_photos_subtitle">%1$d개 항목 스캔 제외됨</string>
+    <string name="kept_empty_message">보관된 사진이 없습니다. 오른쪽으로 밀어 보호하세요.</string>
+    <string name="kept_photo_label">보관된 사진</string>
+    <string name="kept_video_label">보관된 동영상</string>
+    <string name="kept_on_date">%1$s 보관</string>
+    <string name="unkeep_action">검토 목록으로 돌리기</string>
+    <string name="restore_all_kept_btn">모두 되돌리기</string>
+    <string name="cleanup_history_title">기록</string>
+    <string name="cleanup_history_subtitle">최근 정리 %1$d건</string>
+    <string name="history_empty_message">정리 기록이 없습니다.</string>
+    <string name="history_summary_banner">%1$d개 정리 • %2$s 확보</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">테마</string>
+    <string name="theme_dark_title">다크</string>
+    <string name="theme_dark_subtitle">눈이 편한 어두운 색상</string>
+    <string name="theme_light_title">라이트</string>
+    <string name="theme_light_subtitle">밝고 선명한 화면</string>
+    <string name="theme_system_title">시스템 기본값</string>
+    <string name="theme_system_subtitle">기기 테마를 따름</string>
+    <string name="settings_trash_rules">휴지통 규칙</string>
+    <string name="settings_recurring_scans">주간 백그라운드 스캔</string>
+    <string name="weekly_scan_dynamic_desc">매주 확인하고 %1$d개 이상이면 알립니다.</string>
+    <string name="scan_hashes_btn">지금 스캔</string>
+    <string name="test_weekly_btn">주간 확인</string>
+    <string name="settings_guide_feedback">도움말 및 평가</string>
+    <string name="guide_btn">가이드</string>
+    <string name="reset_btn">초기화</string>
+    <string name="rate_app_btn">앱 평가</string>
+    <string name="privacy_seal_title">100% 기기 내 스캔</string>
+    <string name="privacy_seal_desc">사진이 외부로 나가지 않습니다. 탭하여 확인.</string>
+    <string name="info_btn">정보</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">빠른 정리를 할까요?</string>
+    <string name="bulk_clean_dialog_desc">오래된 스크린샷과 흐린 사진을 휴지통에 담습니다.</string>
+    <string name="items_count_label">%1$d개</string>
+    <string name="total_space_reclaimable">확보 예정 용량</string>
+    <string name="bulk_clean_cta">휴지통에 담기 (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">%1$s 성과</string>
+    <string name="monthly_progress_subtitle">저장공간 절약 요약</string>
+    <string name="photos_purged_label">정리한 항목</string>
+    <string name="streak_days_value">%1$d일</string>
+    <string name="active_streak_label">연속</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">SnapSweep 공유</string>
+    <string name="share_app_subtitle">친구들도 휴대폰 용량을 확보하도록 알리세요</string>
+    <string name="share_button">공유</string>
+    <string name="share_app_message">SnapSweep으로 휴대폰 저장공간을 확보했어요! Google Play에서 받기: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">SnapSweep 공유</string>
+    <string name="rate_dialog_title">SnapSweep이 마음에 드시나요?</string>
+    <string name="rate_dialog_subtitle">별점을 눌러 평가해 주세요.</string>
+    <string name="rate_star_desc">%1$d점</string>
+    <string name="rate_on_play_store_btn">Google Play에서 평가</string>
+    <string name="submit_rating_btn">제출</string>
+    <string name="maybe_later_btn">나중에</string>
+    <string name="rate_thank_you_title">감사합니다!</string>
+    <string name="rate_thank_you_desc">%1$d점 평가 감사드립니다!</string>
+    <string name="done_btn">완료</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">휴지통</string>
+    <string name="keep_action">보관</string>
+    <string name="zoom_reset">확대 초기화</string>
+    <string name="zoom_level_label">배율: %1$d%%</string>
+    <string name="video_playback_error">이 동영상을 재생할 수 없습니다.</string>
+    <string name="exact_dup_group_label">완전 일치 #%1$d (%2$d개)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">스캔 알림</string>
+    <string name="media_scan_channel_desc">백그라운드 사진 스캔 알림</string>
+    <string name="media_scan_notif_title">SnapSweep 스캔</string>
+    <string name="media_scan_notif_found">중복 %1$d개, 스크린샷 %2$d개 발견</string>
+    <string name="media_scan_notif_clean">스캔 완료. 정리할 항목 없음.</string>
+    <string name="power_saving_notif_title">SnapSweep 배터리 절약</string>
+    <string name="power_saving_notif_body">배터리 20% 미만으로 일시중지됨</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">새로고침</string>
+    <string name="on_this_day_badge">과거 오늘</string>
+    <string name="on_this_day_desc">예전 오늘 찍은 사진 %1$d장.</string>
+    <string name="review_memories_cta">추억 %1$d장 보기</string>
+    <string name="streak_days_short">%1$d일 연속</string>
+    <string name="streak_keep_going">매일 계속 정리하세요!</string>
+    <string name="streak_start_today">오늘 정리로 시작하세요</string>
+    <string name="monthly_report_short">월간 리포트</string>
+    <string name="monthly_report_short_desc">절약량 및 통계</string>
+    <string name="detailed_scan_results_title">스캔 결과</string>
+    <string name="scan_results_summary_counts">스크린샷 %1$d • 중복 %2$d</string>
+    <string name="analyze_btn">보기</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">이번 달 확보</string>
+    <string name="all_time_summary_label">누적: %1$s 확보 • %2$d개</string>
+    <string name="rank_label">등급: %1$s</string>
+    <string name="rank_storage_master">마스터</string>
+    <string name="rank_storage_hero">히어로</string>
+    <string name="rank_space_cadet">탐험가</string>
+    <string name="rank_storage_starter">스타터</string>
+    <string name="share_report_subject">내 %1$s SnapSweep 리포트</string>
+    <string name="share_report_body">SnapSweep 리포트 (%1$s)\n이번 달: %2$s (%3$d개)\n누적: %4$s (%5$d개)\n연속: %6$d일\n등급: %7$s</string>
+    <string name="share_report_chooser">리포트 공유</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">오늘</string>
+    <string name="gallery_group_yesterday">어제</string>
+    <string name="gallery_group_this_week">이번 주</string>
+    <string name="gallery_group_this_month">이번 달</string>
+    <string name="gallery_group_older">이전</string>
+    <string name="gallery_group_screenshots">스크린샷</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">카메라</string>
+    <string name="gallery_group_downloads">기타 폴더</string>
+    <string name="gallery_group_photos">사진</string>
+    <string name="gallery_filter_empty_hint">위에서 다른 필터를 선택해 보세요.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">접근 허용됨</string>
+    <string name="perm_card_partial_badge">선택한 사진</string>
+    <string name="perm_card_required_badge">권한 필요</string>
+    <string name="perm_card_granted_title">사진 및 동영상 스캔 준비 완료</string>
+    <string name="perm_card_partial_title">선택한 사진 스캔 중</string>
+    <string name="perm_card_required_title">사진 및 동영상 접근 허용</string>
+    <string name="perm_card_offline_badge">100% 오프라인</string>
+    <string name="perm_card_granted_desc">전체 사진 접근이 켜졌습니다. 모든 스캔은 기기에서 실행됩니다.</string>
+    <string name="perm_card_partial_desc">선택한 사진을 스캔 중입니다. 사진 관리를 눌러 더 추가할 수 있습니다.</string>
+    <string name="perm_card_required_desc">중복, 흐린 사진, 오래된 스크린샷을 찾으려면 접근을 허용하세요. 100% 오프라인으로 작동합니다.</string>
+    <string name="perm_badge_images">사진</string>
+    <string name="perm_badge_videos">동영상</string>
+    <string name="perm_partial_tag">선택됨</string>
+    <string name="perm_manage_photos_btn">사진 관리</string>
+    <string name="perm_grant_access_btn">허용하기</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">검토 목록으로 복원됨</string>
+    <string name="msg_all_kept_restored">보관된 사진을 모두 복원했습니다</string>
+    <string name="msg_bg_scan_initiated">스캔 시작 중…</string>
+    <string name="msg_bg_scan_tagged_summary">중복 %1$d개 및 스크린샷 %2$d개 발견.</string>
+    <string name="msg_bg_scan_complete">완료. %1$d개 항목을 확인하세요.</string>
+    <string name="msg_bg_scan_failed">스캔을 완료하지 못했습니다.</string>
+    <string name="msg_bg_scan_running">사진과 스크린샷 스캔 중…</string>
+    <string name="msg_added_to_trash_queue">%1$d개 항목을 휴지통으로 옮겼습니다.</string>
+    <string name="msg_cleaned_items_simple">%1$d개 정리됨</string>
+    <string name="msg_cleaned_items_with_size">%1$d개 정리 • %2$s 확보</string>
+    <string name="msg_no_items_deleted">삭제된 항목이 없습니다. 다시 시도하세요.</string>
+    <string name="msg_thank_you_rating">평가해 주셔서 감사합니다!</string>
+    <string name="msg_weekly_enqueued">주간 확인을 시작했습니다.</string>
+    <string name="msg_weekly_notified">정리 대상 %1$d개 발견. 알림 전송됨.</string>
+    <string name="msg_weekly_perm_disabled">%1$d개 발견되었으나 알림이 꺼져 있습니다.</string>
+    <string name="msg_weekly_below_threshold">%1$d개 발견 (알림 기준 %2$d 미만).</string>
+    <string name="msg_weekly_complete">주간 확인 완료: %1$d개 발견.</string>
+    <string name="msg_expired_trash_confirm">30일 지난 휴지통 항목이 %1$d개 있습니다. 휴지통에서 삭제하세요.</string>
+    <string name="msg_auto_purged_expired">30일 지난 휴지통 항목 %1$d개를 삭제했습니다.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">스캔 기준</string>
+    <string name="scan_rule_screenshot_age">스크린샷 경과일</string>
+    <string name="scan_rule_age_all">전체</string>
+    <string name="scan_rule_age_days">%1$d일+</string>
+    <string name="scan_rule_heavy_media">대용량 최소 크기</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">흐림 감지 민감도</string>
+    <string name="scan_rule_blur_strict">높음</string>
+    <string name="scan_rule_blur_balanced">보통</string>
+    <string name="scan_rule_blur_lenient">낮음</string>
+    <string name="scan_rule_rescan_hint">설정을 닫으면 자동으로 다시 스캔합니다.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">선택 완료</string>
+    <string name="cd_cleaner">클리너</string>
+    <string name="cd_privacy">개인정보</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">빠른 안내</string>
+    <string name="swipe_guide_title">정리 방법</string>
+    <string name="swipe_guide_desc">왼쪽은 휴지통, 오른쪽은 보관입니다.</string>
+    <string name="swipe_guide_cta">시작하기</string>
+    <string name="swipe_guide_discard">버리기</string>
+    <string name="swipe_guide_keep">보관</string>
+    <string name="swipe_guide_trash_short">휴지통</string>
+    <string name="swipe_guide_swipe_me">밀기</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">절약한 용량</string>
+    <string name="header_goal_gb">목표 %.0f GB</string>
+    <string name="header_goal_mb">목표 %.0f MB</string>
+    <string name="header_reclamation_progress">목표 (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d개 정리 • %2$s</string>
+    <string name="header_scanning_mediastore">사진 스캔 중…</string>
+    <string name="header_analyzing_metadata">중복 및 불필요 파일 확인 중</string>
+    <string name="header_privacy_strip">100% 오프라인 • 개인정보 보호 • 광고 없음</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">정리 완료!</string>
+    <string name="card_all_clean_desc">여기의 모든 항목을 확인했습니다.</string>
+    <string name="card_scan_again_btn">다시 스캔</string>
+    <string name="card_undo_last_swipe">실행 취소</string>
+    <string name="cd_undo">실행 취소</string>
+    <string name="cd_swipe_trash">휴지통으로 밀기</string>
+    <string name="cd_swipe_keep">보관으로 밀기</string>
+    <string name="cd_zoom">확대</string>
+    <string name="cd_show_info">상세 정보</string>
+    <string name="card_date_today">오늘</string>
+    <string name="card_date_yesterday">어제</string>
+    <string name="card_date_this_week">이번 주</string>
+    <string name="card_date_this_month">이번 달</string>
+    <string name="card_date_older">이전</string>
+    <string name="card_origin_screenshot">스크린샷</string>
+    <string name="card_origin_whatsapp">WhatsApp / 소셜</string>
+    <string name="card_origin_camera">카메라</string>
+    <string name="card_origin_video">동영상</string>
+    <string name="card_origin_gallery">갤러리</string>
+    <string name="card_blur_metric">선명도: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d개 파일</string>
+    <string name="scan_results_selected_ratio">%2$d개 중 %1$d개 선택</string>
+    <string name="scan_results_tap_preview_hint">사진을 눌러 미리보기 • 체크로 선택</string>
+    <string name="scan_results_delete_all_cta">모두 삭제 %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">%1$d개 삭제 (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d점</string>
+    <string name="cd_include_in_delete">삭제 대상에 포함됨</string>
+    <string name="cd_exclude_from_delete">제외됨</string>
+    <string name="cd_toggle_filters">필터 전환</string>
+    <string name="bulk_clean_cd">빠른 정리</string>
+    <string name="scan_results_summary_all_counts">스크린샷 %1$d • 중복 %2$d • 기타 %3$d</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">완전 동일 파일 (%1$s…)</string>
+    <string name="worker_reason_screenshot">화면 비율 (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">깨끗함</string>
+    <string name="storage_chart_zero_clutter">정리 대상</string>
+    <string name="storage_chart_no_clutter_desc">정리할 불필요 파일이 없습니다.</string>
+    <string name="cleanup_complete_title">정리 완료</string>
+    <string name="cleanup_complete_stats_summary">%1$d개 정리 • %2$s 확보</string>
+    <string name="cleanup_complete_desc">저장공간이 더 가볍고 깔끔해졌습니다.</string>
+    <string name="cleanup_complete_cta">완료</string>
+    <string name="card_video_tap_play">동영상 • 탭하여 재생</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">사진</string>
+    <string name="default_video_name">동영상</string>
+    <string name="default_photo_numbered">사진 %1$d</string>
+</resources>

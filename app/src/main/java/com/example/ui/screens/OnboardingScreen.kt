@@ -1,8 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,8 +18,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
@@ -47,22 +46,20 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.PurpleAccent
-import kotlinx.coroutines.launch
-import androidx.compose.ui.res.stringResource
 import com.example.R
+import kotlinx.coroutines.launch
 
 data class OnboardingPageData(
     val titleRes: Int,
     val subtitleRes: Int,
     val icon: ImageVector,
     val accentColor: Color,
+    val onAccentColor: Color,
     val badgeTextRes: Int,
     val isPermissionPage: Boolean = false
 )
@@ -74,35 +71,41 @@ fun OnboardingScreen(
     hasVideosPermission: Boolean,
     onRequestPermissions: () -> Unit,
     onFinishOnboarding: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasPartialMediaAccess: Boolean = false
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     val pages = listOf(
         OnboardingPageData(
             titleRes = R.string.onboarding_title_1,
             subtitleRes = R.string.onboarding_sub_1,
             icon = Icons.Default.CleaningServices,
-            accentColor = CyanPrimary,
+            accentColor = colorScheme.primary,
+            onAccentColor = colorScheme.onPrimary,
             badgeTextRes = R.string.onboarding_badge_1
         ),
         OnboardingPageData(
             titleRes = R.string.onboarding_title_2,
             subtitleRes = R.string.onboarding_sub_2,
             icon = Icons.Default.Security,
-            accentColor = EmeraldKeep,
+            accentColor = colorScheme.secondary,
+            onAccentColor = colorScheme.onSecondary,
             badgeTextRes = R.string.onboarding_badge_2
         ),
         OnboardingPageData(
             titleRes = R.string.onboarding_title_3,
             subtitleRes = R.string.onboarding_sub_3,
             icon = Icons.Default.Swipe,
-            accentColor = PurpleAccent,
+            accentColor = colorScheme.tertiary,
+            onAccentColor = colorScheme.onTertiary,
             badgeTextRes = R.string.onboarding_badge_3
         ),
         OnboardingPageData(
             titleRes = R.string.onboarding_title_4,
             subtitleRes = R.string.onboarding_sub_4,
             icon = Icons.Default.CleaningServices,
-            accentColor = CyanPrimary,
+            accentColor = colorScheme.primary,
+            onAccentColor = colorScheme.onPrimary,
             badgeTextRes = R.string.onboarding_badge_4,
             isPermissionPage = true
         )
@@ -123,13 +126,17 @@ fun OnboardingScreen(
                 .padding(innerPadding)
         ) {
             val isWideScreen = maxWidth > 600.dp
+            val isCompactHeight = maxHeight < 520.dp
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .widthIn(max = 640.dp)
                     .align(Alignment.Center)
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                    .padding(
+                        horizontal = if (isCompactHeight) 20.dp else 24.dp,
+                        vertical = if (isCompactHeight) 8.dp else 16.dp
+                    ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -144,19 +151,19 @@ fun OnboardingScreen(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(CyanPrimary.copy(alpha = 0.15f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.AutoAwesome,
                                 contentDescription = null,
-                                tint = CyanPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "SnapSweep",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp
@@ -187,14 +194,16 @@ fun OnboardingScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(vertical = 16.dp)
+                        .padding(vertical = if (isCompactHeight) 8.dp else 16.dp)
                 ) { pageIndex ->
                     val page = pages[pageIndex]
                     OnboardingPageCard(
                         page = page,
                         isWideScreen = isWideScreen,
+                        isCompactHeight = isCompactHeight,
                         hasImagesPermission = hasImagesPermission,
                         hasVideosPermission = hasVideosPermission,
+                        hasPartialMediaAccess = hasPartialMediaAccess,
                         onRequestPermissions = onRequestPermissions
                     )
                 }
@@ -208,7 +217,7 @@ fun OnboardingScreen(
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(bottom = 24.dp)
+                        modifier = Modifier.padding(bottom = if (isCompactHeight) 10.dp else 24.dp)
                     ) {
                         repeat(pages.size) { index ->
                             val isSelected = pagerState.currentPage == index
@@ -239,7 +248,7 @@ fun OnboardingScreen(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(52.dp)
+                                    .height(if (isCompactHeight) 48.dp else 52.dp)
                                     .testTag("onboarding_back_button"),
                                 shape = RoundedCornerShape(14.dp)
                             ) {
@@ -252,7 +261,7 @@ fun OnboardingScreen(
                         }
 
                         val isLastPage = pagerState.currentPage == pages.size - 1
-                        val currentPageColor = pages[pagerState.currentPage].accentColor
+                        val currentPage = pages[pagerState.currentPage]
 
                         Button(
                             onClick = {
@@ -266,11 +275,11 @@ fun OnboardingScreen(
                             },
                             modifier = Modifier
                                 .weight(if (pagerState.currentPage > 0) 1f else 2f)
-                                .height(52.dp)
+                                .height(if (isCompactHeight) 48.dp else 52.dp)
                                 .testTag("onboarding_next_button"),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = currentPageColor,
-                                contentColor = Color.Black
+                                containerColor = currentPage.accentColor,
+                                contentColor = currentPage.onAccentColor
                             ),
                             shape = RoundedCornerShape(14.dp)
                         ) {
@@ -290,8 +299,10 @@ fun OnboardingScreen(
 private fun OnboardingPageCard(
     page: OnboardingPageData,
     isWideScreen: Boolean,
+    isCompactHeight: Boolean,
     hasImagesPermission: Boolean,
     hasVideosPermission: Boolean,
+    hasPartialMediaAccess: Boolean,
     onRequestPermissions: () -> Unit
 ) {
     Surface(
@@ -313,7 +324,8 @@ private fun OnboardingPageCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(28.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(if (isCompactHeight) 18.dp else 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -334,12 +346,22 @@ private fun OnboardingPageCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(if (isCompactHeight) 12.dp else 28.dp))
 
             // Hero Icon Graphic
+            val heroSize = when {
+                isCompactHeight -> 80.dp
+                isWideScreen -> 110.dp
+                else -> 130.dp
+            }
+            val iconSize = when {
+                isCompactHeight -> 40.dp
+                isWideScreen -> 54.dp
+                else -> 64.dp
+            }
             Box(
                 modifier = Modifier
-                    .size(if (isWideScreen) 110.dp else 130.dp)
+                    .size(heroSize)
                     .clip(CircleShape)
                     .background(
                         Brush.radialGradient(
@@ -357,66 +379,94 @@ private fun OnboardingPageCard(
                     imageVector = page.icon,
                     contentDescription = null,
                     tint = page.accentColor,
-                    modifier = Modifier.size(if (isWideScreen) 54.dp else 64.dp)
+                    modifier = Modifier.size(iconSize)
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(if (isCompactHeight) 14.dp else 32.dp))
 
             // Title
             Text(
                 text = stringResource(page.titleRes),
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = if (isWideScreen) 22.sp else 24.sp
+                    fontSize = when {
+                        isCompactHeight -> 20.sp
+                        isWideScreen -> 22.sp
+                        else -> 24.sp
+                    }
                 ),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(if (isCompactHeight) 8.dp else 14.dp))
 
             // Subtitle
             Text(
                 text = stringResource(page.subtitleRes),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 15.sp,
-                    lineHeight = 22.sp
+                    fontSize = if (isCompactHeight) 14.sp else 15.sp,
+                    lineHeight = if (isCompactHeight) 20.sp else 22.sp
                 ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
 
             if (page.isPermissionPage) {
-                Spacer(modifier = Modifier.height(24.dp))
-                val isApproved = hasImagesPermission && hasVideosPermission
-                if (isApproved) {
+                Spacer(modifier = Modifier.height(if (isCompactHeight) 14.dp else 24.dp))
+                val hasFullAccess = hasImagesPermission && hasVideosPermission
+                val hasPartialOnly = hasPartialMediaAccess && !hasFullAccess
+                if (hasFullAccess || hasPartialOnly) {
+                    val statusColor = MaterialTheme.colorScheme.secondary
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = EmeraldKeep.copy(alpha = 0.15f),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, EmeraldKeep),
+                        color = statusColor.copy(alpha = 0.15f),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, statusColor),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(16.dp),
+                            modifier = Modifier.padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "Approved",
-                                tint = EmeraldKeep,
+                                contentDescription = stringResource(R.string.access_approved),
+                                tint = statusColor,
                                 modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = stringResource(R.string.access_approved),
+                                text = if (hasFullAccess) {
+                                    stringResource(R.string.access_approved)
+                                } else {
+                                    stringResource(R.string.onboarding_selected_photos_approved)
+                                },
                                 style = MaterialTheme.typography.titleMedium.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = EmeraldKeep
+                                    color = statusColor
                                 )
+                            )
+                        }
+                    }
+                    if (hasPartialOnly) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = onRequestPermissions,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .padding(horizontal = 16.dp)
+                                .testTag("onboarding_manage_photos_button")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.perm_manage_photos_btn),
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -425,7 +475,7 @@ private fun OnboardingPageCard(
                         onClick = onRequestPermissions,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = page.accentColor,
-                            contentColor = Color.Black
+                            contentColor = page.onAccentColor
                         ),
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
@@ -437,7 +487,7 @@ private fun OnboardingPageCard(
                         Icon(
                             imageVector = page.icon,
                             contentDescription = null,
-                            tint = Color.Black,
+                            tint = page.onAccentColor,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))

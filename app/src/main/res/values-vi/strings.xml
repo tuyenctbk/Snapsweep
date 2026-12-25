@@ -1,184 +1,459 @@
 <resources>
     <string name="app_name">SnapSweep</string>
-    <string name="clean_storage">Dọn Dẹp Bộ Nhớ</string>
-    <string name="duplicate_photos">Ảnh Trùng Lặp</string>
-    <string name="screenshots">Ảnh Màn Hình</string>
-    <string name="blurry_photos">Ảnh Bị Mờ</string>
-    <string name="large_files">Tệp Dung Lượng Lớn</string>
-    <string name="similar_photos">Ảnh Tương Tự</string>
-    <string name="documents">Tài Liệu</string>
-    <string name="swipe_cleaner">Bộ Dọn Vuốt Ảnh</string>
-    <string name="settings">Cài Đặt</string>
-    <string name="free_up_space">Giải Phóng Bộ Nhớ</string>
-    <string name="storage_used">Bộ Nhớ Đã Dùng</string>
-    <string name="permission_required">Yêu Cầu Quyền Truy Cập</string>
-    <string name="grant_permission">Cấp Quyền Truy Cập</string>
+    <string name="clean_storage">Dọn bộ nhớ</string>
+    <string name="duplicate_photos">Ảnh trùng lặp</string>
+    <string name="screenshots">Ảnh chụp màn hình</string>
+    <string name="blurry_photos">Ảnh bị mờ</string>
+    <string name="large_files">Tệp lớn</string>
+    <string name="similar_photos">Ảnh giống nhau</string>
+    <string name="documents">Tài liệu</string>
+    <string name="swipe_cleaner">Vuốt để dọn</string>
+    <string name="settings">Cài đặt</string>
+    <string name="free_up_space">Giải phóng dung lượng</string>
+    <string name="storage_used">Đã dùng</string>
+    <string name="permission_required">Cần cấp quyền</string>
+    <string name="grant_permission">Cho phép</string>
 
-    <string name="monthly_cleanup_report">Báo Cáo Dọn Dẹp Hàng Tháng</string>
-    <string name="cleanup_streak">Chuỗi Dọn Dẹp Liên Tục</string>
-    <string name="auto_purge">Tự Động Xóa Vĩnh Viễn Mục Đã Xóa</string>
-    <string name="auto_purge_desc">Tự động dọn dẹp thùng rác sau 30 ngày</string>
-    <string name="total_space_freed">Tổng Dung Lượng Đã Giải Phóng</string>
-    <string name="share_report">Chia Sẻ Báo Cáo</string>
+    <string name="monthly_cleanup_report">Báo cáo tháng</string>
+    <string name="cleanup_streak">Chuỗi ngày</string>
+    <string name="auto_purge">Tự xóa thùng rác</string>
+    <string name="auto_purge_desc">Tự xóa mục trong thùng rác sau 30 ngày</string>
+    <string name="total_space_freed">Đã giải phóng</string>
+    <string name="share_report">Chia sẻ</string>
     <string name="close">Đóng</string>
     <string name="view">Xem</string>
-    <string name="sort_by">Sắp Xếp Theo</string>
-    <string name="highest_clutter">Ảnh Rác Nhiều Nhất</string>
-    <string name="largest_first">Dung Lượng Lớn Nhất Trước</string>
-    <string name="newest_first">Mới Nhất Trước</string>
-    <string name="oldest_first">Cũ Nhất Trước</string>
+    <string name="sort_by">Sắp xếp</string>
+    <string name="highest_clutter">Nhiều rác nhất</string>
+    <string name="largest_first">Lớn nhất trước</string>
+    <string name="newest_first">Mới nhất trước</string>
+    <string name="oldest_first">Cũ nhất trước</string>
 
-    <!-- Bảo Mật & Quyền Riêng Tư -->
-    <string name="privacy_info_title">Bảo Mật &amp; Quyền Riêng Tư</string>
-    <string name="privacy_info_subtitle">Quét Ảnh 100% Nội Bộ Trên Thiết Bị</string>
-    <string name="privacy_on_device_title">Không Tải Ảnh Lên Máy Chủ</string>
-    <string name="privacy_on_device_desc">Toàn bộ quá trình phân tích ảnh, lọc ảnh trùng và ảnh mờ đều xử lý trực tiếp trên điện thoại của bạn. Ảnh không bao giờ rời khỏi thiết bị.</string>
-    <string name="privacy_files_scanned_title">Các Tệp Nội Bộ Được Quét</string>
-    <string name="privacy_files_scanned_desc">SnapSweep chỉ quét siêu dữ liệu ảnh MediaStore, ảnh màn hình và ảnh mờ nội bộ để hỗ trợ dọn dẹp thư viện.</string>
-    <string name="privacy_permissions_title">Quyền Truy Cập Hệ Thống</string>
-    <string name="privacy_permissions_desc">Quyền đọc hình ảnh chỉ dùng duy nhất để đọc thông tin tệp và tạo ảnh thu nhỏ nội bộ.</string>
-    <string name="privacy_guarantee_title">Cam Kết An Toàn Dữ Liệu</string>
-    <string name="privacy_guarantee_desc">Không thu thập hay chia sẻ bất kỳ dữ liệu cá nhân hay ảnh nào cho bên thứ ba.</string>
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Quyền riêng tư</string>
+    <string name="privacy_info_subtitle">Quét 100% trên máy</string>
+    <string name="privacy_on_device_title">Không tải lên mạng</string>
+    <string name="privacy_on_device_desc">Mọi thao tác quét và dọn chạy ngay trên điện thoại. Ảnh không rời khỏi máy.</string>
+    <string name="privacy_files_scanned_title">Chỉ quét tệp trên máy</string>
+    <string name="privacy_files_scanned_desc">SnapSweep chỉ kiểm tra ảnh và video trên máy để giúp bạn dọn dẹp.</string>
+    <string name="privacy_permissions_title">Quyền truy cập ảnh</string>
+    <string name="privacy_permissions_desc">Quyền chỉ dùng để xem trước và tìm ảnh rác trên điện thoại.</string>
+    <string name="privacy_guarantee_title">Không theo dõi</string>
+    <string name="privacy_guarantee_desc">Ảnh của bạn không bao giờ bị thu thập hay chia sẻ.</string>
 
-    <!-- Tiết Kiệm Pin -->
-    <string name="power_saving_title">Chế Độ Tiết Kiệm Pin</string>
-    <string name="power_saving_desc">Tạm dừng quét ngầm khi mức pin dưới 20% để tiết kiệm năng lượng</string>
-    <string name="power_saving_status_active">Đang Tiết Kiệm Pin: Đã tạm dừng quét ngầm (Pin &lt;20%)</string>
-    <string name="power_saving_status_normal">Pin Bình Thường: Tác vụ quét ngầm hoạt động</string>
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Tiết kiệm pin</string>
+    <string name="power_saving_desc">Tạm dừng quét nền khi pin dưới 20%</string>
+    <string name="power_saving_status_active">Đang tạm dừng (pin dưới 20%)</string>
+    <string name="power_saving_status_normal">Đang bật (pin ổn định)</string>
 
     <!-- Onboarding Screen -->
-    <string name="onboarding_title_1">Giải Phóng Bộ Nhớ Trong Vài Giây</string>
-    <string name="onboarding_sub_1">SnapSweep tự động phát hiện ảnh bị mờ, ảnh màn hình cũ, ảnh chụp liên tục trùng lặp và các video dung lượng lớn.</string>
-    <string name="onboarding_badge_1">BỘ DỌN DẸP AI THÔNG MINH</string>
-    
-    <string name="onboarding_title_2">Nội Bộ &amp; Riêng Tư 100%</string>
-    <string name="onboarding_sub_2">Ảnh và ký ức riêng tư của bạn không bao giờ rời khỏi điện thoại. Mọi phân tích và băm ảnh đều chạy hoàn toàn ngoại tuyến.</string>
-    <string name="onboarding_badge_2">KHÔNG TẢI LÊN ĐÁM MÂY</string>
-    
-    <string name="onboarding_title_3">Vuốt Trái Để Xóa, Vuốt Phải Để Giữ</string>
-    <string name="onboarding_sub_3">Xem xét và dọn dẹp cực kỳ dễ dàng bằng cách vuốt. Các mục rác sẽ vào hàng đợi lưu tạm an toàn trước khi xóa vĩnh viễn.</string>
-    <string name="onboarding_badge_3">DỌN VUỐT ẢNH NHANH CHÓNG</string>
-    
-    <string name="onboarding_title_4">Truy Cập Bộ Nhớ An Toàn</string>
-    <string name="onboarding_sub_4">Để phân tích ảnh mờ, ảnh trùng lặp và ảnh chụp màn hình ngoại tuyến, SnapSweep cần quyền đọc dữ liệu nội bộ an toàn.</string>
-    <string name="onboarding_badge_4">QUYỀN TRUY CẬP BỘ NHỚ</string>
-    
+    <string name="onboarding_title_1">Giải phóng bộ nhớ nhanh</string>
+    <string name="onboarding_sub_1">Tìm ảnh mờ, ảnh chụp màn hình cũ, ảnh trùng và video lớn trong vài giây.</string>
+    <string name="onboarding_badge_1">DỌN ẢNH NHANH</string>
+
+    <string name="onboarding_title_2">100% riêng tư &amp; ngoại tuyến</string>
+    <string name="onboarding_sub_2">Ảnh luôn ở trên máy bạn. Mọi thứ hoạt động ngoại tuyến.</string>
+    <string name="onboarding_badge_2">KHÔNG TẢI LÊN MẠNG</string>
+
+    <string name="onboarding_title_3">Vuốt để dọn</string>
+    <string name="onboarding_sub_3">Vuốt trái để bỏ, vuốt phải để giữ. Xem lại thùng rác trước khi xóa.</string>
+    <string name="onboarding_badge_3">VUỐT DỄ DÀNG</string>
+
+    <string name="onboarding_title_4">Cấp quyền xem ảnh</string>
+    <string name="onboarding_sub_4">Cho phép truy cập thư viện để SnapSweep quét ảnh ngoại tuyến.</string>
+    <string name="onboarding_badge_4">QUYỀN THƯ VIỆN</string>
+
     <string name="skip">Bỏ qua</string>
     <string name="back">Quay lại</string>
     <string name="get_started">Bắt đầu</string>
-    <string name="next">Tiếp tục</string>
-    <string name="access_approved">Đã Cấp Quyền Truy Cập ✓</string>
-    <string name="grant_storage_access">Cấp Quyền Truy Cập Bộ Nhớ</string>
+    <string name="next">Tiếp</string>
+    <string name="access_approved">Đã cấp quyền</string>
+    <string name="grant_storage_access">Cho phép truy cập ảnh</string>
 
     <!-- Media Categories -->
-    <string name="category_old_screenshots_title">Ảnh Chụp Màn Hình Cũ</string>
-    <string name="category_old_screenshots_desc">Chụp cách đây hơn 30 ngày</string>
-    <string name="category_blurry_photos_title">Ảnh Bị Mờ &amp; Nhòe</string>
-    <string name="category_blurry_photos_desc">Phát hiện độ sắc nét thấp</string>
-    <string name="category_similar_bursts_title">Ảnh Trùng Lặp &amp; Liên Tục</string>
-    <string name="category_similar_bursts_desc">Các ảnh gần như giống hệt nhau chụp cách nhau vài giây</string>
-    <string name="category_receipts_docs_title">Biên Lai &amp; Tài Liệu</string>
-    <string name="category_receipts_docs_desc">Giấy tờ tạm thời, bảng trắng &amp; hóa đơn</string>
-    <string name="category_travel_title">Du Lịch &amp; Hành Trình</string>
-    <string name="category_travel_desc">Kỳ nghỉ, phong cảnh &amp; địa danh ngoài trời</string>
-    <string name="category_food_title">Ẩm Thực &amp; Ăn Uống</string>
-    <string name="category_food_desc">Món ăn, cà phê &amp; ảnh chụp nhà hàng</string>
-    <string name="category_pets_title">Thú Cưng &amp; Động Vật</string>
-    <string name="category_pets_desc">Chó, mèo &amp; những người bạn bốn chân</string>
-    <string name="category_heavy_media_title">Tệp Tin Dung Lượng Lớn</string>
-    <string name="category_heavy_media_desc">Video và bản ghi lớn &gt; 50MB</string>
-    <string name="category_on_this_day_title">Ngày Này Năm Xưa</string>
-    <string name="category_on_this_day_desc">Kỷ niệm được chụp vào ngày này trong những năm trước</string>
+    <string name="category_old_screenshots_title">Ảnh chụp cũ</string>
+    <string name="category_old_screenshots_desc">Ảnh chụp màn hình cũ</string>
+    <string name="category_blurry_photos_title">Ảnh bị mờ</string>
+    <string name="category_blurry_photos_desc">Ảnh rung hoặc mất nét</string>
+    <string name="category_similar_bursts_title">Ảnh tương tự</string>
+    <string name="category_similar_bursts_desc">Ảnh trùng &amp; chụp liên tiếp</string>
+    <string name="category_receipts_docs_title">Hóa đơn &amp; giấy tờ</string>
+    <string name="category_receipts_docs_desc">Biên lai, ghi chú &amp; tài liệu</string>
+    <string name="category_travel_title">Du lịch</string>
+    <string name="category_travel_desc">Chuyến đi &amp; phong cảnh</string>
+    <string name="category_food_title">Đồ ăn</string>
+    <string name="category_food_desc">Bữa ăn &amp; đồ uống</string>
+    <string name="category_pets_title">Thú cưng</string>
+    <string name="category_pets_desc">Chó, mèo &amp; thú cưng</string>
+    <string name="category_heavy_media_title">Tệp nặng</string>
+    <string name="category_heavy_media_desc">Ảnh và video dung lượng lớn</string>
+    <string name="category_on_this_day_title">Ngày này năm xưa</string>
+    <string name="category_on_this_day_desc">Kỷ niệm các năm trước</string>
 
     <!-- Additional UI Components -->
-    <string name="batch_delete_mode">CHẾ ĐỘ XÓA HÀNG LOẠT</string>
-    <string name="local_gallery">THƯ VIỆN NỘI BỘ</string>
-    <string name="select_multiple">Chọn Nhiều Mục</string>
-    <string name="group_by">Gom Nhóm Theo:</string>
-    <string name="photos_selected">Đã chọn %1$d ảnh</string>
-    <string name="to_free">%1$s để giải phóng</string>
-    <string name="delete_selected">Xóa Các Mục Đã Chọn</string>
-    <string name="delete_selected_title">Xóa Ảnh Đã Chọn?</string>
-    <string name="delete_selected_confirm">Bạn có chắc chắn muốn xóa vĩnh viễn %1$d ảnh này khỏi thiết bị của mình? Hành động này không thể hoàn tác.</string>
+    <string name="batch_delete_mode">XÓA HÀNG LOẠT</string>
+    <string name="local_gallery">THƯ VIỆN MÁY</string>
+    <string name="select_multiple">Chọn</string>
+    <string name="group_by">Nhóm:</string>
+    <string name="photos_selected">Đã chọn %1$d</string>
+    <string name="to_free">Tiết kiệm %1$s</string>
+    <string name="delete_selected">Xóa đã chọn</string>
+    <string name="delete_selected_title">Xóa ảnh đã chọn?</string>
+    <string name="delete_selected_confirm">Xóa vĩnh viễn %1$d ảnh? Hành động này không thể hoàn tác.</string>
     <string name="delete_button">Xóa</string>
     <string name="cancel">Hủy</string>
 
-    <string name="all_clean">SẠCH SẼ HOÀN TOÀN!</string>
-    <string name="all_reviewed">Mọi ảnh trong danh mục này đã được xem xét xong.</string>
-    <string name="scan_library_again">Quét Lại Thư Viện</string>
-    <string name="media_properties">Thuộc Tính Phương Tiện</string>
-    <string name="filename">Tên tệp</string>
-    <string name="path">Đường dẫn</string>
-    <string name="date_taken">Ngày chụp</string>
-    <string name="resolution">Độ phân giải</string>
-    <string name="file_size">Kích thước tệp</string>
+    <string name="all_clean">SẠCH SẼ!</string>
+    <string name="all_reviewed">Bạn đã xem hết mục này.</string>
+    <string name="scan_library_again">Quét lại</string>
+    <string name="media_properties">Chi tiết</string>
+    <string name="filename">Tên</string>
+    <string name="path">Thư mục</string>
+    <string name="date_taken">Ngày</string>
+    <string name="resolution">Kích thước (px)</string>
+    <string name="file_size">Dung lượng</string>
     <string name="category">Danh mục</string>
-    <string name="blur_metric">Chỉ số mờ</string>
+    <string name="blur_metric">Độ nét</string>
     <string name="unknown">Không rõ</string>
-    <string name="undo_last_swipe">Hoàn tác lượt vuốt trước</string>
-    <string name="keep">GIỮ 💚</string>
-    <string name="trash">BỎ RÁC 🗑️</string>
-    <string name="item_moved_to_trash">Đã di chuyển vào thùng rác • Chạm để hoàn tác</string>
-    <string name="item_of_count">Mục %1$d / %2$d</string>
-    <string name="sort_label">SẮP XẾP:</string>
-    <string name="items_pending">Còn lại %1$d mục</string>
-    <string name="swipe_clean_btn">VUỐT ĐỂ DỌN</string>
-    <string name="clean_status">Đã dọn sạch! ✨</string>
+    <string name="undo_last_swipe">Hoàn tác</string>
+    <string name="keep">GIỮ</string>
+    <string name="trash">XÓA</string>
+    <string name="item_moved_to_trash">Đã vào thùng rác • Chạm để hoàn tác</string>
+    <string name="item_of_count">%1$d / %2$d</string>
+    <string name="sort_label">XẾP:</string>
+    <string name="items_pending">Còn %1$d</string>
+    <string name="swipe_clean_btn">VUỐT DỌN</string>
+    <string name="clean_status">Sạch!</string>
 
     <!-- Selection & Filter Strings -->
-    <string name="select_all">Chọn Tất Cả</string>
-    <string name="deselect_all">Bỏ Chọn Tất Cả</string>
-    <string name="select_filtered">Chọn Mục Đã Lọc</string>
-    <string name="select_low_quality">Chọn Ảnh Kém Chất Lượng</string>
-    <string name="filter_by">Bộ Lọc:</string>
-    <string name="filter_all">Tất Cả</string>
-    <string name="filter_low_quality">Chất Lượng Thấp</string>
-    <string name="filter_screenshots">Ảnh Màn Hình</string>
-    <string name="filter_large_files">Tệp Dung Lượng Lớn</string>
-    <string name="filter_duplicates">Ảnh Trùng Lặp</string>
-    <string name="no_photos_match_filter">Không có ảnh nào khớp với bộ lọc đã chọn.</string>
-    <string name="low_quality_badge">Độ Phân Giải Thấp</string>
-    <string name="screenshot_badge">Ảnh Màn Hình</string>
-    <string name="group_date_taken">Ngày Chụp</string>
-    <string name="group_app_origin">Nguồn Ứng Dụng</string>
-    <string name="group_all">Tất Cả</string>
-    <string name="loading_photos_gallery">Đang tải ảnh từ thư viện…</string>
-    <string name="no_photos_gallery_title">Không tìm thấy ảnh trong thư viện</string>
-    <string name="no_photos_gallery_desc">Hãy đảm bảo quyền truy cập thư viện ảnh đã được cấp.</string>
-    <string name="dimensions_label">Kích thước: %1$d × %2$d px</string>
-    <string name="size_label">Dung lượng: %1$s</string>
+    <string name="select_all">Chọn hết</string>
+    <string name="deselect_all">Bỏ chọn</string>
+    <string name="select_filtered">Chọn theo lọc</string>
+    <string name="select_low_quality">Ảnh nét thấp</string>
+    <string name="filter_by">Lọc:</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_low_quality">Nét thấp</string>
+    <string name="filter_screenshots">Ảnh chụp</string>
+    <string name="filter_large_files">Lớn</string>
+    <string name="filter_duplicates">Trùng lặp</string>
+    <string name="no_photos_match_filter">Không có ảnh phù hợp bộ lọc.</string>
+    <string name="low_quality_badge">Nét thấp</string>
+    <string name="screenshot_badge">Ảnh chụp</string>
+    <string name="group_date_taken">Ngày</string>
+    <string name="group_app_origin">Nguồn</string>
+    <string name="group_all">Tất cả</string>
+    <string name="loading_photos_gallery">Đang tải ảnh…</string>
+    <string name="no_photos_gallery_title">Không có ảnh</string>
+    <string name="no_photos_gallery_desc">Hãy kiểm tra quyền truy cập ảnh.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
 
     <!-- Storage Distribution Circular Chart -->
-    <string name="storage_distribution_title">Phân Bổ Dung Lượng</string>
-    <string name="storage_distribution_subtitle">Ảnh Màn Hình so với Các Danh Mục Khác</string>
-    <string name="storage_chart_screenshots">Ảnh Màn Hình</string>
-    <string name="storage_chart_duplicates">Trùng Lặp &amp; Chụp Liên Tục</string>
-    <string name="storage_chart_blurry">Ảnh Mờ &amp; Độ Phân Giải Thấp</string>
-    <string name="storage_chart_heavy">Video Dung Lượng Lớn</string>
-    <string name="storage_chart_other">Phương Tiện Khác</string>
-    <string name="storage_chart_total">Tổng Dung Lượng Phân Tích</string>
-    <string name="storage_chart_screenshots_share">%1$.1f%% Ảnh Màn Hình</string>
+    <string name="storage_distribution_title">Phân bổ bộ nhớ</string>
+    <string name="storage_distribution_subtitle">Rác theo loại</string>
+    <string name="storage_chart_screenshots">Ảnh chụp</string>
+    <string name="storage_chart_duplicates">Trùng lặp</string>
+    <string name="storage_chart_blurry">Ảnh mờ</string>
+    <string name="storage_chart_heavy">Tệp nặng</string>
+    <string name="storage_chart_other">Khác</string>
+    <string name="storage_chart_total">Tổng rác</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Ảnh chụp</string>
 
     <!-- Weekly Background Worker Scan -->
-    <string name="weekly_scan_title">Quét Ảnh Trùng Hàng Tuần</string>
-    <string name="weekly_scan_desc">Tác vụ WorkManager chạy quét ngầm hàng tuần để tìm ảnh chụp màn hình trùng lặp và tối ưu hóa bộ nhớ tự động.</string>
-    <string name="weekly_scan_notification_title">🧹 Dọn Dẹp Định Kỳ SnapSweep</string>
-    <string name="weekly_scan_notification_body">Tìm thấy %1$d mục rác (%2$d ảnh màn hình, %3$d ảnh mờ). Hãy dọn dẹp ngay để tối ưu hóa bộ nhớ!</string>
-    <string name="auto_scheduled_status">Tự Động Quét Hàng Tuần: Đang Bật (Mỗi 7 Ngày)</string>
-    <string name="run_weekly_scan_now">Chạy Quét Ngay</string>
-    <string name="weekly_scan_completed">Đã hoàn thành quét định kỳ thành công.</string>
-    <string name="scan_summary_title">Tổng Quan Quét</string>
-    <string name="smart_cleanup_queues">HÀNG ĐỢI DỌN DẸP THÔNG MINH</string>
-    <string name="offline_ai_badge">AI 100% Ngoại Tuyến</string>
-    <string name="local_gallery_preview">XEM TRƯỚC THƯ VIỆN NỘI BỘ</string>
-    <string name="content_resolver_badge">Lưới ContentResolver</string>
-    <string name="one_tap_bulk_clean">DỌN NHANH 1 CHẠM</string>
-    <string name="pending_trash_queue">HÀNG ĐỢI THÙNG RÁC CHỜ XỬ LÝ</string>
-    <string name="items_to_free_count">%1$d mục • %2$s để giải phóng</string>
+    <string name="weekly_scan_title">Quét hàng tuần</string>
+    <string name="weekly_scan_desc">Tự quét nền mỗi tuần để tìm ảnh rác.</string>
+    <string name="weekly_scan_notification_title">Dọn dẹp tuần SnapSweep</string>
+    <string name="weekly_scan_notification_body">Tìm thấy %1$d mục rác (%2$d ảnh chụp, %3$d ảnh mờ). Chạm để dọn.</string>
+    <string name="auto_scheduled_status">Hàng tuần: mỗi 7 ngày</string>
+    <string name="run_weekly_scan_now">Quét ngay</string>
+    <string name="weekly_scan_completed">Đã quét xong.</string>
+    <string name="scan_summary_title">Tóm tắt</string>
+    <string name="smart_cleanup_queues">DANH MỤC DỌN</string>
+    <string name="offline_ai_badge">Trên máy</string>
+    <string name="local_gallery_preview">THƯ VIỆN</string>
+    <string name="content_resolver_badge">Ảnh máy</string>
+    <string name="one_tap_bulk_clean">DỌN NHANH</string>
+    <string name="pending_trash_queue">THÙNG RÁC</string>
+    <string name="items_to_free_count">%1$d mục • %2$s</string>
     <string name="purge_button">DỌN SẠCH</string>
-    <string name="bulk_delete_prompt">Xóa Hàng Loạt %1$d Ảnh Rác</string>
-    <string name="screenshots_and_blurry_detected">Đã phát hiện ảnh chụp màn hình &amp; ảnh mờ</string>
+    <string name="bulk_delete_prompt">Dọn %1$d mục rác</string>
+    <string name="screenshots_and_blurry_detected">Ảnh chụp cũ &amp; ảnh mờ</string>
     <string name="clean_now_btn">DỌN NGAY</string>
-    <string name="total_clutter">Tổng Rác Bộ Nhớ</string>
-    <string name="found_deletable_files">Tìm thấy %1$d tệp có thể dọn dẹp</string>
+    <string name="total_clutter">Ảnh rác tìm thấy</string>
+    <string name="found_deletable_files">%1$d mục chờ duyệt</string>
+    <string name="burst_keep_best_hint">Đã giữ ảnh đẹp nhất • Chạm để giữ thêm</string>
+    <string name="burst_groups_count">%1$d nhóm</string>
+    <string name="burst_group_label">Nhóm #%1$d (%2$d ảnh)</string>
+    <string name="burst_reclaim_label">Giảm %1$s</string>
+    <string name="best_shot_badge">ĐẸP NHẤT</string>
+    <string name="delete_badge">XÓA</string>
+    <string name="sharpest_hint">Nét nhất</string>
+    <string name="delete_duplicates_cta">XÓA %1$d ẢNH TRÙNG (%2$s)</string>
+    <string name="scan_clean_empty">Không có rác. Thư viện rất gọn.</string>
+    <string name="weekly_threshold_label">Báo khi rác đạt:</string>
+    <string name="weekly_threshold_value">%1$d+ mục</string>
+    <string name="notifications_disabled_hint">Bật thông báo để nhận nhắc nhở tuần.</string>
+    <string name="enable_notifications_btn">BẬT</string>
+    <string name="notifications_enabled_badge">Đã bật báo</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Thùng rác</string>
+    <string name="tab_kept_photos">Đã giữ</string>
+    <string name="tab_cleanup_history">Lịch sử</string>
+    <string name="trash_sheet_title">Thùng rác</string>
+    <string name="trash_sheet_subtitle">%1$d mục • %2$s</string>
+    <string name="trash_confirm_banner">Xóa vĩnh viễn để giải phóng %1$s.</string>
+    <string name="trash_empty_message">Thùng rác đang trống.</string>
+    <string name="restore_action">Khôi phục</string>
+    <string name="confirm_delete_all_btn">XÓA TẤT CẢ (%1$s)</string>
+    <string name="kept_photos_title">Ảnh đã giữ</string>
+    <string name="kept_photos_subtitle">%1$d ảnh được bảo vệ khỏi quét</string>
+    <string name="kept_empty_message">Chưa có ảnh giữ. Vuốt phải để bảo vệ.</string>
+    <string name="kept_photo_label">Ảnh đã giữ</string>
+    <string name="kept_video_label">Video đã giữ</string>
+    <string name="kept_on_date">Giữ ngày %1$s</string>
+    <string name="unkeep_action">Đưa lại danh sách</string>
+    <string name="restore_all_kept_btn">Đưa lại tất cả</string>
+    <string name="cleanup_history_title">Lịch sử</string>
+    <string name="cleanup_history_subtitle">%1$d lần dọn gần đây</string>
+    <string name="history_empty_message">Chưa có lịch sử.</string>
+    <string name="history_summary_banner">Đã dọn %1$d mục • %2$s trống</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Giao diện</string>
+    <string name="theme_dark_title">Tối</string>
+    <string name="theme_dark_subtitle">Màu tối dịu mắt</string>
+    <string name="theme_light_title">Sáng</string>
+    <string name="theme_light_subtitle">Sáng rõ, tương phản cao</string>
+    <string name="theme_system_title">Theo hệ thống</string>
+    <string name="theme_system_subtitle">Theo giao diện điện thoại</string>
+    <string name="settings_trash_rules">Quy tắc thùng rác</string>
+    <string name="settings_recurring_scans">Quét hàng tuần</string>
+    <string name="weekly_scan_dynamic_desc">Kiểm tra mỗi tuần và báo khi có %1$d+ mục rác.</string>
+    <string name="scan_hashes_btn">QUÉT NGAY</string>
+    <string name="test_weekly_btn">KIỂM TRA TUẦN</string>
+    <string name="settings_guide_feedback">Trợ giúp &amp; Góp ý</string>
+    <string name="guide_btn">Hướng dẫn</string>
+    <string name="reset_btn">Đặt lại</string>
+    <string name="rate_app_btn">Đánh giá</string>
+    <string name="privacy_seal_title">Quét 100% trên máy</string>
+    <string name="privacy_seal_desc">Ảnh luôn ở trên máy. Chạm để xem.</string>
+    <string name="info_btn">CHI TIẾT</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Dọn nhanh?</string>
+    <string name="bulk_clean_dialog_desc">Chuyển ảnh chụp cũ và ảnh mờ vào thùng rác.</string>
+    <string name="items_count_label">%1$d mục</string>
+    <string name="total_space_reclaimable">Dung lượng trống</string>
+    <string name="bulk_clean_cta">VÀO THÙNG RÁC (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Tiến độ %1$s</string>
+    <string name="monthly_progress_subtitle">Tổng kết dung lượng đã tiết kiệm</string>
+    <string name="photos_purged_label">Đã dọn</string>
+    <string name="streak_days_value">%1$d ngày</string>
+    <string name="active_streak_label">Chuỗi</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">Chia sẻ SnapSweep</string>
+    <string name="share_app_subtitle">Giúp bạn bè dọn bộ nhớ</string>
+    <string name="share_button">Chia sẻ</string>
+    <string name="share_app_message">Mình vừa giải phóng bộ nhớ với SnapSweep! Tải trên Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">Chia sẻ SnapSweep</string>
+    <string name="rate_dialog_title">Thích SnapSweep chứ?</string>
+    <string name="rate_dialog_subtitle">Chạm sao để đánh giá.</string>
+    <string name="rate_star_desc">%1$d sao</string>
+    <string name="rate_on_play_store_btn">Đánh giá trên Google Play</string>
+    <string name="submit_rating_btn">Gửi</string>
+    <string name="maybe_later_btn">Để sau</string>
+    <string name="rate_thank_you_title">Cảm ơn bạn!</string>
+    <string name="rate_thank_you_desc">Cảm ơn đánh giá %1$d sao của bạn!</string>
+    <string name="done_btn">Xong</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Xóa</string>
+    <string name="keep_action">Giữ</string>
+    <string name="zoom_reset">Đặt lại thu phóng</string>
+    <string name="zoom_level_label">Thu phóng: %1$d%%</string>
+    <string name="video_playback_error">Không phát được video này.</string>
+    <string name="exact_dup_group_label">Bản trùng #%1$d (%2$d tệp)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Thông báo quét</string>
+    <string name="media_scan_channel_desc">Thông báo quét ảnh nền</string>
+    <string name="media_scan_notif_title">SnapSweep Quét</string>
+    <string name="media_scan_notif_found">Tìm thấy %1$d ảnh trùng và %2$d ảnh chụp</string>
+    <string name="media_scan_notif_clean">Quét xong. Không có ảnh rác.</string>
+    <string name="power_saving_notif_title">Tiết kiệm pin SnapSweep</string>
+    <string name="power_saving_notif_body">Tạm dừng quét khi pin dưới 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Quét lại</string>
+    <string name="on_this_day_badge">NGÀY NÀY NĂM XƯA</string>
+    <string name="on_this_day_desc">%1$d ảnh chụp vào ngày này các năm trước.</string>
+    <string name="review_memories_cta">XEM %1$d KỶ NIỆM</string>
+    <string name="streak_days_short">Chuỗi %1$d ngày</string>
+    <string name="streak_keep_going">Duy trì mỗi ngày!</string>
+    <string name="streak_start_today">Dọn hôm nay để bắt đầu</string>
+    <string name="monthly_report_short">Báo cáo tháng</string>
+    <string name="monthly_report_short_desc">Thống kê &amp; tiến độ</string>
+    <string name="detailed_scan_results_title">Kết quả quét</string>
+    <string name="scan_results_summary_counts">%1$d Ảnh chụp • %2$d Trùng</string>
+    <string name="analyze_btn">XEM</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">Tháng này</string>
+    <string name="all_time_summary_label">Tổng: %1$s • %2$d mục</string>
+    <string name="rank_label">Cấp: %1$s</string>
+    <string name="rank_storage_master">Bậc thầy</string>
+    <string name="rank_storage_hero">Anh hùng</string>
+    <string name="rank_space_cadet">Nhà thám hiểm</string>
+    <string name="rank_storage_starter">Mới bắt đầu</string>
+    <string name="share_report_subject">Báo cáo SnapSweep %1$s</string>
+    <string name="share_report_body">Báo cáo SnapSweep (%1$s)\nTháng này: %2$s (%3$d mục)\nTổng cộng: %4$s (%5$d mục)\nChuỗi: %6$d ngày\nCấp: %7$s</string>
+    <string name="share_report_chooser">Chia sẻ báo cáo</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Hôm nay</string>
+    <string name="gallery_group_yesterday">Hôm qua</string>
+    <string name="gallery_group_this_week">Tuần này</string>
+    <string name="gallery_group_this_month">Tháng này</string>
+    <string name="gallery_group_older">Cũ hơn</string>
+    <string name="gallery_group_screenshots">Ảnh chụp</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Máy ảnh</string>
+    <string name="gallery_group_downloads">Thư mục khác</string>
+    <string name="gallery_group_photos">Ảnh</string>
+    <string name="gallery_filter_empty_hint">Thử chọn bộ lọc khác phía trên.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">ĐÃ CẤP QUYỀN</string>
+    <string name="perm_card_partial_badge">ẢNH ĐÃ CHỌN</string>
+    <string name="perm_card_required_badge">CẦN CẤP QUYỀN</string>
+    <string name="perm_card_granted_title">Sẵn sàng quét ảnh &amp; video</string>
+    <string name="perm_card_partial_title">Đang quét ảnh đã chọn</string>
+    <string name="perm_card_required_title">Cho phép truy cập ảnh</string>
+    <string name="perm_card_offline_badge">100% NGOẠI TUYẾN</string>
+    <string name="perm_card_granted_desc">Đã bật quyền đọc ảnh. Mọi thứ quét ngay trên máy.</string>
+    <string name="perm_card_partial_desc">Đang quét ảnh bạn đã chọn. Chạm Quản lý để thêm ảnh.</string>
+    <string name="perm_card_required_desc">Cho phép xem ảnh để tìm ảnh trùng, ảnh mờ và ảnh chụp cũ. Hoàn toàn ngoại tuyến.</string>
+    <string name="perm_badge_images">Ảnh</string>
+    <string name="perm_badge_videos">Video</string>
+    <string name="perm_partial_tag">Đã chọn</string>
+    <string name="perm_manage_photos_btn">QUẢN LÝ ẢNH</string>
+    <string name="perm_grant_access_btn">CHO PHÉP</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Đã đưa ảnh về duyệt</string>
+    <string name="msg_all_kept_restored">Đã đưa tất cả về duyệt</string>
+    <string name="msg_bg_scan_initiated">Đang bắt đầu quét…</string>
+    <string name="msg_bg_scan_tagged_summary">Thấy %1$d ảnh trùng &amp; %2$d ảnh chụp.</string>
+    <string name="msg_bg_scan_complete">Xong. %1$d mục chờ duyệt.</string>
+    <string name="msg_bg_scan_failed">Không thể hoàn tất quét.</string>
+    <string name="msg_bg_scan_running">Đang quét ảnh &amp; ảnh chụp…</string>
+    <string name="msg_added_to_trash_queue">Đã chuyển %1$d mục vào thùng rác.</string>
+    <string name="msg_cleaned_items_simple">Đã dọn %1$d mục</string>
+    <string name="msg_cleaned_items_with_size">Đã dọn %1$d mục • Trống %2$s</string>
+    <string name="msg_no_items_deleted">Chưa xóa mục nào. Hãy thử lại.</string>
+    <string name="msg_thank_you_rating">Cảm ơn bạn đã đánh giá SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Đã bắt đầu kiểm tra tuần.</string>
+    <string name="msg_weekly_notified">Thấy %1$d mục rác. Đã gửi thông báo.</string>
+    <string name="msg_weekly_perm_disabled">Thấy %1$d mục rác, nhưng đang tắt thông báo.</string>
+    <string name="msg_weekly_below_threshold">Thấy %1$d mục (dưới mức báo %2$d).</string>
+    <string name="msg_weekly_complete">Xong: tìm thấy %1$d mục.</string>
+    <string name="msg_expired_trash_confirm">%1$d mục rác đã quá 30 ngày. Mở thùng rác để xóa.</string>
+    <string name="msg_auto_purged_expired">Đã dọn %1$d mục rác quá 30 ngày.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Quy tắc quét</string>
+    <string name="scan_rule_screenshot_age">Tuổi ảnh chụp</string>
+    <string name="scan_rule_age_all">Tất cả</string>
+    <string name="scan_rule_age_days">%1$d ngày+</string>
+    <string name="scan_rule_heavy_media">Dung lượng tệp lớn</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">Độ nhạy mờ</string>
+    <string name="scan_rule_blur_strict">Cao</string>
+    <string name="scan_rule_blur_balanced">Vừa</string>
+    <string name="scan_rule_blur_lenient">Thấp</string>
+    <string name="scan_rule_rescan_hint">Tự quét lại khi đóng Cài đặt.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Ảnh đã sẵn sàng</string>
+    <string name="cd_cleaner">Dọn dẹp</string>
+    <string name="cd_privacy">Riêng tư</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">HƯỚNG DẪN NHANH</string>
+    <string name="swipe_guide_title">Cách dọn dẹp</string>
+    <string name="swipe_guide_desc">Vuốt trái để xóa, vuốt phải để giữ.</string>
+    <string name="swipe_guide_cta">BẮT ĐẦU VUỐT</string>
+    <string name="swipe_guide_discard">BỎ</string>
+    <string name="swipe_guide_keep">GIỮ</string>
+    <string name="swipe_guide_trash_short">XÓA</string>
+    <string name="swipe_guide_swipe_me">VUỐT TÔI</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">ĐÃ TIẾT KIỆM</string>
+    <string name="header_goal_gb">Mục tiêu %.0f GB</string>
+    <string name="header_goal_mb">Mục tiêu %.0f MB</string>
+    <string name="header_reclamation_progress">Mục tiêu (%1$d%%)</string>
+    <string name="header_items_cleaned_target">Đã dọn %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">Đang quét ảnh…</string>
+    <string name="header_analyzing_metadata">Đang tìm ảnh trùng &amp; ảnh rác</string>
+    <string name="header_privacy_strip">100% Ngoại tuyến • Riêng tư • Không quảng cáo</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">SẠCH SẼ!</string>
+    <string name="card_all_clean_desc">Bạn đã xem hết mục này.</string>
+    <string name="card_scan_again_btn">Quét lại</string>
+    <string name="card_undo_last_swipe">Hoàn tác</string>
+    <string name="cd_undo">Hoàn tác</string>
+    <string name="cd_swipe_trash">Vuốt xóa</string>
+    <string name="cd_swipe_keep">Vuốt giữ</string>
+    <string name="cd_zoom">Thu phóng</string>
+    <string name="cd_show_info">Chi tiết</string>
+    <string name="card_date_today">Hôm nay</string>
+    <string name="card_date_yesterday">Hôm qua</string>
+    <string name="card_date_this_week">Tuần này</string>
+    <string name="card_date_this_month">Tháng này</string>
+    <string name="card_date_older">Cũ hơn</string>
+    <string name="card_origin_screenshot">Ảnh chụp</string>
+    <string name="card_origin_whatsapp">WhatsApp / Mạng XH</string>
+    <string name="card_origin_camera">Máy ảnh</string>
+    <string name="card_origin_video">Video</string>
+    <string name="card_origin_gallery">Thư viện</string>
+    <string name="card_blur_metric">Độ nét: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d tệp</string>
+    <string name="scan_results_selected_ratio">Chọn %1$d / %2$d</string>
+    <string name="scan_results_tap_preview_hint">Chạm ảnh để xem • Chạm dấu tích để chọn</string>
+    <string name="scan_results_delete_all_cta">XÓA HẾT %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">XÓA %1$d MỤC (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d đ</string>
+    <string name="cd_include_in_delete">Đã chọn xóa</string>
+    <string name="cd_exclude_from_delete">Đã bỏ chọn</string>
+    <string name="cd_toggle_filters">Bộ lọc</string>
+    <string name="bulk_clean_cd">Dọn nhanh</string>
+    <string name="scan_results_summary_all_counts">%1$d Ảnh chụp • %2$d Trùng • %3$d Khác</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Ảnh trùng khớp (%1$s…)</string>
+    <string name="worker_reason_screenshot">Tỉ lệ màn hình (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Sạch sẽ</string>
+    <string name="storage_chart_zero_clutter">Ảnh rác</string>
+    <string name="storage_chart_no_clutter_desc">Không có rác. Thư viện của bạn rất gọn.</string>
+    <string name="cleanup_complete_title">DỌN DẸP XONG</string>
+    <string name="cleanup_complete_stats_summary">Đã dọn %1$d mục • Trống %2$s</string>
+    <string name="cleanup_complete_desc">Bộ nhớ đã nhẹ và gọn hơn.</string>
+    <string name="cleanup_complete_cta">XONG</string>
+    <string name="card_video_tap_play">VIDEO • CHẠM ĐỂ PHÁT</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Ảnh</string>
+    <string name="default_video_name">Video</string>
+    <string name="default_photo_numbered">Ảnh %1$d</string>
 </resources>

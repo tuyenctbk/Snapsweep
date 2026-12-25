@@ -35,19 +35,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.StorageStats
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.CyanPrimaryDark
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.LightBackground
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
@@ -71,19 +63,20 @@ fun StorageHeader(
     }
 
     val goalProgress = (stats.totalBytesFreed.toFloat() / targetBytes.toFloat()).coerceIn(0f, 1f)
-    val formattedTarget = remember(targetBytes) {
-        val gb = targetBytes / (1024f * 1024f * 1024f)
-        if (gb >= 1.0f) String.format("%.0f GB Goal", gb) else String.format("%.0f MB Goal", targetBytes / (1024f * 1024f))
+    val gbTarget = targetBytes / (1024f * 1024f * 1024f)
+    val formattedTarget = if (gbTarget >= 1.0f) {
+        stringResource(R.string.header_goal_gb, gbTarget)
+    } else {
+        stringResource(R.string.header_goal_mb, targetBytes / (1024f * 1024f))
     }
 
-    val rankTitle = remember(stats.totalBytesFreed) {
-        when {
-            stats.totalBytesFreed < 50 * 1024 * 1024L -> "🌱 Storage Starter"
-            stats.totalBytesFreed < 200 * 1024 * 1024L -> "🚀 Space Cadet"
-            stats.totalBytesFreed < 1000 * 1024 * 1024L -> "🏆 Storage Hero"
-            else -> "👑 Storage Master"
-        }
+    val rankTitleRes = when {
+        stats.totalBytesFreed < 50 * 1024 * 1024L -> R.string.rank_storage_starter
+        stats.totalBytesFreed < 200 * 1024 * 1024L -> R.string.rank_space_cadet
+        stats.totalBytesFreed < 1000 * 1024 * 1024L -> R.string.rank_storage_hero
+        else -> R.string.rank_storage_master
     }
+    val rankTitle = stringResource(rankTitleRes)
 
     Column(
         modifier = modifier
@@ -96,25 +89,24 @@ fun StorageHeader(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
                 .background(
-                    if (MaterialTheme.colorScheme.background == LightBackground) {
-                        Brush.linearGradient(
-                            colors = listOf(
-                                Color(0xFFF1F5F9),
-                                Color(0xFFE2E8F0),
-                                Color(0xFFEDE9FE)
-                            )
+                    Brush.linearGradient(
+                        colors = listOf(
+                            MaterialTheme.colorScheme.surface,
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
                         )
-                    } else {
-                        Brush.linearGradient(
-                            colors = listOf(
-                                Color(0xFF1E293B),
-                                Color(0xFF0F172A),
-                                Color(0xFF1E1B4B)
-                            )
-                        )
-                    }
+                    )
                 )
-                .border(1.dp, Brush.horizontalGradient(listOf(CyanPrimary.copy(alpha = 0.5f), DarkBorder)), RoundedCornerShape(24.dp))
+                .border(
+                    1.dp,
+                    Brush.horizontalGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                            MaterialTheme.colorScheme.outline
+                        )
+                    ),
+                    RoundedCornerShape(24.dp)
+                )
                 .padding(20.dp)
         ) {
             Column {
@@ -128,32 +120,32 @@ fun StorageHeader(
                             modifier = Modifier
                                 .size(42.dp)
                                 .clip(CircleShape)
-                                .background(CyanPrimary.copy(alpha = 0.15f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CleaningServices,
-                                contentDescription = "Cleaner",
-                                tint = CyanPrimary,
+                                contentDescription = stringResource(R.string.cd_cleaner),
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "SPACE SAVED DASHBOARD",
+                                text = stringResource(R.string.header_space_saved_dashboard),
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     letterSpacing = 1.2.sp,
                                     fontWeight = FontWeight.Bold
                                 ),
-                                color = TextMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
                                 text = stats.formattedFreedStorage,
                                 style = MaterialTheme.typography.headlineLarge.copy(
                                     fontWeight = FontWeight.Black
                                 ),
-                                color = TextPrimary
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
@@ -162,14 +154,14 @@ fun StorageHeader(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(12.dp))
-                            .background(EmeraldKeep.copy(alpha = 0.15f))
-                            .border(1.dp, EmeraldKeep.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f))
+                            .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = rankTitle,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = EmeraldKeep
+                            color = MaterialTheme.colorScheme.secondary
                         )
                     }
                 }
@@ -184,14 +176,14 @@ fun StorageHeader(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Reclamation Progress (${(goalProgress * 100).toInt()}%)",
+                            text = stringResource(R.string.header_reclamation_progress, (goalProgress * 100).toInt()),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = CyanPrimary
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "${stats.totalItemsCleaned} Items Cleaned • $formattedTarget",
+                            text = stringResource(R.string.header_items_cleaned_target, stats.totalItemsCleaned, formattedTarget),
                             style = MaterialTheme.typography.labelSmall,
-                            color = TextSecondary
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -203,8 +195,8 @@ fun StorageHeader(
                             .fillMaxWidth()
                             .height(8.dp)
                             .clip(RoundedCornerShape(4.dp)),
-                        color = CyanPrimary,
-                        trackColor = DarkSurfaceVariant
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
                     )
                 }
 
@@ -239,21 +231,21 @@ fun StorageHeader(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Column {
                                     Text(
-                                        text = "Scanning MediaStore...",
+                                        text = stringResource(R.string.header_scanning_mediastore),
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                        color = CyanPrimary
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "Analyzing metadata & finding duplicates",
+                                        text = stringResource(R.string.header_analyzing_metadata),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = TextMuted
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
                             Text(
                                 text = "${(animatedProgress * 100).toInt()}%",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -263,8 +255,8 @@ fun StorageHeader(
                                 .fillMaxWidth()
                                 .height(6.dp)
                                 .clip(RoundedCornerShape(3.dp)),
-                            color = CyanPrimary,
-                            trackColor = DarkSurfaceVariant
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
                     }
                 }
@@ -278,23 +270,23 @@ fun StorageHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .background(DarkSurface.copy(alpha = 0.6f))
-                .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
             Icon(
                 imageVector = Icons.Default.Shield,
-                contentDescription = "Privacy",
-                tint = EmeraldKeep,
+                contentDescription = stringResource(R.string.cd_privacy),
+                tint = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "100% On-Device & Offline • Zero Cloud • $0 Ads",
+                text = stringResource(R.string.header_privacy_strip),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                color = TextSecondary
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

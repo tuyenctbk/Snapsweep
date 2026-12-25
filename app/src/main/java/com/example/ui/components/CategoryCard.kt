@@ -35,14 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.CategorySummary
 import com.example.data.model.MediaCategory
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
 
 import androidx.compose.ui.res.stringResource
 import com.example.R
@@ -60,8 +52,8 @@ fun CategoryCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(DarkSurface)
-            .border(1.dp, DarkBorder, RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
             .clickable { onCleanClick(category) }
             .padding(16.dp)
             .testTag("category_card_${category.name.lowercase()}")
@@ -99,12 +91,12 @@ fun CategoryCard(
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold
                             ),
-                            color = TextPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = stringResource(category.descriptionResId),
                             style = MaterialTheme.typography.bodySmall,
-                            color = TextSecondary
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -113,7 +105,7 @@ fun CategoryCard(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(DarkSurfaceVariant)
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
@@ -135,19 +127,19 @@ fun CategoryCard(
                 Text(
                     text = stringResource(R.string.items_pending, summary.count),
                     style = MaterialTheme.typography.labelMedium,
-                    color = TextMuted
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f)
                 )
 
                 if (summary.count > 0) {
                     Button(
                         onClick = { onCleanClick(category) },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = badgeColor.copy(alpha = 0.2f),
+                            containerColor = badgeColor.copy(alpha = 0.16f),
                             contentColor = badgeColor
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
-                            .height(36.dp)
+                            .height(48.dp)
                             .testTag("btn_clean_${category.name.lowercase()}")
                     ) {
                         Icon(
@@ -165,7 +157,7 @@ fun CategoryCard(
                     Text(
                         text = stringResource(R.string.clean_status),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = EmeraldKeep
+                        color = MaterialTheme.colorScheme.secondary
                     )
                 }
             }

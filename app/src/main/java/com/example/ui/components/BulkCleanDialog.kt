@@ -12,10 +12,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.PhonelinkSetup
@@ -32,20 +33,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.RoseTrash
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
+import com.example.R
 
 @Composable
 fun BulkCleanDialog(
@@ -69,25 +62,27 @@ fun BulkCleanDialog(
                 .fillMaxWidth()
                 .padding(16.dp)
                 .clip(RoundedCornerShape(28.dp))
-                .border(1.dp, DarkBorder, RoundedCornerShape(28.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(28.dp))
                 .testTag("bulk_clean_dialog"),
-            colors = CardDefaults.cardColors(containerColor = DarkSurface)
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape)
-                        .background(RoseTrash.copy(alpha = 0.15f)),
+                        .background(MaterialTheme.colorScheme.error.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.DeleteSweep,
-                        contentDescription = "Bulk Clean",
-                        tint = RoseTrash,
+                        contentDescription = stringResource(R.string.bulk_clean_cd),
+                        tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(36.dp)
                     )
                 }
@@ -95,17 +90,17 @@ fun BulkCleanDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Bulk Clean Items?",
+                    text = stringResource(R.string.bulk_clean_dialog_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = TextPrimary
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Automatically queue all identified junk screenshots and low-sharpness photos for deletion.",
+                    text = stringResource(R.string.bulk_clean_dialog_desc),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp)
                 )
 
@@ -116,7 +111,7 @@ fun BulkCleanDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(DarkSurfaceVariant)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -130,20 +125,20 @@ fun BulkCleanDialog(
                             Icon(
                                 imageVector = Icons.Default.PhonelinkSetup,
                                 contentDescription = null,
-                                tint = CyanPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Old Screenshots",
+                                text = stringResource(R.string.category_old_screenshots_title),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = TextPrimary
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "$screenshotsCount items",
+                            text = stringResource(R.string.items_count_label, screenshotsCount),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = CyanPrimary
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
 
@@ -157,20 +152,20 @@ fun BulkCleanDialog(
                             Icon(
                                 imageVector = Icons.Default.BlurOn,
                                 contentDescription = null,
-                                tint = Color(0xFFF59E0B),
+                                tint = MaterialTheme.colorScheme.tertiary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Blurry & Out of Focus",
+                                text = stringResource(R.string.category_blurry_photos_title),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = TextPrimary
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "$blurryCount items",
+                            text = stringResource(R.string.items_count_label, blurryCount),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFFF59E0B)
+                            color = MaterialTheme.colorScheme.tertiary
                         )
                     }
 
@@ -178,7 +173,7 @@ fun BulkCleanDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(1.dp)
-                            .background(DarkBorder)
+                            .background(MaterialTheme.colorScheme.outline)
                     )
 
                     // Total row
@@ -188,14 +183,14 @@ fun BulkCleanDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Total Space Reclaimable",
+                            text = stringResource(R.string.total_space_reclaimable),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = TextPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = formattedTotalSize,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Black),
-                            color = RoseTrash
+                            color = MaterialTheme.colorScheme.error
                         )
                     }
                 }
@@ -208,22 +203,31 @@ fun BulkCleanDialog(
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text(text = "Cancel", color = TextSecondary)
+                        Text(
+                            text = stringResource(R.string.cancel),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
 
                     Button(
                         onClick = onConfirmBulkClean,
-                        modifier = Modifier.weight(1.2f),
-                        colors = ButtonDefaults.buttonColors(containerColor = RoseTrash),
+                        modifier = Modifier
+                            .weight(1.2f)
+                            .height(48.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(
-                            text = "BULK CLEAN ($totalCount)",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White
+                            text = stringResource(R.string.bulk_clean_cta, totalCount),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                         )
                     }
                 }

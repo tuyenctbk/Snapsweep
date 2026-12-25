@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Opslag opschonen</string>
+    <string name="duplicate_photos">Dubbele foto\'s</string>
+    <string name="screenshots">Schermafbeeldingen</string>
+    <string name="blurry_photos">Wazige foto\'s</string>
+    <string name="large_files">Grote bestanden</string>
+    <string name="similar_photos">Vergelijkbare foto\'s</string>
+    <string name="documents">Documenten</string>
+    <string name="swipe_cleaner">Veeg-opruimer</string>
+    <string name="settings">Instellingen</string>
+    <string name="free_up_space">Ruimte vrijmaken</string>
+    <string name="storage_used">Gebruikte opslag</string>
+    <string name="permission_required">Toestemming vereist</string>
+    <string name="grant_permission">Toegang toestaan</string>
+
+    <string name="monthly_cleanup_report">Maandrapport</string>
+    <string name="cleanup_streak">Opruimreeks</string>
+    <string name="auto_purge">Prullenbak automatisch legen</string>
+    <string name="auto_purge_desc">Verwijder prullenbakitems na 30 dagen</string>
+    <string name="total_space_freed">Vrijgemaakte ruimte</string>
+    <string name="share_report">Rapport delen</string>
+    <string name="close">Sluiten</string>
+    <string name="view">Bekijken</string>
+    <string name="sort_by">Sorteren</string>
+    <string name="highest_clutter">Meeste rommel</string>
+    <string name="largest_first">Grootste eerst</string>
+    <string name="newest_first">Nieuwste eerst</string>
+    <string name="oldest_first">Oudste eerst</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Privacy &amp; Veiligheid</string>
+    <string name="privacy_info_subtitle">100% op het apparaat scannen</string>
+    <string name="privacy_on_device_title">Geen clouduploads</string>
+    <string name="privacy_on_device_desc">Alle scans en opschoningen gebeuren op uw telefoon. Foto\'s verlaten het apparaat nooit.</string>
+    <string name="privacy_files_scanned_title">Alleen lokale bestanden</string>
+    <string name="privacy_files_scanned_desc">SnapSweep controleert alleen lokale foto\'s en video\'s om rommel te verwijderen.</string>
+    <string name="privacy_permissions_title">Fototoestemming</string>
+    <string name="privacy_permissions_desc">Mediatoegang wordt alleen gebruikt om voorbeelden te tonen en rommel te vinden.</string>
+    <string name="privacy_guarantee_title">Geen tracking</string>
+    <string name="privacy_guarantee_desc">Uw foto\'s worden nooit verzameld, op afstand geanalyseerd of gedeeld.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Batterijbesparing</string>
+    <string name="power_saving_desc">Pauzeer achtergrondscans onder 20% batterij</string>
+    <string name="power_saving_status_active">Gepauzeerd (batterij onder 20%)</string>
+    <string name="power_saving_status_normal">Actief (batterij normaal)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Snel ruimte vrijmaken</string>
+    <string name="onboarding_sub_1">Vind wazige foto\'s, oude screenshots, duplicaten en grote video\'s in seconden.</string>
+    <string name="onboarding_badge_1">SNELLE FOTO-OPRUIMER</string>
+
+    <string name="onboarding_title_2">100% Privé &amp; Offline</string>
+    <string name="onboarding_sub_2">Uw foto\'s blijven op uw telefoon. Alles werkt lokaal zonder uploads.</string>
+    <string name="onboarding_badge_2">GEEN CLOUDUPLOADS</string>
+
+    <string name="onboarding_title_3">Veeg om op te ruimen</string>
+    <string name="onboarding_sub_3">Veeg naar links voor prullenbak, rechts om te bewaren. Controleer voor verwijderen.</string>
+    <string name="onboarding_badge_3">EENVOUDIG VEGEN</string>
+
+    <string name="onboarding_title_4">Fototoegang toestaan</string>
+    <string name="onboarding_sub_4">Geef galerijtoegang zodat SnapSweep uw foto\'s offline kan scannen.</string>
+    <string name="onboarding_badge_4">OPSLAGTOESTEMMING</string>
+
+    <string name="skip">Overslaan</string>
+    <string name="back">Terug</string>
+    <string name="get_started">Aan de slag</string>
+    <string name="next">Volgende</string>
+    <string name="access_approved">Toegang verleend</string>
+    <string name="grant_storage_access">Fototoegang toestaan</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Oude screenshots</string>
+    <string name="category_old_screenshots_desc">Oudere schermafbeeldingen</string>
+    <string name="category_blurry_photos_title">Wazige foto\'s</string>
+    <string name="category_blurry_photos_desc">Onscherpe of bewogen foto\'s</string>
+    <string name="category_similar_bursts_title">Vergelijkbaar &amp; Burst</string>
+    <string name="category_similar_bursts_desc">Duplicaten &amp; serieopnamen</string>
+    <string name="category_receipts_docs_title">Bonnen &amp; Documenten</string>
+    <string name="category_receipts_docs_desc">Facturen, notities &amp; papieren</string>
+    <string name="category_travel_title">Reizen &amp; Trips</string>
+    <string name="category_travel_desc">Uitstapjes &amp; landschappen</string>
+    <string name="category_food_title">Eten &amp; Drinken</string>
+    <string name="category_food_desc">Maaltijden &amp; drankjes</string>
+    <string name="category_pets_title">Huisdieren</string>
+    <string name="category_pets_desc">Honden, katten &amp; dieren</string>
+    <string name="category_heavy_media_title">Grote media</string>
+    <string name="category_heavy_media_desc">Grote foto\'s &amp; video\'s</string>
+    <string name="category_on_this_day_title">Op deze dag</string>
+    <string name="category_on_this_day_desc">Herinneringen van voorgaande jaren</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">GROEPSVERWIJDERING</string>
+    <string name="local_gallery">LOKALE GALERIJ</string>
+    <string name="select_multiple">Selecteren</string>
+    <string name="group_by">Groep:</string>
+    <string name="photos_selected">%1$d geselecteerd</string>
+    <string name="to_free">%1$s vrijmaken</string>
+    <string name="delete_selected">Selectie verwijderen</string>
+    <string name="delete_selected_title">Geselecteerde foto\'s verwijderen?</string>
+    <string name="delete_selected_confirm">%1$d foto\'s permanent verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_button">Verwijderen</string>
+    <string name="cancel">Annuleren</string>
+
+    <string name="all_clean">ALLES SCHOON!</string>
+    <string name="all_reviewed">Alles hier is beoordeeld.</string>
+    <string name="scan_library_again">Opnieuw scannen</string>
+    <string name="media_properties">Fotogegevens</string>
+    <string name="filename">Naam</string>
+    <string name="path">Map</string>
+    <string name="date_taken">Datum</string>
+    <string name="resolution">Grootte (px)</string>
+    <string name="file_size">Bestandsgrootte</string>
+    <string name="category">Categorie</string>
+    <string name="blur_metric">Scherpte</string>
+    <string name="unknown">Onbekend</string>
+    <string name="undo_last_swipe">Veeg ongedaan maken</string>
+    <string name="keep">BEWAREN</string>
+    <string name="trash">PRULLENBAK</string>
+    <string name="item_moved_to_trash">Naar prullenbak • Tik om te herstellen</string>
+    <string name="item_of_count">%1$d van %2$d</string>
+    <string name="sort_label">SORTEREN:</string>
+    <string name="items_pending">%1$d over</string>
+    <string name="swipe_clean_btn">VEEG-OPRUIMER</string>
+    <string name="clean_status">Schoon!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Alles selecteren</string>
+    <string name="deselect_all">Wissen</string>
+    <string name="select_filtered">Gefilterde selecteren</string>
+    <string name="select_low_quality">Lage res. selecteren</string>
+    <string name="filter_by">Filter:</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_low_quality">Lage res.</string>
+    <string name="filter_screenshots">Screenshots</string>
+    <string name="filter_large_files">Groot</string>
+    <string name="filter_duplicates">Duplicaten</string>
+    <string name="no_photos_match_filter">Geen foto\'s voldoen aan dit filter.</string>
+    <string name="low_quality_badge">Lage res.</string>
+    <string name="screenshot_badge">Screenshot</string>
+    <string name="group_date_taken">Datum</string>
+    <string name="group_app_origin">Bron</string>
+    <string name="group_all">Alle</string>
+    <string name="loading_photos_gallery">Foto\'s laden…</string>
+    <string name="no_photos_gallery_title">Geen foto\'s gevonden</string>
+    <string name="no_photos_gallery_desc">Controleer of fototoegang is toegestaan.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Opslagverdeling</string>
+    <string name="storage_distribution_subtitle">Rommel per categorie</string>
+    <string name="storage_chart_screenshots">Screenshots</string>
+    <string name="storage_chart_duplicates">Duplicaten</string>
+    <string name="storage_chart_blurry">Wazig</string>
+    <string name="storage_chart_heavy">Grote media</string>
+    <string name="storage_chart_other">Overig</string>
+    <string name="storage_chart_total">Totale rommel</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Screenshots</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Wekelijkse scan</string>
+    <string name="weekly_scan_desc">Scant wekelijks op de achtergrond naar rommel.</string>
+    <string name="weekly_scan_notification_title">Wekelijkse SnapSweep-opruiming</string>
+    <string name="weekly_scan_notification_body">%1$d onnodige items gevonden (%2$d screenshots, %3$d wazig). Tik om op te ruimen.</string>
+    <string name="auto_scheduled_status">Wekelijkse scan: elke 7 dagen</string>
+    <string name="run_weekly_scan_now">Nu scannen</string>
+    <string name="weekly_scan_completed">Wekelijkse scan voltooid.</string>
+    <string name="scan_summary_title">Scanoverzicht</string>
+    <string name="smart_cleanup_queues">OPRUIMCATEGORIEËN</string>
+    <string name="offline_ai_badge">Op apparaat</string>
+    <string name="local_gallery_preview">GALERIJ</string>
+    <string name="content_resolver_badge">Telefoonfoto\'s</string>
+    <string name="one_tap_bulk_clean">SNEL OPRUIMEN</string>
+    <string name="pending_trash_queue">PRULLENBAKWACHTRIJ</string>
+    <string name="items_to_free_count">%1$d items • %2$s</string>
+    <string name="purge_button">LEGEN</string>
+    <string name="bulk_delete_prompt">%1$d rommelitems opruimen</string>
+    <string name="screenshots_and_blurry_detected">Oude screenshots &amp; wazige foto\'s</string>
+    <string name="clean_now_btn">NU OPRUIMEN</string>
+    <string name="total_clutter">Gevonden rommel</string>
+    <string name="found_deletable_files">%1$d items klaar voor controle</string>
+    <string name="burst_keep_best_hint">Beste foto bewaard • Tik op een foto om te bewaren</string>
+    <string name="burst_groups_count">%1$d groepen</string>
+    <string name="burst_group_label">Burst #%1$d (%2$d foto\'s)</string>
+    <string name="burst_reclaim_label">Bespaar %1$s</string>
+    <string name="best_shot_badge">BESTE</string>
+    <string name="delete_badge">WISSEN</string>
+    <string name="sharpest_hint">Scherpste</string>
+    <string name="delete_duplicates_cta">VERWIJDER %1$d DUPLICATEN (%2$s)</string>
+    <string name="scan_clean_empty">Geen items gevonden. Uw galerij is schoon.</string>
+    <string name="weekly_threshold_label">Melding als rommel bereikt:</string>
+    <string name="weekly_threshold_value">%1$d+ items</string>
+    <string name="notifications_disabled_hint">Schakel meldingen in voor wekelijkse waarschuwingen.</string>
+    <string name="enable_notifications_btn">INSCHAKELEN</string>
+    <string name="notifications_enabled_badge">Meldingen aan</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Prullenbak</string>
+    <string name="tab_kept_photos">Bewaard</string>
+    <string name="tab_cleanup_history">Geschiedenis</string>
+    <string name="trash_sheet_title">Prullenbakwachtrij</string>
+    <string name="trash_sheet_subtitle">%1$d items • %2$s</string>
+    <string name="trash_confirm_banner">Verwijder items definitief om %1$s vrij te maken.</string>
+    <string name="trash_empty_message">Prullenbakwachtrij is leeg.</string>
+    <string name="restore_action">Herstellen</string>
+    <string name="confirm_delete_all_btn">ALLES VERWIJDEREN (%1$s)</string>
+    <string name="kept_photos_title">Bewaarde foto\'s</string>
+    <string name="kept_photos_subtitle">%1$d bewaarde items verborgen voor scans</string>
+    <string name="kept_empty_message">Nog geen bewaarde foto\'s. Veeg naar rechts om te bewaren.</string>
+    <string name="kept_photo_label">Bewaarde foto</string>
+    <string name="kept_video_label">Bewaarde video</string>
+    <string name="kept_on_date">Bewaard op %1$s</string>
+    <string name="unkeep_action">Terug naar controle</string>
+    <string name="restore_all_kept_btn">Alle bewaarde foto\'s herstellen</string>
+    <string name="cleanup_history_title">Geschiedenis</string>
+    <string name="cleanup_history_subtitle">%1$d recente opschoningen</string>
+    <string name="history_empty_message">Nog geen opruimgeschiedenis.</string>
+    <string name="history_summary_banner">%1$d items opgeruimd • %2$s vrijgemaakt</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Thema</string>
+    <string name="theme_dark_title">Donker</string>
+    <string name="theme_dark_subtitle">Donkere kleuren, rustig voor de ogen</string>
+    <string name="theme_light_title">Licht</string>
+    <string name="theme_light_subtitle">Heldere, contrastrijke weergave</string>
+    <string name="theme_system_title">Systeemstandaard</string>
+    <string name="theme_system_subtitle">Volgt apparaattema</string>
+    <string name="settings_trash_rules">Prullenbakregels</string>
+    <string name="settings_recurring_scans">Wekelijkse achtergrondscan</string>
+    <string name="weekly_scan_dynamic_desc">Controleert wekelijks en waarschuwt bij %1$d+ rommelitems.</string>
+    <string name="scan_hashes_btn">NU SCANNEN</string>
+    <string name="test_weekly_btn">WEKELIJKSE CHECK</string>
+    <string name="settings_guide_feedback">Hulp &amp; Feedback</string>
+    <string name="guide_btn">Gids</string>
+    <string name="reset_btn">Resetten</string>
+    <string name="rate_app_btn">App beoordelen</string>
+    <string name="privacy_seal_title">100% op het apparaat scannen</string>
+    <string name="privacy_seal_desc">Foto\'s blijven op uw apparaat. Tik voor details.</string>
+    <string name="info_btn">INFO</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Snel opruimen?</string>
+    <string name="bulk_clean_dialog_desc">Voeg oude screenshots en wazige foto\'s toe aan de Prullenbak.</string>
+    <string name="items_count_label">%1$d items</string>
+    <string name="total_space_reclaimable">Vrij te maken ruimte</string>
+    <string name="bulk_clean_cta">NAAR PRULLENBAK (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Voortgang %1$s</string>
+    <string name="monthly_progress_subtitle">Uw overzicht van bespaarde opslag</string>
+    <string name="photos_purged_label">Opgeruimde items</string>
+    <string name="streak_days_value">%1$d dagen</string>
+    <string name="active_streak_label">Reeks</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">SnapSweep delen</string>
+    <string name="share_app_subtitle">Help vrienden telefoonruimte vrijmaken</string>
+    <string name="share_button">Delen</string>
+    <string name="share_app_message">Ik heb telefoonruimte vrijgemaakt met SnapSweep! Download op Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">SnapSweep delen via</string>
+    <string name="rate_dialog_title">Blij met SnapSweep?</string>
+    <string name="rate_dialog_subtitle">Tik op een ster om uw ervaring te beoordelen.</string>
+    <string name="rate_star_desc">%1$d sterren</string>
+    <string name="rate_on_play_store_btn">Beoordelen op Google Play</string>
+    <string name="submit_rating_btn">Beoordeling verzenden</string>
+    <string name="maybe_later_btn">Misschien later</string>
+    <string name="rate_thank_you_title">Bedankt!</string>
+    <string name="rate_thank_you_desc">Bedankt voor uw beoordeling van %1$d sterren!</string>
+    <string name="done_btn">Gereed</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Prullenbak</string>
+    <string name="keep_action">Bewaren</string>
+    <string name="zoom_reset">Zoom resetten</string>
+    <string name="zoom_level_label">Zoom: %1$d%%</string>
+    <string name="video_playback_error">Kan deze video niet afspelen.</string>
+    <string name="exact_dup_group_label">Exacte kopie #%1$d (%2$d bestanden)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Fotoscanmeldingen</string>
+    <string name="media_scan_channel_desc">Meldingen voor achtergrondfotoscans</string>
+    <string name="media_scan_notif_title">SnapSweep-scan</string>
+    <string name="media_scan_notif_found">%1$d duplicaten en %2$d screenshots gevonden</string>
+    <string name="media_scan_notif_clean">Scan voltooid. Geen rommel gevonden.</string>
+    <string name="power_saving_notif_title">SnapSweep Batterijbesparing</string>
+    <string name="power_saving_notif_body">Scan gepauzeerd onder 20% batterij</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Scan vernieuwen</string>
+    <string name="on_this_day_badge">OP DEZE DAG</string>
+    <string name="on_this_day_desc">%1$d foto\'s van deze dag uit voorgaande jaren.</string>
+    <string name="review_memories_cta">BEKIJK %1$d HERINNERINGEN</string>
+    <string name="streak_days_short">%1$d-daagse reeks</string>
+    <string name="streak_keep_going">Blijf dagelijks opruimen!</string>
+    <string name="streak_start_today">Ruim vandaag op om te beginnen</string>
+    <string name="monthly_report_short">Maandrapport</string>
+    <string name="monthly_report_short_desc">Besparingen &amp; statistieken</string>
+    <string name="detailed_scan_results_title">Scanresultaten</string>
+    <string name="scan_results_summary_counts">%1$d Screenshots • %2$d Duplicaten</string>
+    <string name="analyze_btn">BEKIJKEN</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">Deze maand vrijgemaakt</string>
+    <string name="all_time_summary_label">Totaal: %1$s vrijgemaakt • %2$d items</string>
+    <string name="rank_label">Niveau: %1$s</string>
+    <string name="rank_storage_master">Opslagmeester</string>
+    <string name="rank_storage_hero">Opslagheld</string>
+    <string name="rank_space_cadet">Ruimteverkenner</string>
+    <string name="rank_storage_starter">Starter</string>
+    <string name="share_report_subject">Mijn %1$s SnapSweep-rapport</string>
+    <string name="share_report_body">Mijn SnapSweep-rapport (%1$s)\nDeze maand: %2$s vrijgemaakt (%3$d items)\nTotaal: %4$s vrijgemaakt (%5$d items)\nReeks: %6$d dagen\nNiveau: %7$s</string>
+    <string name="share_report_chooser">Rapport delen</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Vandaag</string>
+    <string name="gallery_group_yesterday">Gisteren</string>
+    <string name="gallery_group_this_week">Deze week</string>
+    <string name="gallery_group_this_month">Deze maand</string>
+    <string name="gallery_group_older">Ouder</string>
+    <string name="gallery_group_screenshots">Screenshots</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Camera</string>
+    <string name="gallery_group_downloads">Overige mappen</string>
+    <string name="gallery_group_photos">Foto\'s</string>
+    <string name="gallery_filter_empty_hint">Probeer een ander filter hierboven.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">TOEGANG VERLEEND</string>
+    <string name="perm_card_partial_badge">GESELECTEERDE FOTO\'S</string>
+    <string name="perm_card_required_badge">TOESTEMMING VEREIST</string>
+    <string name="perm_card_granted_title">Klaar om foto\'s &amp; video\'s te scannen</string>
+    <string name="perm_card_partial_title">Geselecteerde foto\'s scannen</string>
+    <string name="perm_card_required_title">Toegang tot foto\'s &amp; video\'s toestaan</string>
+    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_granted_desc">Volledige lokale fototoegang is actief. Alles wordt op uw telefoon gescand.</string>
+    <string name="perm_card_partial_desc">Uw geselecteerde foto\'s worden gescand. Tik op Foto\'s beheren om meer toe te voegen.</string>
+    <string name="perm_card_required_desc">Geef fototoegang om duplicaten, wazige foto\'s en oude screenshots te vinden. Alles werkt offline.</string>
+    <string name="perm_badge_images">Afbeeldingen</string>
+    <string name="perm_badge_videos">Video\'s</string>
+    <string name="perm_partial_tag">Geselecteerd</string>
+    <string name="perm_manage_photos_btn">FOTO\'S BEHEREN</string>
+    <string name="perm_grant_access_btn">TOEGANG TOESTAAN</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Foto teruggezet naar controle</string>
+    <string name="msg_all_kept_restored">Alle bewaarde foto\'s teruggezet naar controle</string>
+    <string name="msg_bg_scan_initiated">Scan gestart…</string>
+    <string name="msg_bg_scan_tagged_summary">%1$d duplicaten &amp; %2$d screenshots gevonden.</string>
+    <string name="msg_bg_scan_complete">Scan voltooid. %1$d items klaar voor controle.</string>
+    <string name="msg_bg_scan_failed">Scan kon niet worden voltooid.</string>
+    <string name="msg_bg_scan_running">Foto\'s en screenshots scannen…</string>
+    <string name="msg_added_to_trash_queue">%1$d items verplaatst naar Prullenbak.</string>
+    <string name="msg_cleaned_items_simple">%1$d items opgeruimd</string>
+    <string name="msg_cleaned_items_with_size">%1$d items opgeruimd • %2$s vrijgemaakt</string>
+    <string name="msg_no_items_deleted">Geen items verwijderd. Probeer opnieuw.</string>
+    <string name="msg_thank_you_rating">Bedankt voor uw beoordeling van SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Wekelijkse controle gestart.</string>
+    <string name="msg_weekly_notified">%1$d rommelitems gevonden. Melding verzonden.</string>
+    <string name="msg_weekly_perm_disabled">%1$d items gevonden, maar meldingen staan uit.</string>
+    <string name="msg_weekly_below_threshold">%1$d items gevonden (onder meldingsdrempel van %2$d).</string>
+    <string name="msg_weekly_complete">Wekelijkse controle klaar: %1$d items gevonden.</string>
+    <string name="msg_expired_trash_confirm">%1$d prullenbakitems zijn ouder dan 30 dagen. Open Prullenbak om te wissen.</string>
+    <string name="msg_auto_purged_expired">%1$d prullenbakitems ouder dan 30 dagen gewist.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Scanregels</string>
+    <string name="scan_rule_screenshot_age">Leeftijd screenshots</string>
+    <string name="scan_rule_age_all">Alle</string>
+    <string name="scan_rule_age_days">%1$dd+</string>
+    <string name="scan_rule_heavy_media">Grote bestandsgrootte</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">Onscherptegevoeligheid</string>
+    <string name="scan_rule_blur_strict">Streng</string>
+    <string name="scan_rule_blur_balanced">Gebalanceerd</string>
+    <string name="scan_rule_blur_lenient">Soepel</string>
+    <string name="scan_rule_rescan_hint">Scant automatisch opnieuw bij het sluiten van Instellingen.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Geselecteerde foto\'s gereed</string>
+    <string name="cd_cleaner">Opruimer</string>
+    <string name="cd_privacy">Privacy</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">SNELLE GIDS</string>
+    <string name="swipe_guide_title">Hoe op te ruimen</string>
+    <string name="swipe_guide_desc">Veeg naar links om weg te gooien of rechts om te bewaren.</string>
+    <string name="swipe_guide_cta">BEGIN MET VEGEN</string>
+    <string name="swipe_guide_discard">WEGGOOIEN</string>
+    <string name="swipe_guide_keep">BEWAREN</string>
+    <string name="swipe_guide_trash_short">PRULLENBAK</string>
+    <string name="swipe_guide_swipe_me">VEEG MIJ</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">BESPAARDE RUIMTE</string>
+    <string name="header_goal_gb">%.0f GB doel</string>
+    <string name="header_goal_mb">%.0f MB doel</string>
+    <string name="header_reclamation_progress">Doel (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d Opgeruimd • %2$s</string>
+    <string name="header_scanning_mediastore">Uw foto\'s scannen…</string>
+    <string name="header_analyzing_metadata">Controleren op duplicaten &amp; rommel</string>
+    <string name="header_privacy_strip">100% Offline • Privé • Geen reclame</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">ALLES SCHOON!</string>
+    <string name="card_all_clean_desc">Alles hier is beoordeeld.</string>
+    <string name="card_scan_again_btn">Opnieuw scannen</string>
+    <string name="card_undo_last_swipe">Veeg ongedaan maken</string>
+    <string name="cd_undo">Ongedaan maken</string>
+    <string name="cd_swipe_trash">Naar prullenbak vegen</string>
+    <string name="cd_swipe_keep">Bewaren vegen</string>
+    <string name="cd_zoom">Zoomen</string>
+    <string name="cd_show_info">Gegevens</string>
+    <string name="card_date_today">Vandaag</string>
+    <string name="card_date_yesterday">Gisteren</string>
+    <string name="card_date_this_week">Deze week</string>
+    <string name="card_date_this_month">Deze maand</string>
+    <string name="card_date_older">Ouder</string>
+    <string name="card_origin_screenshot">Screenshot</string>
+    <string name="card_origin_whatsapp">WhatsApp / Sociaal</string>
+    <string name="card_origin_camera">Camera</string>
+    <string name="card_origin_video">Video</string>
+    <string name="card_origin_gallery">Galerij</string>
+    <string name="card_blur_metric">Scherpte: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d bestanden</string>
+    <string name="scan_results_selected_ratio">%1$d van %2$d geselecteerd</string>
+    <string name="scan_results_tap_preview_hint">Tik op foto voor voorbeeld • Tik op vinkje om toe te voegen</string>
+    <string name="scan_results_delete_all_cta">VERWIJDER ALLE %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">VERWIJDER %1$d GESELECTEERDE (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d ptn</string>
+    <string name="cd_include_in_delete">Geselecteerd voor verwijderen</string>
+    <string name="cd_exclude_from_delete">Uitgesloten van verwijderen</string>
+    <string name="cd_toggle_filters">Filters tonen/verbergen</string>
+    <string name="bulk_clean_cd">Snel opruimen</string>
+    <string name="scan_results_summary_all_counts">%1$d Screenshots • %2$d Duplicaten • %3$d Meer</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Exact duplicaat (%1$s…)</string>
+    <string name="worker_reason_screenshot">Schermafbeelding (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Helemaal schoon</string>
+    <string name="storage_chart_zero_clutter">Gevonden rommel</string>
+    <string name="storage_chart_no_clutter_desc">Geen rommel gevonden. Uw galerij ziet er schoon uit.</string>
+    <string name="cleanup_complete_title">OPRUIMING VOLTOOID</string>
+    <string name="cleanup_complete_stats_summary">%1$d items opgeruimd • %2$s vrijgemaakt</string>
+    <string name="cleanup_complete_desc">Uw opslag is schoner en lichter.</string>
+    <string name="cleanup_complete_cta">GEREED</string>
+    <string name="card_video_tap_play">VIDEO • TIK OM AF TE SPELEN</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Foto</string>
+    <string name="default_video_name">Video</string>
+    <string name="default_photo_numbered">Foto %1$d</string>
+</resources>

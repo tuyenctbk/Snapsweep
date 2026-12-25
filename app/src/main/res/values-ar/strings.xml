@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">تنظيف التخزين</string>
+    <string name="duplicate_photos">الصور المكررة</string>
+    <string name="screenshots">لقطات الشاشة</string>
+    <string name="blurry_photos">الصور الضبابية</string>
+    <string name="large_files">الملفات الكبيرة</string>
+    <string name="similar_photos">الصور المتشابهة</string>
+    <string name="documents">المستندات</string>
+    <string name="swipe_cleaner">التنظيف بالسحب</string>
+    <string name="settings">الإعدادات</string>
+    <string name="free_up_space">توفير مساحة</string>
+    <string name="storage_used">المساحة المستخدمة</string>
+    <string name="permission_required">الإذن مطلوب</string>
+    <string name="grant_permission">السماح بالوصول</string>
+
+    <string name="monthly_cleanup_report">التقرير الشهري</string>
+    <string name="cleanup_streak">سلسلة التنظيف</string>
+    <string name="auto_purge">تفريغ السلة تلقائياً</string>
+    <string name="auto_purge_desc">حذف عناصر السلة بعد 30 يوماً</string>
+    <string name="total_space_freed">المساحة المحررة</string>
+    <string name="share_report">مشاركة التقرير</string>
+    <string name="close">إغلاق</string>
+    <string name="view">عرض</string>
+    <string name="sort_by">ترتيب حسب</string>
+    <string name="highest_clutter">الأكثر فوضى</string>
+    <string name="largest_first">الأكبر أولاً</string>
+    <string name="newest_first">الأحدث أولاً</string>
+    <string name="oldest_first">الأقدم أولاً</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">الخصوصية والأمان</string>
+    <string name="privacy_info_subtitle">فحص 100% على الجهاز</string>
+    <string name="privacy_on_device_title">بلا رفع للسحابة</string>
+    <string name="privacy_on_device_desc">يتم الفحص والتنظيف على هاتفك فقط. صورك لا تغادر جهازك أبداً.</string>
+    <string name="privacy_files_scanned_title">ملفات محلية فقط</string>
+    <string name="privacy_files_scanned_desc">يفحص SnapSweep الصور ومقاطع الفيديو المحلية فقط لإزالة الفوضى.</string>
+    <string name="privacy_permissions_title">إذن الصور</string>
+    <string name="privacy_permissions_desc">يُستخدم الوصول للوسائط فقط لعرض المعاينات والعثور على الملفات غير الضرورية.</string>
+    <string name="privacy_guarantee_title">بلا تتبع</string>
+    <string name="privacy_guarantee_desc">لا يتم جمع صورك أو تحليلها عن بُعد أو مشاركتها أبداً.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">موفر البطارية</string>
+    <string name="power_saving_desc">إيقاف الفحص في الخلفية عند انخفاض البطارية عن 20%</string>
+    <string name="power_saving_status_active">متوقف مؤقتاً (البطارية أقل من 20%)</string>
+    <string name="power_saving_status_normal">نشط (البطارية طبيعية)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">وفر مساحة بسرعة</string>
+    <string name="onboarding_sub_1">اعثر على الصور الضبابية ولقطات الشاشة القديمة والمكررة والفيديوهات الكبيرة في ثوانٍ.</string>
+    <string name="onboarding_badge_1">منظف صور سريع</string>
+
+    <string name="onboarding_title_2">خاص 100% ودون إنترنت</string>
+    <string name="onboarding_sub_2">صورك تبقى على هاتفك. يعمل كل شيء محلياً دون أي رفع.</string>
+    <string name="onboarding_badge_2">بلا رفع للسحابة</string>
+
+    <string name="onboarding_title_3">اسحب للتنظيف</string>
+    <string name="onboarding_sub_3">اسحب لليسار للنقل للسلة، ولليمين للاحتفاظ. راجع السلة قبل الحذف.</string>
+    <string name="onboarding_badge_3">مراجعة سهلة بالسحب</string>
+
+    <string name="onboarding_title_4">السماح بالوصول للصور</string>
+    <string name="onboarding_sub_4">اسمح بالوصول للمعرض ليتمكن SnapSweep من فحص صورك دون إنترنت.</string>
+    <string name="onboarding_badge_4">إذن التخزين</string>
+
+    <string name="skip">تخطي</string>
+    <string name="back">رجوع</string>
+    <string name="get_started">ابدأ الآن</string>
+    <string name="next">التالي</string>
+    <string name="access_approved">تم منح الوصول</string>
+    <string name="grant_storage_access">السماح بالوصول للصور</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">لقطات شاشة قديمة</string>
+    <string name="category_old_screenshots_desc">لقطات شاشة قديمة</string>
+    <string name="category_blurry_photos_title">صور ضبابية</string>
+    <string name="category_blurry_photos_desc">لقطات غير واضحة أو مهزوزة</string>
+    <string name="category_similar_bursts_title">متشابهة ومتتالية</string>
+    <string name="category_similar_bursts_desc">صور مكررة ومتتالية</string>
+    <string name="category_receipts_docs_title">إيصالات ومستندات</string>
+    <string name="category_receipts_docs_desc">فواتير وملاحظات وأوراق</string>
+    <string name="category_travel_title">السفر والرحلات</string>
+    <string name="category_travel_desc">رحلات ومناظر طبيعية</string>
+    <string name="category_food_title">طعام ومشروبات</string>
+    <string name="category_food_desc">وجبات ومشروبات</string>
+    <string name="category_pets_title">الحيوانات الأليفة</string>
+    <string name="category_pets_desc">كلاب وقطط وحيوانات أليفة</string>
+    <string name="category_heavy_media_title">وسائط كبيرة الحجم</string>
+    <string name="category_heavy_media_desc">صور وفيديوهات كبيرة</string>
+    <string name="category_on_this_day_title">في مثل هذا اليوم</string>
+    <string name="category_on_this_day_desc">ذكريات من سنوات سابقة</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">حذف جماعي</string>
+    <string name="local_gallery">المعرض المحلي</string>
+    <string name="select_multiple">تحديد</string>
+    <string name="group_by">تجميع:</string>
+    <string name="photos_selected">%1$d محدد</string>
+    <string name="to_free">توفير %1$s</string>
+    <string name="delete_selected">حذف المحدد</string>
+    <string name="delete_selected_title">حذف الصور المحددة؟</string>
+    <string name="delete_selected_confirm">حذف %1$d صورة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="delete_button">حذف</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="all_clean">كل شيء نظيف!</string>
+    <string name="all_reviewed">تمت مراجعة كل العناصر هنا.</string>
+    <string name="scan_library_again">فحص مجدداً</string>
+    <string name="media_properties">تفاصيل الصورة</string>
+    <string name="filename">الاسم</string>
+    <string name="path">المجلد</string>
+    <string name="date_taken">التاريخ</string>
+    <string name="resolution">الأبعاد (px)</string>
+    <string name="file_size">حجم الملف</string>
+    <string name="category">الفئة</string>
+    <string name="blur_metric">الوضوح</string>
+    <string name="unknown">غير معروف</string>
+    <string name="undo_last_swipe">تراجع عن السحب</string>
+    <string name="keep">احتفاظ</string>
+    <string name="trash">سلة</string>
+    <string name="item_moved_to_trash">نُقلت للسلة • انقر للتراجع</string>
+    <string name="item_of_count">%1$d من %2$d</string>
+    <string name="sort_label">ترتيب:</string>
+    <string name="items_pending">متبقي %1$d</string>
+    <string name="swipe_clean_btn">تنظيف بالسحب</string>
+    <string name="clean_status">نظيف!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">تحديد الكل</string>
+    <string name="deselect_all">مسح</string>
+    <string name="select_filtered">تحديد المصفى</string>
+    <string name="select_low_quality">تحديد منخفضة الدقة</string>
+    <string name="filter_by">تصفية:</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_low_quality">دقة منخفضة</string>
+    <string name="filter_screenshots">لقطات شاشة</string>
+    <string name="filter_large_files">كبيرة</string>
+    <string name="filter_duplicates">مكررة</string>
+    <string name="no_photos_match_filter">لا توجد صور تطابق هذه التصفية.</string>
+    <string name="low_quality_badge">دقة منخفضة</string>
+    <string name="screenshot_badge">لقطة شاشة</string>
+    <string name="group_date_taken">التاريخ</string>
+    <string name="group_app_origin">المصدر</string>
+    <string name="group_all">الكل</string>
+    <string name="loading_photos_gallery">جارٍ تحميل الصور…</string>
+    <string name="no_photos_gallery_title">لم يتم العثور على صور</string>
+    <string name="no_photos_gallery_desc">تأكد من السماح بالوصول إلى الصور.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">توزيع التخزين</string>
+    <string name="storage_distribution_subtitle">الفوضى حسب الفئة</string>
+    <string name="storage_chart_screenshots">لقطات شاشة</string>
+    <string name="storage_chart_duplicates">مكررة</string>
+    <string name="storage_chart_blurry">ضبابية</string>
+    <string name="storage_chart_heavy">وسائط كبيرة</string>
+    <string name="storage_chart_other">أخرى</string>
+    <string name="storage_chart_total">إجمالي الفوضى</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% لقطات شاشة</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">الفحص الأسبوعي</string>
+    <string name="weekly_scan_desc">يفحص أسبوعياً في الخلفية للعثور على الملفات الزائدة.</string>
+    <string name="weekly_scan_notification_title">التنظيف الأسبوعي لـ SnapSweep</string>
+    <string name="weekly_scan_notification_body">تم العثور على %1$d عنصر (%2$d لقطة شاشة، %3$d ضبابية). انقر للتنظيف.</string>
+    <string name="auto_scheduled_status">الفحص الأسبوعي: كل 7 أيام</string>
+    <string name="run_weekly_scan_now">افحص الآن</string>
+    <string name="weekly_scan_completed">اكتمل الفحص الأسبوعي.</string>
+    <string name="scan_summary_title">ملخص الفحص</string>
+    <string name="smart_cleanup_queues">فئات التنظيف</string>
+    <string name="offline_ai_badge">على الجهاز</string>
+    <string name="local_gallery_preview">المعرض</string>
+    <string name="content_resolver_badge">صور الهاتف</string>
+    <string name="one_tap_bulk_clean">تنظيف سريع</string>
+    <string name="pending_trash_queue">قائمة السلة</string>
+    <string name="items_to_free_count">%1$d عنصر • %2$s</string>
+    <string name="purge_button">تفريغ</string>
+    <string name="bulk_delete_prompt">تنظيف %1$d عنصر</string>
+    <string name="screenshots_and_blurry_detected">لقطات شاشة قديمة وصور ضبابية</string>
+    <string name="clean_now_btn">نظف الآن</string>
+    <string name="total_clutter">الفوضى المكتشفة</string>
+    <string name="found_deletable_files">%1$d عنصر جاهز للمراجعة</string>
+    <string name="burst_keep_best_hint">تم حفظ أفضل لقطة • انقر على صورة للاحتفاظ بها</string>
+    <string name="burst_groups_count">%1$d مجموعات</string>
+    <string name="burst_group_label">تتابع #%1$d (%2$d صور)</string>
+    <string name="burst_reclaim_label">وفر %1$s</string>
+    <string name="best_shot_badge">الأفضل</string>
+    <string name="delete_badge">حذف</string>
+    <string name="sharpest_hint">الأكثر وضوحاً</string>
+    <string name="delete_duplicates_cta">حذف %1$d مكرر (%2$s)</string>
+    <string name="scan_clean_empty">لم يتم العثور على عناصر. معرضك نظيف.</string>
+    <string name="weekly_threshold_label">تنبيه عند بلوغ الفوضى:</string>
+    <string name="weekly_threshold_value">%1$d+ عنصر</string>
+    <string name="notifications_disabled_hint">فعّل الإشعارات للتنبيهات الأسبوعية.</string>
+    <string name="enable_notifications_btn">تفعيل</string>
+    <string name="notifications_enabled_badge">التنبيهات مفعلة</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">السلة</string>
+    <string name="tab_kept_photos">المحتفظ بها</string>
+    <string name="tab_cleanup_history">السجل</string>
+    <string name="trash_sheet_title">قائمة السلة</string>
+    <string name="trash_sheet_subtitle">%1$d عنصر • %2$s</string>
+    <string name="trash_confirm_banner">احذف العناصر نهائياً لتحرير %1$s.</string>
+    <string name="trash_empty_message">قائمة السلة فارغة.</string>
+    <string name="restore_action">استعادة</string>
+    <string name="confirm_delete_all_btn">حذف الكل (%1$s)</string>
+    <string name="kept_photos_title">الصور المحتفظ بها</string>
+    <string name="kept_photos_subtitle">%1$d عنصر محفوظ مخفي من الفحص</string>
+    <string name="kept_empty_message">لا توجد صور محتفظ بها بعد. اسحب لليمين للاحتفاظ.</string>
+    <string name="kept_photo_label">صورة محفوظة</string>
+    <string name="kept_video_label">فيديو محفوظ</string>
+    <string name="kept_on_date">حُفظت في %1$s</string>
+    <string name="unkeep_action">إعادة للمراجعة</string>
+    <string name="restore_all_kept_btn">استعادة كل الصور المحتفظ بها</string>
+    <string name="cleanup_history_title">السجل</string>
+    <string name="cleanup_history_subtitle">آخر %1$d عمليات تنظيف</string>
+    <string name="history_empty_message">لا يوجد سجل تنظيف بعد.</string>
+    <string name="history_summary_banner">تنظيف %1$d عنصر • تحرير %2$s</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme_dark_title">داكن</string>
+    <string name="theme_dark_subtitle">ألوان داكنة مريحة للعين</string>
+    <string name="theme_light_title">فاتح</string>
+    <string name="theme_light_subtitle">مظهر ساطع وعالي التباين</string>
+    <string name="theme_system_title">افتراضي النظام</string>
+    <string name="theme_system_subtitle">يتبع مظهر الجهاز</string>
+    <string name="settings_trash_rules">قواعد السلة</string>
+    <string name="settings_recurring_scans">الفحص الأسبوعي في الخلفية</string>
+    <string name="weekly_scan_dynamic_desc">يفحص أسبوعياً وينبهك عند %1$d+ عنصر غير ضروري.</string>
+    <string name="scan_hashes_btn">افحص الآن</string>
+    <string name="test_weekly_btn">فحص أسبوعي</string>
+    <string name="settings_guide_feedback">المساعدة والملاحظات</string>
+    <string name="guide_btn">الدليل</string>
+    <string name="reset_btn">إعادة ضبط</string>
+    <string name="rate_app_btn">تقييم التطبيق</string>
+    <string name="privacy_seal_title">فحص 100% على الجهاز</string>
+    <string name="privacy_seal_desc">تبقى الصور على جهازك. انقر للتفاصيل.</string>
+    <string name="info_btn">معلومات</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">تنظيف سريع؟</string>
+    <string name="bulk_clean_dialog_desc">إضافة لقطات الشاشة القديمة والصور الضبابية إلى السلة.</string>
+    <string name="items_count_label">%1$d عنصر</string>
+    <string name="total_space_reclaimable">المساحة المحررة</string>
+    <string name="bulk_clean_cta">إضافة للسلة (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">تقدم %1$s</string>
+    <string name="monthly_progress_subtitle">ملخص توفير المساحة</string>
+    <string name="photos_purged_label">العناصر المنظفة</string>
+    <string name="streak_days_value">%1$d أيام</string>
+    <string name="active_streak_label">السلسلة</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">مشاركة SnapSweep</string>
+    <string name="share_app_subtitle">ساعد أصدقاءك على توفير مساحة الهاتف</string>
+    <string name="share_button">مشاركة</string>
+    <string name="share_app_message">وفرت مساحة على هاتفي باستخدام SnapSweep! احصل عليه من Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">مشاركة SnapSweep عبر</string>
+    <string name="rate_dialog_title">هل أعجبك SnapSweep؟</string>
+    <string name="rate_dialog_subtitle">انقر على نجمة لتقييم تجربتك.</string>
+    <string name="rate_star_desc">%1$d نجوم</string>
+    <string name="rate_on_play_store_btn">تقييم على Google Play</string>
+    <string name="submit_rating_btn">إرسال التقييم</string>
+    <string name="maybe_later_btn">ربما لاحقاً</string>
+    <string name="rate_thank_you_title">شكراً لك!</string>
+    <string name="rate_thank_you_desc">شكراً على تقييمك بـ %1$d نجوم!</string>
+    <string name="done_btn">تم</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">سلة</string>
+    <string name="keep_action">احتفاظ</string>
+    <string name="zoom_reset">إعادة التكبير</string>
+    <string name="zoom_level_label">التكبير: %1$d%%</string>
+    <string name="video_playback_error">تعذر تشغيل هذا الفيديو.</string>
+    <string name="exact_dup_group_label">نسخة مطابقة #%1$d (%2$d ملفات)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">تنبيهات فحص الصور</string>
+    <string name="media_scan_channel_desc">تنبيهات فحص الصور في الخلفية</string>
+    <string name="media_scan_notif_title">فحص SnapSweep</string>
+    <string name="media_scan_notif_found">تم العثور على %1$d مكررة و%2$d لقطة شاشة</string>
+    <string name="media_scan_notif_clean">اكتمل الفحص. لا توجد ملفات زائدة.</string>
+    <string name="power_saving_notif_title">موفر البطارية SnapSweep</string>
+    <string name="power_saving_notif_body">توقف الفحص لانخفاض البطارية دون 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">تحديث الفحص</string>
+    <string name="on_this_day_badge">في مثل هذا اليوم</string>
+    <string name="on_this_day_desc">%1$d صورة من هذا اليوم في أعوام ماضية.</string>
+    <string name="review_memories_cta">مراجعة %1$d ذكرى</string>
+    <string name="streak_days_short">سلسلة %1$d يوم</string>
+    <string name="streak_keep_going">واصل التنظيف يومياً!</string>
+    <string name="streak_start_today">نظف اليوم لتبدأ</string>
+    <string name="monthly_report_short">التقرير الشهري</string>
+    <string name="monthly_report_short_desc">التوفير والإحصاءات</string>
+    <string name="detailed_scan_results_title">نتائج الفحص</string>
+    <string name="scan_results_summary_counts">%1$d لقطة شاشة • %2$d مكررة</string>
+    <string name="analyze_btn">عرض</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">وفرته هذا الشهر</string>
+    <string name="all_time_summary_label">الإجمالي: %1$s محررة • %2$d عنصر</string>
+    <string name="rank_label">المستوى: %1$s</string>
+    <string name="rank_storage_master">خبير التخزين</string>
+    <string name="rank_storage_hero">بطل التخزين</string>
+    <string name="rank_space_cadet">مستكشف المساحة</string>
+    <string name="rank_storage_starter">مبتدئ</string>
+    <string name="share_report_subject">تقرير SnapSweep لشهر %1$s</string>
+    <string name="share_report_body">تقريري في SnapSweep (%1$s)\nهذا الشهر: تحرير %2$s (%3$d عنصر)\nالإجمالي: تحرير %4$s (%5$d عنصر)\nالسلسلة: %6$d يوم\nالمستوى: %7$s</string>
+    <string name="share_report_chooser">مشاركة التقرير</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">اليوم</string>
+    <string name="gallery_group_yesterday">أمس</string>
+    <string name="gallery_group_this_week">هذا الأسبوع</string>
+    <string name="gallery_group_this_month">هذا الشهر</string>
+    <string name="gallery_group_older">أقدم</string>
+    <string name="gallery_group_screenshots">لقطات الشاشة</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">الكاميرا</string>
+    <string name="gallery_group_downloads">مجلدات أخرى</string>
+    <string name="gallery_group_photos">الصور</string>
+    <string name="gallery_filter_empty_hint">جرّب تصفية أخرى أعلاه.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">تم منح الوصول</string>
+    <string name="perm_card_partial_badge">صور محددة</string>
+    <string name="perm_card_required_badge">الإذن مطلوب</string>
+    <string name="perm_card_granted_title">جاهز لفحص الصور والفيديو</string>
+    <string name="perm_card_partial_title">جارٍ فحص الصور المحددة</string>
+    <string name="perm_card_required_title">اسمح بالوصول للصور والفيديو</string>
+    <string name="perm_card_offline_badge">100% دون إنترنت</string>
+    <string name="perm_card_granted_desc">الوصول الكامل للصور المحلية نشط. يتم الفحص على هاتفك.</string>
+    <string name="perm_card_partial_desc">جارٍ فحص صورك المحددة. انقر على إدارة الصور لإضافة المزيد.</string>
+    <string name="perm_card_required_desc">اسمح بالوصول للصور للعثور على المكررة والضبابية ولقطات الشاشة القديمة. كل شيء يعمل دون إنترنت.</string>
+    <string name="perm_badge_images">الصور</string>
+    <string name="perm_badge_videos">الفيديو</string>
+    <string name="perm_partial_tag">محددة</string>
+    <string name="perm_manage_photos_btn">إدارة الصور</string>
+    <string name="perm_grant_access_btn">منح الوصول</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">أُعيدت الصورة إلى المراجعة</string>
+    <string name="msg_all_kept_restored">أُعيدت كل الصور المحتفظ بها للمراجعة</string>
+    <string name="msg_bg_scan_initiated">بدأ الفحص…</string>
+    <string name="msg_bg_scan_tagged_summary">تم العثور على %1$d مكررة و%2$d لقطة شاشة.</string>
+    <string name="msg_bg_scan_complete">اكتمل الفحص. %1$d عنصر جاهز للمراجعة.</string>
+    <string name="msg_bg_scan_failed">تعذر إتمام الفحص.</string>
+    <string name="msg_bg_scan_running">جارٍ فحص الصور ولقطات الشاشة…</string>
+    <string name="msg_added_to_trash_queue">نُقل %1$d عنصر إلى السلة.</string>
+    <string name="msg_cleaned_items_simple">تم تنظيف %1$d عنصر</string>
+    <string name="msg_cleaned_items_with_size">تم تنظيف %1$d عنصر • تحرير %2$s</string>
+    <string name="msg_no_items_deleted">لم يتم حذف أي عناصر. حاول مجدداً.</string>
+    <string name="msg_thank_you_rating">شكراً لتقييمك SnapSweep!</string>
+    <string name="msg_weekly_enqueued">بدأ الفحص الأسبوعي.</string>
+    <string name="msg_weekly_notified">تم العثور على %1$d عنصر. أُرسل التنبيه.</string>
+    <string name="msg_weekly_perm_disabled">تم العثور على %1$d عنصر، لكن الإشعارات متوقفة.</string>
+    <string name="msg_weekly_below_threshold">تم العثور على %1$d عنصر (أقل من حد التنبيه %2$d).</string>
+    <string name="msg_weekly_complete">انتهى الفحص الأسبوعي: تم العثور على %1$d عنصر.</string>
+    <string name="msg_expired_trash_confirm">%1$d عنصر في السلة أقدم من 30 يوماً. افتح السلة للحذف.</string>
+    <string name="msg_auto_purged_expired">تم مسح %1$d عنصر في السلة أقدم من 30 يوماً.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">قواعد الفحص</string>
+    <string name="scan_rule_screenshot_age">عمر لقطات الشاشة</string>
+    <string name="scan_rule_age_all">الكل</string>
+    <string name="scan_rule_age_days">%1$dي+</string>
+    <string name="scan_rule_heavy_media">حجم الملف الكبير</string>
+    <string name="scan_rule_size_mb">%1$d م.ب</string>
+    <string name="scan_rule_blur_sensitivity">حساسية الضبابية</string>
+    <string name="scan_rule_blur_strict">دقيق</string>
+    <string name="scan_rule_blur_balanced">متوازن</string>
+    <string name="scan_rule_blur_lenient">مرن</string>
+    <string name="scan_rule_rescan_hint">يعيد الفحص تلقائياً عند إغلاق الإعدادات.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">الصور المحددة جاهزة</string>
+    <string name="cd_cleaner">المنظف</string>
+    <string name="cd_privacy">الخصوصية</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">دليل سريع</string>
+    <string name="swipe_guide_title">كيفية التنظيف</string>
+    <string name="swipe_guide_desc">اسحب لليسار للنقل للسلة أو لليمين للاحتفاظ.</string>
+    <string name="swipe_guide_cta">ابدأ السحب</string>
+    <string name="swipe_guide_discard">حذف</string>
+    <string name="swipe_guide_keep">احتفاظ</string>
+    <string name="swipe_guide_trash_short">سلة</string>
+    <string name="swipe_guide_swipe_me">اسحبني</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">المساحة الموفرة</string>
+    <string name="header_goal_gb">هدف %.0f غ.ب</string>
+    <string name="header_goal_mb">هدف %.0f م.ب</string>
+    <string name="header_reclamation_progress">الهدف (%1$d%%)</string>
+    <string name="header_items_cleaned_target">نظّف %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">جارٍ فحص صورك…</string>
+    <string name="header_analyzing_metadata">البحث عن المكررات والفوضى</string>
+    <string name="header_privacy_strip">100% دون إنترنت • خاص • بلا إعلانات</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">كل شيء نظيف!</string>
+    <string name="card_all_clean_desc">تمت مراجعة كل العناصر هنا.</string>
+    <string name="card_scan_again_btn">فحص مجدداً</string>
+    <string name="card_undo_last_swipe">تراجع عن السحب</string>
+    <string name="cd_undo">تراجع</string>
+    <string name="cd_swipe_trash">اسحب للسلة</string>
+    <string name="cd_swipe_keep">اسحب للاحتفاظ</string>
+    <string name="cd_zoom">تكبير</string>
+    <string name="cd_show_info">تفاصيل</string>
+    <string name="card_date_today">اليوم</string>
+    <string name="card_date_yesterday">أمس</string>
+    <string name="card_date_this_week">هذا الأسبوع</string>
+    <string name="card_date_this_month">هذا الشهر</string>
+    <string name="card_date_older">أقدم</string>
+    <string name="card_origin_screenshot">لقطة شاشة</string>
+    <string name="card_origin_whatsapp">WhatsApp / تواصل</string>
+    <string name="card_origin_camera">الكاميرا</string>
+    <string name="card_origin_video">فيديو</string>
+    <string name="card_origin_gallery">المعرض</string>
+    <string name="card_blur_metric">الوضوح: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d ملفات</string>
+    <string name="scan_results_selected_ratio">محدد %1$d من %2$d</string>
+    <string name="scan_results_tap_preview_hint">انقر على الصورة للمعاينة • انقر على العلامة للتضمين</string>
+    <string name="scan_results_delete_all_cta">حذف كل %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">حذف %1$d محدد (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d نقطة</string>
+    <string name="cd_include_in_delete">محدد للحذف</string>
+    <string name="cd_exclude_from_delete">مستبعد من الحذف</string>
+    <string name="cd_toggle_filters">تبديل التصفية</string>
+    <string name="bulk_clean_cd">تنظيف سريع</string>
+    <string name="scan_results_summary_all_counts">%1$d لقطة شاشة • %2$d مكررة • %3$d أخرى</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">نسخة مطابقة (%1$s…)</string>
+    <string name="worker_reason_screenshot">صورة بحجم الشاشة (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">نظيف تماماً</string>
+    <string name="storage_chart_zero_clutter">الفوضى المكتشفة</string>
+    <string name="storage_chart_no_clutter_desc">لم يتم العثور على فوضى. معرضك يبدو نظيفاً.</string>
+    <string name="cleanup_complete_title">اكتمل التنظيف</string>
+    <string name="cleanup_complete_stats_summary">تم تنظيف %1$d عنصر • تحرير %2$s</string>
+    <string name="cleanup_complete_desc">مساحة التخزين أصبحت أنظف وأخف.</string>
+    <string name="cleanup_complete_cta">تم</string>
+    <string name="card_video_tap_play">فيديو • انقر للتشغيل</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">صورة</string>
+    <string name="default_video_name">فيديو</string>
+    <string name="default_photo_numbered">صورة %1$d</string>
+</resources>

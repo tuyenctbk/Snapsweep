@@ -16,6 +16,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -78,17 +80,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.material3.minimumInteractiveComponentSize
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.R
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.RoseTrash
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
+import com.example.data.model.CleanedMediaSummary
+import com.example.data.model.MediaCategory
+import com.example.data.model.MediaItem
+import com.example.data.model.formatStorageBytes
+import com.example.data.scanner.isLikelyScreenshot
+import com.example.data.scanner.resolveMediaDateMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -135,7 +136,9 @@ enum class GalleryFilterMode {
 fun PhotoGallery(
     modifier: Modifier = Modifier,
     columnsCount: Int = 3,
-    onPhotoClick: ((LocalPhotoItem) -> Unit)? = null
+    refreshTrigger: Int = 0,
+    onPhotoClick: ((LocalPhotoItem) -> Unit)? = null,
+    onPhotosDeleted: (List<CleanedMediaSummary>) -> Unit = {}
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -154,17 +157,24 @@ fun PhotoGallery(
         contract = ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
         if (result.resultCode == android.app.Activity.RESULT_OK) {
+            val attempted = selectedPhotos.toList()
             selectedPhotos.clear()
             isSelectionMode = false
             isLoading = true
             coroutineScope.launch {
-                photos = fetchLocalPhotos(context)
+                val updated = fetchLocalPhotos(context)
+                val remainingIds = updated.map { it.id }.toSet()
+                val deleted = attempted.filter { !remainingIds.contains(it.id) }
+                photos = updated
                 isLoading = false
+                if (deleted.isNotEmpty()) {
+                    onPhotosDeleted(deleted.map { it.toCleanedSummary() })
+                }
             }
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(refreshTrigger) {
         isLoading = true
         photos = fetchLocalPhotos(context)
         isLoading = false
@@ -180,33 +190,58 @@ fun PhotoGallery(
         }
     }
 
+    // Localized group labels
+    val labelToday = stringResource(R.string.gallery_group_today)
+    val labelYesterday = stringResource(R.string.gallery_group_yesterday)
+    val labelThisWeek = stringResource(R.string.gallery_group_this_week)
+    val labelThisMonth = stringResource(R.string.gallery_group_this_month)
+    val labelOlder = stringResource(R.string.gallery_group_older)
+    val labelScreenshots = stringResource(R.string.gallery_group_screenshots)
+    val labelWhatsapp = stringResource(R.string.gallery_group_whatsapp)
+    val labelCamera = stringResource(R.string.gallery_group_camera)
+    val labelDownloads = stringResource(R.string.gallery_group_downloads)
+    val labelPhotos = stringResource(R.string.gallery_group_photos)
+
     // Compute grouped photos from filtered list
-    val groupedPhotos = remember(filteredPhotos, groupMode) {
+    val groupedPhotos = remember(
+        filteredPhotos,
+        groupMode,
+        labelToday,
+        labelYesterday,
+        labelThisWeek,
+        labelThisMonth,
+        labelOlder,
+        labelScreenshots,
+        labelWhatsapp,
+        labelCamera,
+        labelDownloads,
+        labelPhotos
+    ) {
         when (groupMode) {
             GalleryGroupMode.DATE_TAKEN -> {
                 filteredPhotos.groupBy { photo ->
                     val now = System.currentTimeMillis()
                     val diffDays = (now - photo.dateTakenMillis) / (1000 * 60 * 60 * 24)
                     when {
-                        diffDays <= 0 -> "📅 Today"
-                        diffDays <= 1 -> "📅 Yesterday"
-                        diffDays <= 7 -> "🗓️ This Week"
-                        diffDays <= 30 -> "🗓️ This Month"
-                        else -> "🗓️ Older Memories"
+                        diffDays <= 0 -> labelToday
+                        diffDays <= 1 -> labelYesterday
+                        diffDays <= 7 -> labelThisWeek
+                        diffDays <= 30 -> labelThisMonth
+                        else -> labelOlder
                     }
                 }
             }
             GalleryGroupMode.APP_ORIGIN -> {
                 filteredPhotos.groupBy { photo ->
                     when {
-                        photo.isScreenshot -> "📱 Screenshots"
-                        photo.displayName.contains("WA", ignoreCase = true) || photo.displayName.contains("WhatsApp", ignoreCase = true) -> "💬 WhatsApp Media"
-                        photo.displayName.contains("IMG", ignoreCase = true) || photo.displayName.contains("PXL", ignoreCase = true) -> "📸 Camera Shots"
-                        else -> "📁 Downloads & Others"
+                        photo.isScreenshot -> labelScreenshots
+                        photo.displayName.contains("WA", ignoreCase = true) || photo.displayName.contains("WhatsApp", ignoreCase = true) -> labelWhatsapp
+                        photo.displayName.contains("IMG", ignoreCase = true) || photo.displayName.contains("PXL", ignoreCase = true) -> labelCamera
+                        else -> labelDownloads
                     }
                 }
             }
-            GalleryGroupMode.ALL -> mapOf("🖼️ Photos (${filteredPhotos.size})" to filteredPhotos)
+            GalleryGroupMode.ALL -> mapOf(labelPhotos to filteredPhotos)
         }
     }
 
@@ -219,7 +254,7 @@ fun PhotoGallery(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 12.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -229,7 +264,7 @@ fun PhotoGallery(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
                 ),
-                color = if (isSelectionMode) CyanPrimary else TextMuted
+                color = if (isSelectionMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -239,21 +274,23 @@ fun PhotoGallery(
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .clickable {
                                 isSelectionMode = false
                                 selectedPhotos.clear()
                             }
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                            .padding(horizontal = 8.dp, vertical = 8.dp)
                             .testTag("gallery_cancel_selection_btn")
                     )
                 } else {
                     Text(
                         text = stringResource(R.string.select_multiple),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = CyanPrimary,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .clickable { isSelectionMode = true }
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                            .padding(horizontal = 8.dp, vertical = 8.dp)
                             .testTag("gallery_select_mode_toggle")
                     )
                 }
@@ -264,16 +301,19 @@ fun PhotoGallery(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Select All Button
+            val allSelected = selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = if (isSelectionMode && selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()) CyanPrimary else DarkSurface,
-                border = BorderStroke(1.dp, if (selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()) CyanPrimary else DarkBorder),
+                color = if (isSelectionMode && allSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, if (allSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .clickable {
                         isSelectionMode = true
                         if (selectedPhotos.size == filteredPhotos.size) {
@@ -292,19 +332,19 @@ fun PhotoGallery(
                     Icon(
                         imageVector = Icons.Default.SelectAll,
                         contentDescription = null,
-                        tint = if (selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()) Color.Black else CyanPrimary,
+                        tint = if (allSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = if (selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()) {
+                        text = if (allSelected) {
                             stringResource(R.string.deselect_all)
                         } else {
                             stringResource(R.string.select_all)
                         },
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            color = if (selectedPhotos.size == filteredPhotos.size && filteredPhotos.isNotEmpty()) Color.Black else TextPrimary
+                            color = if (allSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                         )
                     )
                 }
@@ -313,9 +353,10 @@ fun PhotoGallery(
             // Select Low-Quality Button (One-tap select low-quality photos for deletion)
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = if (selectedPhotos.isNotEmpty() && selectedPhotos.all { it.isLowQuality }) RoseTrash.copy(alpha = 0.2f) else DarkSurface,
-                border = BorderStroke(1.dp, RoseTrash.copy(alpha = 0.5f)),
+                color = if (selectedPhotos.isNotEmpty() && selectedPhotos.all { it.isLowQuality }) MaterialTheme.colorScheme.error.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .clickable {
                         isSelectionMode = true
                         val lowQualityPhotos = photos.filter { it.isLowQuality }
@@ -332,14 +373,14 @@ fun PhotoGallery(
                         modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(RoseTrash)
+                            .background(MaterialTheme.colorScheme.error)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.select_low_quality),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            color = TextPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     )
                 }
@@ -349,9 +390,10 @@ fun PhotoGallery(
             if (filterMode != GalleryFilterMode.ALL) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = CyanPrimary.copy(alpha = 0.2f),
-                    border = BorderStroke(1.dp, CyanPrimary),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                     modifier = Modifier
+                        .minimumInteractiveComponentSize()
                         .clickable {
                             isSelectionMode = true
                             selectedPhotos.clear()
@@ -363,7 +405,7 @@ fun PhotoGallery(
                         text = stringResource(R.string.select_filtered),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            color = CyanPrimary
+                            color = MaterialTheme.colorScheme.primary
                         ),
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                     )
@@ -375,6 +417,7 @@ fun PhotoGallery(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -382,7 +425,7 @@ fun PhotoGallery(
             Text(
                 text = stringResource(R.string.filter_by),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = TextMuted
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             GalleryFilterChip(
@@ -418,6 +461,7 @@ fun PhotoGallery(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -425,7 +469,7 @@ fun PhotoGallery(
             Text(
                 text = stringResource(R.string.group_by),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = TextMuted
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             GalleryGroupChip(
@@ -458,7 +502,7 @@ fun PhotoGallery(
                         verticalArrangement = Arrangement.Center
                     ) {
                         CircularProgressIndicator(
-                            color = CyanPrimary,
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .size(48.dp)
                                 .testTag("photo_gallery_loading")
@@ -467,7 +511,7 @@ fun PhotoGallery(
                         Text(
                             text = stringResource(R.string.loading_photos_gallery),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = TextSecondary
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -483,13 +527,13 @@ fun PhotoGallery(
                             modifier = Modifier
                                 .size(64.dp)
                                 .clip(CircleShape)
-                                .background(DarkSurface),
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Collections,
-                                contentDescription = "Empty Gallery",
-                                tint = TextMuted,
+                                contentDescription = stringResource(R.string.no_photos_gallery_title),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(32.dp)
                             )
                         }
@@ -501,17 +545,17 @@ fun PhotoGallery(
                                 stringResource(R.string.no_photos_match_filter)
                             },
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = TextPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = if (photos.isEmpty()) {
                                 stringResource(R.string.no_photos_gallery_desc)
                             } else {
-                                stringResource(R.string.filter_by)
+                                stringResource(R.string.gallery_filter_empty_hint)
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = TextMuted
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -537,7 +581,7 @@ fun PhotoGallery(
                                         style = MaterialTheme.typography.labelLarge.copy(
                                             fontWeight = FontWeight.Bold
                                         ),
-                                        color = CyanPrimary
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
@@ -573,10 +617,17 @@ fun PhotoGallery(
                 }
             }
 
-            // Fullscreen Lightbox Modal when a photo is clicked
+            // Fullscreen zoom viewer reused from FullscreenViewer
             selectedPhoto?.let { photo ->
-                PhotoLightboxDialog(
-                    photo = photo,
+                val headerLabel = when {
+                    photo.isScreenshot -> stringResource(R.string.screenshot_badge)
+                    photo.isLowQuality -> stringResource(R.string.low_quality_badge)
+                    else -> stringResource(R.string.gallery_group_photos)
+                }
+                FullscreenViewer(
+                    item = photo.toMediaItem(),
+                    showActions = false,
+                    headerLabelOverride = headerLabel,
                     onDismiss = { selectedPhoto = null }
                 )
             }
@@ -610,8 +661,7 @@ fun PhotoGallery(
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                             val totalSize = selectedPhotos.sumOf { it.sizeBytes }
-                            val mb = totalSize / (1024f * 1024f)
-                            val formatted = if (mb >= 1024) String.format("%.2f GB", mb / 1024f) else String.format("%.1f MB", mb)
+                            val formatted = formatStorageBytes(totalSize)
                             Text(
                                 text = stringResource(R.string.to_free, formatted),
                                 style = MaterialTheme.typography.labelSmall,
@@ -622,7 +672,9 @@ fun PhotoGallery(
                             onClick = { showDeleteConfirmation = true },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                            modifier = Modifier.testTag("gallery_confirm_delete_bar_btn")
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("gallery_confirm_delete_bar_btn")
                         ) {
                             Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
@@ -650,19 +702,27 @@ fun PhotoGallery(
                                             IntentSenderRequest.Builder(pendingIntent.intentSender).build()
                                         )
                                     } catch (e: Exception) {
+                                        val attempted = selectedPhotos.toList()
                                         coroutineScope.launch {
-                                            deleteLocalPhotosDirectly(context, selectedPhotos)
+                                            val deleted = deleteLocalPhotosDirectly(context, attempted)
                                             selectedPhotos.clear()
                                             isSelectionMode = false
                                             photos = fetchLocalPhotos(context)
+                                            if (deleted.isNotEmpty()) {
+                                                onPhotosDeleted(deleted.map { it.toCleanedSummary() })
+                                            }
                                         }
                                     }
                                 } else {
+                                    val attempted = selectedPhotos.toList()
                                     coroutineScope.launch {
-                                        deleteLocalPhotosDirectly(context, selectedPhotos)
+                                        val deleted = deleteLocalPhotosDirectly(context, attempted)
                                         selectedPhotos.clear()
                                         isSelectionMode = false
                                         photos = fetchLocalPhotos(context)
+                                        if (deleted.isNotEmpty()) {
+                                            onPhotosDeleted(deleted.map { it.toCleanedSummary() })
+                                        }
                                     }
                                 }
                             }
@@ -690,8 +750,9 @@ private fun GalleryFilterChip(
 ) {
     Box(
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) CyanPrimary else DarkSurface)
+            .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp)
             .testTag(testTag)
@@ -700,7 +761,7 @@ private fun GalleryFilterChip(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                color = if (isSelected) Color.Black else TextSecondary
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         )
     }
@@ -714,8 +775,9 @@ private fun GalleryGroupChip(
 ) {
     Box(
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) CyanPrimary else DarkSurface)
+            .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
@@ -723,25 +785,25 @@ private fun GalleryGroupChip(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                color = if (isSelected) Color.Black else TextSecondary
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         )
     }
 }
 
-suspend fun deleteLocalPhotosDirectly(context: Context, items: List<LocalPhotoItem>): Int {
-    var count = 0
+suspend fun deleteLocalPhotosDirectly(context: Context, items: List<LocalPhotoItem>): List<LocalPhotoItem> {
+    val deleted = mutableListOf<LocalPhotoItem>()
     withContext(Dispatchers.IO) {
         for (item in items) {
             try {
                 val rows = context.contentResolver.delete(item.uri, null, null)
-                if (rows > 0) count++
+                if (rows > 0) deleted.add(item)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
         }
     }
-    return count
+    return deleted
 }
 
 @Composable
@@ -760,11 +822,11 @@ private fun PhotoGridTile(
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .testTag("photo_gallery_item_${photo.id}"),
-        colors = CardDefaults.cardColors(containerColor = DarkSurface),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         border = BorderStroke(
             if (isSelected) 2.dp else 0.5.dp,
-            if (isSelected) CyanPrimary else DarkBorder
+            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
         )
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -789,14 +851,14 @@ private fun PhotoGridTile(
                 if (photo.isLowQuality) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = Color(0xFFF59E0B).copy(alpha = 0.9f)
+                        color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.92f)
                     ) {
                         Text(
                             text = stringResource(R.string.low_quality_badge),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.Black
+                                color = MaterialTheme.colorScheme.onTertiary
                             ),
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                         )
@@ -805,14 +867,14 @@ private fun PhotoGridTile(
                 if (photo.isScreenshot) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = CyanPrimary.copy(alpha = 0.9f)
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.92f)
                     ) {
                         Text(
                             text = stringResource(R.string.screenshot_badge),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.Black
+                                color = MaterialTheme.colorScheme.onPrimary
                             ),
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                         )
@@ -825,7 +887,9 @@ private fun PhotoGridTile(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(if (isSelected) CyanPrimary.copy(alpha = 0.25f) else Color.Transparent)
+                        .background(
+                            if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f) else Color.Transparent
+                        )
                 )
 
                 Box(
@@ -833,14 +897,16 @@ private fun PhotoGridTile(
                         .padding(6.dp)
                         .size(24.dp)
                         .clip(CircleShape)
-                        .background(if (isSelected) CyanPrimary else Color.Black.copy(alpha = 0.5f))
+                        .background(
+                            if (isSelected) MaterialTheme.colorScheme.primary else Color.Black.copy(alpha = 0.5f)
+                        )
                         .align(Alignment.TopEnd),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = if (isSelected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                        contentDescription = "Selection State",
-                        tint = if (isSelected) Color.Black else Color.White.copy(alpha = 0.7f),
+                        contentDescription = null,
+                        tint = if (isSelected) MaterialTheme.colorScheme.onPrimary else Color.White.copy(alpha = 0.85f),
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -864,7 +930,7 @@ private fun PhotoGridTile(
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium
                     ),
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = Color.White.copy(alpha = 0.92f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -873,119 +939,59 @@ private fun PhotoGridTile(
     }
 }
 
-@Composable
-private fun PhotoLightboxDialog(
-    photo: LocalPhotoItem,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black)
-                .testTag("photo_gallery_lightbox")
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(photo.uri)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = photo.displayName,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize()
-            )
-
-            // Top Header Bar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(Alignment.TopStart)
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = Color.Black.copy(alpha = 0.65f)
-                ) {
-                    Text(
-                        text = photo.displayName,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                    )
-                }
-
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.65f))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close preview",
-                        tint = Color.White
-                    )
-                }
-            }
-
-            // Bottom Info Bar
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(Alignment.BottomCenter),
-                color = Color.Black.copy(alpha = 0.8f)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.size_label, photo.formattedSize),
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                            color = TextPrimary
-                        )
-                        if (photo.width > 0 && photo.height > 0) {
-                            Text(
-                                text = stringResource(R.string.dimensions_label, photo.width, photo.height),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextMuted
-                            )
-                        }
-                    }
-                }
-            }
-        }
+private fun LocalPhotoItem.toCleanedSummary(): CleanedMediaSummary {
+    val categoryName = when {
+        isScreenshot -> MediaCategory.OLD_SCREENSHOTS.name
+        isLowQuality -> MediaCategory.BLURRY_PHOTOS.name
+        else -> MediaCategory.ON_THIS_DAY.name
     }
+    return CleanedMediaSummary(
+        roomMediaId = id,
+        sizeBytes = sizeBytes,
+        categoryName = categoryName
+    )
+}
+
+private fun LocalPhotoItem.toMediaItem(): MediaItem {
+    val category = when {
+        isScreenshot -> MediaCategory.OLD_SCREENSHOTS
+        isLowQuality -> MediaCategory.BLURRY_PHOTOS
+        else -> MediaCategory.ON_THIS_DAY
+    }
+    return MediaItem(
+        id = id,
+        uri = uri,
+        title = displayName,
+        sizeBytes = sizeBytes,
+        dateTakenMillis = dateTakenMillis,
+        category = category,
+        width = width,
+        height = height,
+        isVideo = false
+    )
 }
 
 /**
- * Helper function that queries [ContentResolver] for images stored in [MediaStore.Images.Media.EXTERNAL_CONTENT_URI].
- * Also classifies whether a photo is a screenshot or low-quality.
+ * Queries [MediaStore.Images.Media.EXTERNAL_CONTENT_URI] reusing shared screenshot detection
+ * and reliable date fallback helpers from MediaScannerRepository.
  */
 suspend fun fetchLocalPhotos(context: Context): List<LocalPhotoItem> = withContext(Dispatchers.IO) {
     val photos = mutableListOf<LocalPhotoItem>()
-    val projection = arrayOf(
+    val projection = mutableListOf(
         MediaStore.Images.Media._ID,
         MediaStore.Images.Media.DISPLAY_NAME,
         MediaStore.Images.Media.SIZE,
         MediaStore.Images.Media.DATE_TAKEN,
+        MediaStore.Images.Media.DATE_MODIFIED,
         MediaStore.Images.Media.WIDTH,
-        MediaStore.Images.Media.HEIGHT
-    )
-    val sortOrder = "${MediaStore.Images.Media.DATE_TAKEN} DESC"
+        MediaStore.Images.Media.HEIGHT,
+        MediaStore.Images.Media.BUCKET_DISPLAY_NAME
+    ).apply {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            add(MediaStore.Images.Media.RELATIVE_PATH)
+        }
+    }.toTypedArray()
+    val sortOrder = "${MediaStore.Images.Media.DATE_MODIFIED} DESC"
 
     try {
         context.contentResolver.query(
@@ -998,23 +1004,38 @@ suspend fun fetchLocalPhotos(context: Context): List<LocalPhotoItem> = withConte
             val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
             val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
             val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.SIZE)
-            val dateColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_TAKEN)
+            val dateTakenColumn = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
+            val dateModifiedColumn = cursor.getColumnIndex(MediaStore.Images.Media.DATE_MODIFIED)
             val widthColumn = cursor.getColumnIndex(MediaStore.Images.Media.WIDTH)
             val heightColumn = cursor.getColumnIndex(MediaStore.Images.Media.HEIGHT)
+            val bucketColumn = cursor.getColumnIndex(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+            val relativePathColumn = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                cursor.getColumnIndex(MediaStore.Images.Media.RELATIVE_PATH)
+            } else {
+                -1
+            }
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
-                val name = cursor.getString(nameColumn) ?: "Photo_$id"
+                val name = cursor.getString(nameColumn) ?: context.getString(R.string.default_photo_numbered, id)
                 val size = cursor.getLong(sizeColumn)
-                val date = cursor.getLong(dateColumn)
+                val rawDateTaken = if (dateTakenColumn >= 0) cursor.getLong(dateTakenColumn) else 0L
+                val rawDateModifiedSec = if (dateModifiedColumn >= 0) cursor.getLong(dateModifiedColumn) else 0L
+                val dateMillis = resolveMediaDateMillis(
+                    dateTakenMillis = rawDateTaken,
+                    dateModifiedMillis = rawDateModifiedSec * 1000L
+                )
                 val width = if (widthColumn >= 0) cursor.getInt(widthColumn) else 0
                 val height = if (heightColumn >= 0) cursor.getInt(heightColumn) else 0
+                val bucketName = if (bucketColumn >= 0) cursor.getString(bucketColumn) else null
+                val relativePath = if (relativePathColumn >= 0) cursor.getString(relativePathColumn) else null
                 val contentUri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
 
-                val isScreenshot = name.contains("screenshot", ignoreCase = true) ||
-                        name.startsWith("Screenshot", ignoreCase = true) ||
-                        name.contains("Screen_Shot", ignoreCase = true)
-
+                val isScreenshot = isLikelyScreenshot(
+                    displayName = name,
+                    relativePath = relativePath,
+                    bucketName = bucketName
+                )
                 val isLowQuality = ((width > 0 && width < 720) || (height > 0 && height < 720) || (size in 1..95_000))
 
                 photos.add(
@@ -1023,7 +1044,7 @@ suspend fun fetchLocalPhotos(context: Context): List<LocalPhotoItem> = withConte
                         uri = contentUri,
                         displayName = name,
                         sizeBytes = size,
-                        dateTakenMillis = date,
+                        dateTakenMillis = dateMillis,
                         width = width,
                         height = height,
                         isLowQuality = isLowQuality,

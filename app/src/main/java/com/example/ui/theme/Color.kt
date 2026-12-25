@@ -19,6 +19,7 @@ val LightBorder = Color(0xFFE2E8F0)
 val CyanPrimary = Color(0xFF38BDF8)
 val CyanPrimaryDark = Color(0xFF0284C7)
 val EmeraldKeep = Color(0xFF10B981)
+val EmeraldKeepDark = Color(0xFF047857)
 val RoseTrash = Color(0xFFF43F5E)
 val AmberWarning = Color(0xFFF59E0B)
 val PurpleAccent = Color(0xFFA855F7)
@@ -31,7 +32,7 @@ val LightTextPrimary = Color(0xFF0F172A)
 val LightTextSecondary = Color(0xFF475569)
 val LightTextMuted = Color(0xFF64748B)
 
-// Dynamic theme-aware getters for UI components
+// Theme-aware semantic accessors (prefer MaterialTheme.colorScheme directly in new code)
 val DarkBackground: Color
     @Composable get() = MaterialTheme.colorScheme.background
 
@@ -51,4 +52,4 @@ val TextSecondary: Color
     @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
 val TextMuted: Color
-    @Composable get() = if (MaterialTheme.colorScheme.background == LightBackground) LightTextMuted else DarkTextMuted
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)

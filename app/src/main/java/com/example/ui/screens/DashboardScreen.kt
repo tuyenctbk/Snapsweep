@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -47,12 +48,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.CategorySummary
+import com.example.data.model.CleanedMediaSummary
 import com.example.data.model.MediaCategory
 import com.example.data.model.MediaItem
 import com.example.data.model.StorageStats
@@ -60,22 +61,9 @@ import com.example.ui.components.CategoryCard
 import com.example.ui.components.GalleryPermissionCard
 import com.example.ui.components.PhotoGallery
 import com.example.ui.components.StorageHeader
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.DarkBackground
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.PurpleAccent
-import com.example.ui.theme.RoseTrash
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
 
 import com.example.ui.components.BulkCleanDialog
 import com.example.ui.components.ShareAppCard
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Settings
 
 import androidx.compose.foundation.BorderStroke
@@ -95,13 +83,14 @@ fun DashboardScreen(
     isScanning: Boolean,
     scanProgress: Float,
     userNotification: String?,
-    hasImagesPermission: Boolean = true,
-    hasVideosPermission: Boolean = true,
+    hasImagesPermission: Boolean = false,
+    hasVideosPermission: Boolean = false,
+    hasPartialMediaAccess: Boolean = false,
     isWorkerRunning: Boolean = false,
     taggedCount: Int = 0,
     bgWorkerMessage: String? = null,
     showBulkCleanDialog: Boolean = false,
-    cleanupStreakDays: Int = 3,
+    cleanupStreakDays: Int = 0,
     onRunBackgroundWorker: () -> Unit = {},
     onRequestPermission: () -> Unit = {},
     onRefreshScan: () -> Unit,
@@ -114,6 +103,7 @@ fun DashboardScreen(
     onConfirmBulkClean: () -> Unit = {},
     onDismissBulkCleanDialog: () -> Unit = {},
     onOpenScanResults: () -> Unit = {},
+    onGalleryPhotosDeleted: (List<CleanedMediaSummary>) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -127,6 +117,8 @@ fun DashboardScreen(
 
     val screenshotsSummary = categories.firstOrNull { it.category == MediaCategory.OLD_SCREENSHOTS }
     val blurrySummary = categories.firstOrNull { it.category == MediaCategory.BLURRY_PHOTOS }
+    val duplicatesSummary = categories.firstOrNull { it.category == MediaCategory.SIMILAR_BURSTS }
+    val heavySummary = categories.firstOrNull { it.category == MediaCategory.HEAVY_MEDIA }
 
     val bulkCleanItemCount = (screenshotsSummary?.count ?: 0) + (blurrySummary?.count ?: 0)
     val bulkCleanBytes = (screenshotsSummary?.totalSizeBytes ?: 0L) + (blurrySummary?.totalSizeBytes ?: 0L)
@@ -149,38 +141,25 @@ fun DashboardScreen(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(CyanPrimary.copy(alpha = 0.2f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CleaningServices,
                                 contentDescription = null,
-                                tint = CyanPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "SnapSweep",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = (-0.5).sp
                             ),
-                            color = TextPrimary
+                            color = MaterialTheme.colorScheme.onBackground
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(CyanPrimary.copy(alpha = 0.15f))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = "FREE",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = CyanPrimary
-                            )
-                        }
                     }
                 },
                 actions = {
@@ -190,8 +169,8 @@ fun DashboardScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = "Settings",
-                            tint = CyanPrimary
+                            contentDescription = stringResource(R.string.settings),
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
 
@@ -201,8 +180,8 @@ fun DashboardScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh Scan",
-                            tint = CyanPrimary
+                            contentDescription = stringResource(R.string.refresh_scan_desc),
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
@@ -215,31 +194,30 @@ fun DashboardScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .navigationBarsPadding()
                         .padding(16.dp)
                         .testTag("floating_trash_bar")
                 ) {
-                    Box(
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(
-                                Brush.horizontalGradient(
-                                    colors = listOf(RoseTrash, Color(0xFFBE123C))
-                                )
-                            )
                             .clickable { onOpenTrashSheet() }
-                            .padding(16.dp)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     imageVector = Icons.Default.DeleteSweep,
-                                    contentDescription = "Pending Trash",
-                                    tint = Color.White,
+                                    contentDescription = stringResource(R.string.pending_trash_queue),
+                                    tint = MaterialTheme.colorScheme.onError,
                                     modifier = Modifier.size(24.dp)
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -250,12 +228,12 @@ fun DashboardScreen(
                                             fontWeight = FontWeight.Bold,
                                             letterSpacing = 1.sp
                                         ),
-                                        color = Color.White.copy(alpha = 0.8f)
+                                        color = MaterialTheme.colorScheme.onError.copy(alpha = 0.85f)
                                     )
                                     Text(
                                         text = stringResource(R.string.items_to_free_count, pendingTrash.size, formattedTrashSize),
                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = Color.White
+                                        color = MaterialTheme.colorScheme.onError
                                     )
                                 }
                             }
@@ -263,13 +241,13 @@ fun DashboardScreen(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(Color.White)
+                                    .background(MaterialTheme.colorScheme.onError)
                                     .padding(horizontal = 12.dp, vertical = 6.dp)
                             ) {
                                 Text(
                                     text = stringResource(R.string.purge_button),
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Black),
-                                    color = RoseTrash
+                                    color = MaterialTheme.colorScheme.error
                                 )
                             }
                         }
@@ -307,22 +285,48 @@ fun DashboardScreen(
                         // Circular Storage Distribution Chart
                         StorageDistributionChart(categories = categories)
 
-                        GalleryPermissionCard(
-                            hasImagesPermission = hasImagesPermission,
-                            hasVideosPermission = hasVideosPermission,
-                            onRequestPermission = onRequestPermission
-                        )
+                        // Compact Streak + Monthly Report Row
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            CompactStreakCard(
+                                streakDays = cleanupStreakDays,
+                                modifier = Modifier.weight(1f)
+                            )
+                            CompactMonthlyReportCard(
+                                onOpenReport = onOpenMonthlyReport,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        if (!(hasImagesPermission && hasVideosPermission)) {
+                            GalleryPermissionCard(
+                                hasImagesPermission = hasImagesPermission,
+                                hasVideosPermission = hasVideosPermission,
+                                hasPartialMediaAccess = hasPartialMediaAccess,
+                                onRequestPermission = onRequestPermission
+                            )
+                        }
 
                         ScanResultsSummaryCard(
                             onViewResults = onOpenScanResults,
                             screenshotsCount = screenshotsSummary?.count ?: 0,
-                            duplicatesCount = (categories.firstOrNull { it.category == MediaCategory.SIMILAR_BURSTS }?.count ?: 0)
+                            duplicatesCount = duplicatesSummary?.count ?: 0,
+                            otherClutterCount = (blurrySummary?.count ?: 0) + (heavySummary?.count ?: 0)
                         )
 
                         if (onThisDaySummary != null && onThisDaySummary.count > 0) {
                             OnThisDayCard(
                                 summary = onThisDaySummary,
                                 onCleanClick = { onOpenCategory(MediaCategory.ON_THIS_DAY) }
+                            )
+                        }
+
+                        if (bulkCleanItemCount > 0) {
+                            BulkCleanQuickActionCard(
+                                bulkCleanItemCount = bulkCleanItemCount,
+                                onOpenBulkCleanDialog = onOpenBulkCleanDialog
                             )
                         }
 
@@ -347,12 +351,12 @@ fun DashboardScreen(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.2.sp
                                 ),
-                                color = TextMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
                                 text = stringResource(R.string.offline_ai_badge),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
 
@@ -376,12 +380,12 @@ fun DashboardScreen(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.2.sp
                                 ),
-                                color = TextMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
                                 text = stringResource(R.string.content_resolver_badge),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
 
@@ -393,7 +397,11 @@ fun DashboardScreen(
                                 .background(MaterialTheme.colorScheme.surface)
                                 .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
                         ) {
-                            PhotoGallery(columnsCount = 4)
+                            PhotoGallery(
+                                columnsCount = 4,
+                                refreshTrigger = stats.totalItemsCleaned,
+                                onPhotosDeleted = onGalleryPhotosDeleted
+                            )
                         }
                     }
                 }
@@ -419,14 +427,21 @@ fun DashboardScreen(
                         StorageDistributionChart(categories = categories)
                     }
 
-                    // Cleanup Streak Tracker Card
+                    // Compact Streak + Monthly Report Row
                     item {
-                        CleanupStreakCard(streakDays = cleanupStreakDays)
-                    }
-
-                    // Monthly Report Card
-                    item {
-                        MonthlyReportCard(onOpenReport = onOpenMonthlyReport)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            CompactStreakCard(
+                                streakDays = cleanupStreakDays,
+                                modifier = Modifier.weight(1f)
+                            )
+                            CompactMonthlyReportCard(
+                                onOpenReport = onOpenMonthlyReport,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
 
                     // Scan Results Card
@@ -434,17 +449,21 @@ fun DashboardScreen(
                         ScanResultsSummaryCard(
                             onViewResults = onOpenScanResults,
                             screenshotsCount = screenshotsSummary?.count ?: 0,
-                            duplicatesCount = (categories.firstOrNull { it.category == MediaCategory.SIMILAR_BURSTS }?.count ?: 0)
+                            duplicatesCount = duplicatesSummary?.count ?: 0,
+                            otherClutterCount = (blurrySummary?.count ?: 0) + (heavySummary?.count ?: 0)
                         )
                     }
 
-                    // Gallery Permission Status / Request Card
-                    item {
-                        GalleryPermissionCard(
-                            hasImagesPermission = hasImagesPermission,
-                            hasVideosPermission = hasVideosPermission,
-                            onRequestPermission = onRequestPermission
-                        )
+                    // Gallery Permission Status / Request Card (hidden once full access is granted)
+                    if (!(hasImagesPermission && hasVideosPermission)) {
+                        item {
+                            GalleryPermissionCard(
+                                hasImagesPermission = hasImagesPermission,
+                                hasVideosPermission = hasVideosPermission,
+                                hasPartialMediaAccess = hasPartialMediaAccess,
+                                onRequestPermission = onRequestPermission
+                            )
+                        }
                     }
 
                     // "On This Day" Micro-Cleanup Feature
@@ -460,84 +479,10 @@ fun DashboardScreen(
                     // Bulk Clean Quick Action Card if items exist
                     if (bulkCleanItemCount > 0) {
                         item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(20.dp))
-                                    .background(
-                                        Brush.horizontalGradient(
-                                            colors = listOf(
-                                                Color(0xFF881337),
-                                                Color(0xFF4C0519),
-                                                Color(0xFF0F172A)
-                                            )
-                                        )
-                                    )
-                                    .border(1.dp, RoseTrash.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
-                                    .clickable { onOpenBulkCleanDialog() }
-                                    .padding(18.dp)
-                                    .testTag("bulk_clean_quick_action")
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(42.dp)
-                                                .clip(CircleShape)
-                                                .background(RoseTrash.copy(alpha = 0.2f)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.DeleteSweep,
-                                                contentDescription = "Bulk Clean",
-                                                tint = RoseTrash,
-                                                modifier = Modifier.size(24.dp)
-                                            )
-                                        }
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Column {
-                                            Text(
-                                                text = stringResource(R.string.one_tap_bulk_clean),
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    fontWeight = FontWeight.Bold,
-                                                    letterSpacing = 1.sp
-                                                ),
-                                                color = RoseTrash
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.bulk_delete_prompt, bulkCleanItemCount),
-                                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                                color = Color.White
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.screenshots_and_blurry_detected),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = Color.LightGray
-                                            )
-                                        }
-                                    }
-
-                                    Button(
-                                        onClick = onOpenBulkCleanDialog,
-                                        colors = ButtonDefaults.buttonColors(containerColor = RoseTrash),
-                                        shape = RoundedCornerShape(12.dp),
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.clean_now_btn),
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black),
-                                            color = Color.White
-                                        )
-                                    }
-                                }
-                            }
+                            BulkCleanQuickActionCard(
+                                bulkCleanItemCount = bulkCleanItemCount,
+                                onOpenBulkCleanDialog = onOpenBulkCleanDialog
+                            )
                         }
                     }
 
@@ -556,13 +501,13 @@ fun DashboardScreen(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.2.sp
                                 ),
-                                color = TextMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
                             Text(
                                 text = stringResource(R.string.offline_ai_badge),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -590,13 +535,13 @@ fun DashboardScreen(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.2.sp
                                 ),
-                                color = TextMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
                             Text(
                                 text = stringResource(R.string.content_resolver_badge),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -610,7 +555,11 @@ fun DashboardScreen(
                                 .background(MaterialTheme.colorScheme.surface)
                                 .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
                         ) {
-                            PhotoGallery(columnsCount = 3)
+                            PhotoGallery(
+                                columnsCount = 3,
+                                refreshTrigger = stats.totalItemsCleaned,
+                                onPhotosDeleted = onGalleryPhotosDeleted
+                            )
                         }
                     }
 
@@ -642,29 +591,103 @@ fun DashboardScreen(
 }
 
 @Composable
+private fun BulkCleanQuickActionCard(
+    bulkCleanItemCount: Int,
+    onOpenBulkCleanDialog: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.errorContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.45f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onOpenBulkCleanDialog() }
+            .testTag("bulk_clean_quick_action")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.error.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.DeleteSweep,
+                        contentDescription = stringResource(R.string.one_tap_bulk_clean),
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = stringResource(R.string.one_tap_bulk_clean),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.sp
+                        ),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    Text(
+                        text = stringResource(R.string.bulk_delete_prompt, bulkCleanItemCount),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                    Text(
+                        text = stringResource(R.string.screenshots_and_blurry_detected),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Button(
+                onClick = onOpenBulkCleanDialog,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                ),
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                modifier = Modifier.height(48.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.clean_now_btn),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 fun OnThisDayCard(
     summary: CategorySummary,
     onCleanClick: () -> Unit
 ) {
-    Box(
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f)),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(
-                Brush.horizontalGradient(
-                    colors = listOf(
-                        Color(0xFF831843),
-                        Color(0xFF4C0519),
-                        Color(0xFF1E1B4B)
-                    )
-                )
-            )
-            .border(1.dp, PurpleAccent.copy(alpha = 0.4f), RoundedCornerShape(20.dp))
             .clickable { onCleanClick() }
-            .padding(18.dp)
             .testTag("on_this_day_card")
     ) {
-        Column {
+        Column(modifier = Modifier.padding(18.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -675,37 +698,37 @@ fun OnThisDayCard(
                         modifier = Modifier
                             .size(38.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.2f)),
+                            .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.16f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.CalendarToday,
-                            contentDescription = "Calendar",
-                            tint = Color.White,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "ON THIS DAY MICRO-CLEANUP",
+                        text = stringResource(R.string.on_this_day_badge),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
                         ),
-                        color = Color.White.copy(alpha = 0.9f)
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
 
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color.White.copy(alpha = 0.2f))
+                        .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.16f))
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = summary.formattedTotalSize,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }
             }
@@ -713,9 +736,9 @@ fun OnThisDayCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = "You captured ${summary.count} photos on this day in past years. Clean up memories you no longer need!",
+                text = stringResource(R.string.on_this_day_desc, summary.count),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.9f)
+                color = MaterialTheme.colorScheme.onTertiaryContainer
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -723,14 +746,14 @@ fun OnThisDayCard(
             Button(
                 onClick = onCleanClick,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.White,
-                    contentColor = Color(0xFF831843)
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary
                 ),
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.height(38.dp)
+                modifier = Modifier.height(48.dp)
             ) {
                 Text(
-                    text = "REVIEW ${summary.count} MEMORIES",
+                    text = stringResource(R.string.review_memories_cta, summary.count),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black)
                 )
             }
@@ -739,79 +762,78 @@ fun OnThisDayCard(
 }
 
 @Composable
-fun CleanupStreakCard(
+fun CompactStreakCard(
     streakDays: Int,
     modifier: Modifier = Modifier
 ) {
+    val accentOrange = MaterialTheme.colorScheme.tertiary
     Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        border = BorderStroke(
-            1.dp,
-            Brush.horizontalGradient(
-                colors = listOf(Color(0xFFF97316), CyanPrimary)
-            )
-        ),
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag("cleanup_streak_card")
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, accentOrange.copy(alpha = 0.35f)),
+        modifier = modifier.testTag("cleanup_streak_card")
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(34.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFF97316).copy(alpha = 0.2f)),
+                        .background(accentOrange.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.LocalFireDepartment,
-                        contentDescription = "Streak Fire",
-                        tint = Color(0xFFF97316),
-                        modifier = Modifier.size(26.dp)
+                        contentDescription = null,
+                        tint = accentOrange,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                Column {
-                    Text(
-                        text = "$streakDays DAY CLEANUP STREAK",
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.5.sp
-                        ),
-                        color = Color(0xFFF97316)
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = if (streakDays > 1) "Awesome! Keep swiping daily to maintain gallery health." else "Clean today to start your daily streak!",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.streak_days_short, streakDays),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
+                )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                val activeDots = streakDays.coerceAtMost(5)
-                for (i in 1..5) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (i <= activeDots) Color(0xFFF97316) else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                            )
-                    )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (streakDays > 0) {
+                        stringResource(R.string.streak_keep_going)
+                    } else {
+                        stringResource(R.string.streak_start_today)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    val activeDots = streakDays.coerceAtMost(5)
+                    for (i in 1..5) {
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (i <= activeDots) accentOrange else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                                )
+                        )
+                    }
                 }
             }
         }
@@ -819,83 +841,57 @@ fun CleanupStreakCard(
 }
 
 @Composable
-fun MonthlyReportCard(
+fun CompactMonthlyReportCard(
     onOpenReport: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(
-            1.dp,
-            Brush.horizontalGradient(
-                colors = listOf(CyanPrimary, Color(0xFF3B82F6))
-            )
-        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
         modifier = modifier
-            .fillMaxWidth()
             .clickable { onOpenReport() }
             .testTag("monthly_report_card")
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(34.dp)
                         .clip(CircleShape)
-                        .background(CyanPrimary.copy(alpha = 0.2f)),
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.EmojiEvents,
-                        contentDescription = "Monthly Report",
-                        tint = CyanPrimary,
-                        modifier = Modifier.size(24.dp)
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                Column {
-                    Text(
-                        text = "MONTHLY CLEANUP REPORT",
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.5.sp
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "View storage saved & share your progress card",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Button(
-                onClick = onOpenReport,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = CyanPrimary,
-                    contentColor = Color.Black
-                ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.height(36.dp)
-            ) {
                 Text(
-                    text = "VIEW",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+                    text = stringResource(R.string.monthly_report_short),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
                 )
             }
+
+            Text(
+                text = stringResource(R.string.monthly_report_short_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1
+            )
         }
     }
 }
@@ -905,15 +901,17 @@ fun ScanResultsSummaryCard(
     onViewResults: () -> Unit,
     screenshotsCount: Int,
     duplicatesCount: Int,
+    otherClutterCount: Int = 0,
     modifier: Modifier = Modifier
 ) {
+    val accentPurple = MaterialTheme.colorScheme.tertiary
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(
             1.dp,
             Brush.horizontalGradient(
-                colors = listOf(CyanPrimary, Color(0xFF8B5CF6))
+                colors = listOf(MaterialTheme.colorScheme.primary, accentPurple)
             )
         ),
         modifier = modifier
@@ -933,13 +931,13 @@ fun ScanResultsSummaryCard(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF8B5CF6).copy(alpha = 0.2f)),
+                        .background(accentPurple.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.DeleteSweep,
-                        contentDescription = "Scan Summary",
-                        tint = Color(0xFF8B5CF6),
+                        contentDescription = null,
+                        tint = accentPurple,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -948,16 +946,25 @@ fun ScanResultsSummaryCard(
 
                 Column {
                     Text(
-                        text = "DETAILED SCAN RESULTS",
+                        text = stringResource(R.string.detailed_scan_results_title),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Black,
-                            letterSpacing = 0.5.sp
+                            letterSpacing = 0.3.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Grouped: $screenshotsCount Screenshots • $duplicatesCount Duplicates",
+                        text = if (otherClutterCount > 0) {
+                            stringResource(
+                                R.string.scan_results_summary_all_counts,
+                                screenshotsCount,
+                                duplicatesCount,
+                                otherClutterCount
+                            )
+                        } else {
+                            stringResource(R.string.scan_results_summary_counts, screenshotsCount, duplicatesCount)
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -969,16 +976,16 @@ fun ScanResultsSummaryCard(
             Button(
                 onClick = onViewResults,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF8B5CF6),
-                    contentColor = Color.White
+                    containerColor = accentPurple,
+                    contentColor = MaterialTheme.colorScheme.onTertiary
                 ),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
-                    .height(36.dp)
+                    .height(48.dp)
                     .testTag("view_detailed_scan_results_button")
             ) {
                 Text(
-                    text = "ANALYZE",
+                    text = stringResource(R.string.analyze_btn),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                 )
             }

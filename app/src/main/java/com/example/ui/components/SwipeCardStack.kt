@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -67,15 +69,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.data.model.MediaCategory
 import com.example.data.model.MediaItem
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.DarkBorder
-import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.DarkSurfaceVariant
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.RoseTrash
-import com.example.ui.theme.TextMuted
-import com.example.ui.theme.TextPrimary
-import com.example.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -93,6 +86,10 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FilterList
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+
 @Composable
 fun SwipeCardStack(
     items: List<MediaItem>,
@@ -109,140 +106,146 @@ fun SwipeCardStack(
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
 
-    if (currentIndex >= items.size) {
-        // Queue Completed State with Lottie Animation
-        val lottieComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.clean_sweep))
-        val lottieProgress by animateLottieCompositionAsState(
-            composition = lottieComposition,
-            iterations = 100
-        )
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val isCompactHeight = maxHeight < 440.dp
 
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+        if (currentIndex >= items.size) {
+            // Queue Completed State with Lottie Animation
+            val lottieComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.clean_sweep))
+            val lottieProgress by animateLottieCompositionAsState(
+                composition = lottieComposition,
+                iterations = 100
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(if (isCompactHeight) 16.dp else 24.dp),
+                contentAlignment = Alignment.Center
             ) {
-                // Beautiful Lottie Clean Sweep illustration
-                Box(
-                    modifier = Modifier
-                        .size(160.dp)
-                        .clip(CircleShape)
-                        .background(CyanPrimary.copy(alpha = 0.08f)),
-                    contentAlignment = Alignment.Center
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
-                    LottieAnimation(
-                        composition = lottieComposition,
-                        progress = { lottieProgress },
-                        modifier = Modifier.size(130.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Text(
-                    text = "ALL CLEAN!",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.sp
-                    ),
-                    color = CyanPrimary
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = "All photos in this category have been reviewed.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextSecondary
-                )
-
-                if (onScanAgain != null) {
-                    Spacer(modifier = Modifier.height(24.dp))
-                    Button(
-                        onClick = { onScanAgain() },
-                        colors = ButtonDefaults.buttonColors(containerColor = CyanPrimary),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.testTag("scan_again_button_completed")
+                    // Beautiful Lottie Clean Sweep illustration
+                    Box(
+                        modifier = Modifier
+                            .size(if (isCompactHeight) 104.dp else 160.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = null,
-                            tint = Color.Black,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Scan Library Again",
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Black,
-                                color = Color.Black
-                            )
+                        LottieAnimation(
+                            composition = lottieComposition,
+                            progress = { lottieProgress },
+                            modifier = Modifier.size(if (isCompactHeight) 84.dp else 130.dp)
                         )
                     }
-                }
 
-                if (canUndo) {
-                    Spacer(modifier = Modifier.height(20.dp))
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(DarkSurfaceVariant)
-                            .clickable {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onUndo()
-                            }
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Undo,
-                            contentDescription = "Undo",
-                            tint = CyanPrimary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Undo Last Swipe",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = CyanPrimary
-                        )
+                    Spacer(modifier = Modifier.height(if (isCompactHeight) 12.dp else 24.dp))
+
+                    Text(
+                        text = stringResource(R.string.card_all_clean_title),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.Black,
+                            letterSpacing = 1.sp
+                        ),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = stringResource(R.string.card_all_clean_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    if (onScanAgain != null) {
+                        Spacer(modifier = Modifier.height(if (isCompactHeight) 14.dp else 24.dp))
+                        Button(
+                            onClick = { onScanAgain() },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("scan_again_button_completed")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.card_scan_again_btn),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Black
+                                )
+                            )
+                        }
+                    }
+
+                    if (canUndo) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Row(
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .clickable {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onUndo()
+                                }
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Undo,
+                                contentDescription = stringResource(R.string.cd_undo),
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.card_undo_last_swipe),
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }
+            return@BoxWithConstraints
         }
-        return
-    }
 
-    val currentItem = items[currentIndex]
-    val nextItem = items.getOrNull(currentIndex + 1)
+        val currentItem = items[currentIndex]
+        val nextItem = items.getOrNull(currentIndex + 1)
 
-    var showLottieFeedback by remember { mutableStateOf(false) }
+        var showLottieFeedback by remember { mutableStateOf(false) }
 
-    androidx.compose.runtime.LaunchedEffect(currentIndex) {
-        if (currentIndex > 0) {
-            showLottieFeedback = true
-            delay(750)
-            showLottieFeedback = false
+        androidx.compose.runtime.LaunchedEffect(currentIndex) {
+            if (currentIndex > 0) {
+                showLottieFeedback = true
+                delay(750)
+                showLottieFeedback = false
+            }
         }
-    }
 
-    val offsetX = remember(currentIndex) { Animatable(0f) }
-    val offsetY = remember(currentIndex) { Animatable(0f) }
+        val offsetX = remember(currentIndex) { Animatable(0f) }
+        val offsetY = remember(currentIndex) { Animatable(0f) }
 
-    val rotation = (offsetX.value / 20f).coerceIn(-25f, 25f)
-    val swipeThreshold = 300f
+        val rotation = (offsetX.value / 20f).coerceIn(-25f, 25f)
+        val swipeThreshold = 300f
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("swipe_card_stack"),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("swipe_card_stack"),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
         // Stack Box
         Box(
             modifier = Modifier
@@ -255,21 +258,27 @@ fun SwipeCardStack(
             if (nextItem != null) {
                 MediaCardView(
                     item = nextItem,
+                    isCompactHeight = isCompactHeight,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 12.dp, vertical = 12.dp)
+                        .padding(horizontal = 12.dp, vertical = if (isCompactHeight) 6.dp else 12.dp)
                         .clip(RoundedCornerShape(24.dp))
-                        .background(DarkSurfaceVariant)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                 )
             }
 
-            // Foreground Active Card
+            // Foreground Active Card (tap to zoom/play, drag to keep/trash)
             MediaCardView(
                 item = currentItem,
+                isCompactHeight = isCompactHeight,
                 modifier = Modifier
                     .fillMaxSize()
                     .offset { IntOffset(offsetX.value.roundToInt(), offsetY.value.roundToInt()) }
                     .rotate(rotation)
+                    .clickable {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onZoom(currentItem)
+                    }
                     .pointerInput(currentIndex) {
                         detectDragGestures(
                             onDragEnd = {
@@ -315,14 +324,14 @@ fun SwipeCardStack(
                         .padding(28.dp)
                         .rotate(-15f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(EmeraldKeep)
+                        .background(MaterialTheme.colorScheme.secondary)
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.keep),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Black,
-                            color = Color.Black
+                            color = MaterialTheme.colorScheme.onSecondary
                         )
                     )
                 }
@@ -334,14 +343,14 @@ fun SwipeCardStack(
                         .padding(28.dp)
                         .rotate(15f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(RoseTrash)
+                        .background(MaterialTheme.colorScheme.error)
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.trash),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Black,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onError
                         )
                     )
                 }
@@ -376,9 +385,10 @@ fun SwipeCardStack(
             Box(
                 modifier = Modifier
                     .padding(horizontal = 24.dp, vertical = 4.dp)
+                    .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(DarkSurfaceVariant)
-                    .border(1.dp, CyanPrimary.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
                     .clickable {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onUndo()
@@ -388,15 +398,15 @@ fun SwipeCardStack(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Undo,
-                        contentDescription = "Undo",
-                        tint = CyanPrimary,
+                        contentDescription = stringResource(R.string.cd_undo),
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(R.string.item_moved_to_trash),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = CyanPrimary
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -405,20 +415,22 @@ fun SwipeCardStack(
         Spacer(modifier = Modifier.height(4.dp))
 
         // Action Buttons Row
+        val smallBtnSize = if (isCompactHeight) 48.dp else 52.dp
+        val largeBtnSize = if (isCompactHeight) 54.dp else 64.dp
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 8.dp),
+                .padding(horizontal = 24.dp, vertical = if (isCompactHeight) 4.dp else 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Undo Button
             Box(
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(smallBtnSize)
                     .clip(CircleShape)
-                    .background(if (canUndo) DarkSurfaceVariant else DarkSurface)
-                    .border(1.dp, if (canUndo) CyanPrimary else DarkBorder, CircleShape)
+                    .background(if (canUndo) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+                    .border(1.dp, if (canUndo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, CircleShape)
                     .clickable(enabled = canUndo) {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onUndo()
@@ -428,8 +440,8 @@ fun SwipeCardStack(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.RotateLeft,
-                    contentDescription = "Undo",
-                    tint = if (canUndo) CyanPrimary else TextMuted,
+                    contentDescription = stringResource(R.string.cd_undo),
+                    tint = if (canUndo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -437,9 +449,9 @@ fun SwipeCardStack(
             // Trash Button (Swipe Left)
             Box(
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(largeBtnSize)
                     .clip(CircleShape)
-                    .background(RoseTrash)
+                    .background(MaterialTheme.colorScheme.error)
                     .clickable {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         coroutineScope.launch {
@@ -452,19 +464,19 @@ fun SwipeCardStack(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Swipe Trash",
-                    tint = Color.White,
-                    modifier = Modifier.size(30.dp)
+                    contentDescription = stringResource(R.string.cd_swipe_trash),
+                    tint = MaterialTheme.colorScheme.onError,
+                    modifier = Modifier.size(if (isCompactHeight) 26.dp else 30.dp)
                 )
             }
 
             // Fullscreen Zoom Button
             Box(
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(smallBtnSize)
                     .clip(CircleShape)
-                    .background(DarkSurfaceVariant)
-                    .border(1.dp, DarkBorder, CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
                     .clickable {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onZoom(currentItem)
@@ -474,8 +486,8 @@ fun SwipeCardStack(
             ) {
                 Icon(
                     imageVector = Icons.Default.Fullscreen,
-                    contentDescription = "Zoom",
-                    tint = TextPrimary,
+                    contentDescription = stringResource(R.string.cd_zoom),
+                    tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(26.dp)
                 )
             }
@@ -483,9 +495,9 @@ fun SwipeCardStack(
             // Keep Button (Swipe Right)
             Box(
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(largeBtnSize)
                     .clip(CircleShape)
-                    .background(EmeraldKeep)
+                    .background(MaterialTheme.colorScheme.secondary)
                     .clickable {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         coroutineScope.launch {
@@ -498,11 +510,12 @@ fun SwipeCardStack(
             ) {
                 Icon(
                     imageVector = Icons.Default.Favorite,
-                    contentDescription = "Swipe Keep",
-                    tint = Color.Black,
-                    modifier = Modifier.size(30.dp)
+                    contentDescription = stringResource(R.string.cd_swipe_keep),
+                    tint = MaterialTheme.colorScheme.onSecondary,
+                    modifier = Modifier.size(if (isCompactHeight) 26.dp else 30.dp)
                 )
             }
+        }
         }
     }
 }
@@ -510,7 +523,8 @@ fun SwipeCardStack(
 @Composable
 fun MediaCardView(
     item: MediaItem,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isCompactHeight: Boolean = false
 ) {
     val context = LocalContext.current
     var showMetadataOverlay by remember(item.id) { mutableStateOf(false) }
@@ -519,37 +533,39 @@ fun MediaCardView(
         sdf.format(Date(item.dateTakenMillis))
     }
 
-    val dateBucket = remember(item.dateTakenMillis) {
+    val dateBucketRes = remember(item.dateTakenMillis) {
         val now = System.currentTimeMillis()
         val diffDays = (now - item.dateTakenMillis) / (1000 * 60 * 60 * 24)
         when {
-            diffDays <= 0 -> "📅 Today"
-            diffDays <= 1 -> "📅 Yesterday"
-            diffDays <= 7 -> "🗓️ This Week"
-            diffDays <= 30 -> "🗓️ This Month"
-            else -> "🗓️ Older"
+            diffDays <= 0 -> R.string.card_date_today
+            diffDays <= 1 -> R.string.card_date_yesterday
+            diffDays <= 7 -> R.string.card_date_this_week
+            diffDays <= 30 -> R.string.card_date_this_month
+            else -> R.string.card_date_older
         }
     }
+    val dateBucket = stringResource(dateBucketRes)
 
-    val appOrigin = remember(item.title, item.category) {
+    val appOriginRes = remember(item.title, item.category, item.isVideo) {
         when {
-            item.category == MediaCategory.OLD_SCREENSHOTS || item.title.contains("screenshot", ignoreCase = true) -> "📱 Screenshot"
-            item.title.contains("WA", ignoreCase = true) || item.title.contains("WhatsApp", ignoreCase = true) -> "💬 WhatsApp / Social"
-            item.title.contains("IMG", ignoreCase = true) || item.title.contains("PXL", ignoreCase = true) -> "📸 Camera Roll"
-            item.isVideo -> "🎥 Video Media"
-            else -> "📁 Media Gallery"
+            item.category == MediaCategory.OLD_SCREENSHOTS || item.title.contains("screenshot", ignoreCase = true) -> R.string.card_origin_screenshot
+            item.title.contains("WA", ignoreCase = true) || item.title.contains("WhatsApp", ignoreCase = true) -> R.string.card_origin_whatsapp
+            item.title.contains("IMG", ignoreCase = true) || item.title.contains("PXL", ignoreCase = true) -> R.string.card_origin_camera
+            item.isVideo -> R.string.card_origin_video
+            else -> R.string.card_origin_gallery
         }
     }
+    val appOrigin = stringResource(appOriginRes)
 
     Card(
         modifier = modifier
             .clip(RoundedCornerShape(24.dp))
-            .border(1.dp, DarkBorder, RoundedCornerShape(24.dp)),
-        colors = CardDefaults.cardColors(containerColor = DarkSurface),
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(24.dp)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Photo Image
+            // Photo / Video Thumbnail
             AsyncImage(
                 model = ImageRequest.Builder(context)
                     .data(item.uri)
@@ -559,6 +575,31 @@ fun MediaCardView(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
+
+            if (item.isVideo) {
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.68f))
+                        .border(1.dp, Color.White.copy(alpha = 0.35f), CircleShape)
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = stringResource(R.string.card_video_tap_play),
+                        tint = Color.White,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.card_video_tap_play),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White
+                    )
+                }
+            }
 
             // Top Category Tag Overlay
             Box(
@@ -606,7 +647,7 @@ fun MediaCardView(
                                     text = item.formattedSize,
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         fontWeight = FontWeight.Bold,
-                                        color = CyanPrimary
+                                        color = Color.White
                                     )
                                 )
                             }
@@ -614,16 +655,15 @@ fun MediaCardView(
                             IconButton(
                                 onClick = { showMetadataOverlay = !showMetadataOverlay },
                                 modifier = Modifier
-                                    .size(28.dp)
                                     .clip(CircleShape)
                                     .background(Color.Black.copy(alpha = 0.6f))
                                     .testTag("info_icon_overlay_button")
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Info,
-                                    contentDescription = "Show Info",
-                                    tint = CyanPrimary,
-                                    modifier = Modifier.size(16.dp)
+                                    contentDescription = stringResource(R.string.cd_show_info),
+                                    tint = Color.White,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -675,7 +715,7 @@ fun MediaCardView(
                             colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f))
                         )
                     )
-                    .padding(20.dp)
+                    .padding(if (isCompactHeight) 12.dp else 20.dp)
             ) {
                 Column {
                     Text(
@@ -692,7 +732,7 @@ fun MediaCardView(
                     Text(
                         text = dateStr,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.LightGray
+                        color = Color.White.copy(alpha = 0.82f)
                     )
 
                     if (item.blurScore > 0f) {
@@ -701,14 +741,14 @@ fun MediaCardView(
                             Icon(
                                 imageVector = Icons.Default.Info,
                                 contentDescription = null,
-                                tint = RoseTrash,
+                                tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Blur Metric: ${String.format("%.1f", item.blurScore)}",
+                                text = stringResource(R.string.card_blur_metric, String.format("%.1f", item.blurScore)),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = RoseTrash
+                                color = MaterialTheme.colorScheme.error
                             )
                         }
                     }
@@ -734,8 +774,8 @@ fun MediaCardView(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
-                            .background(DarkSurface)
-                            .border(1.dp, DarkBorder, RoundedCornerShape(16.dp))
+                            .background(MaterialTheme.colorScheme.surface)
+                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                             .clickable(enabled = false) {} // Prevent click-through closing the overlay
                             .padding(16.dp)
                     ) {
@@ -747,17 +787,16 @@ fun MediaCardView(
                             Text(
                                 text = stringResource(R.string.media_properties),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                             IconButton(
-                                onClick = { showMetadataOverlay = false },
-                                modifier = Modifier.size(24.dp)
+                                onClick = { showMetadataOverlay = false }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
                                     contentDescription = stringResource(R.string.close),
-                                    tint = TextMuted,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -793,13 +832,13 @@ private fun MetadataItemRow(label: String, value: String) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 10.sp
             ),
-            color = TextMuted
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = value,
             style = MaterialTheme.typography.bodySmall,
-            color = TextPrimary,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
         )

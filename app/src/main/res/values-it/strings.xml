@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Pulisci spazio</string>
+    <string name="duplicate_photos">Foto duplicate</string>
+    <string name="screenshots">Screenshot</string>
+    <string name="blurry_photos">Foto sfocate</string>
+    <string name="large_files">File grandi</string>
+    <string name="similar_photos">Foto simili</string>
+    <string name="documents">Documenti</string>
+    <string name="swipe_cleaner">Pulisci a scorrimento</string>
+    <string name="settings">Impostazioni</string>
+    <string name="free_up_space">Libera spazio</string>
+    <string name="storage_used">Spazio usato</string>
+    <string name="permission_required">Accesso richiesto</string>
+    <string name="grant_permission">Consenti</string>
+
+    <string name="monthly_cleanup_report">Report mensile</string>
+    <string name="cleanup_streak">Serie</string>
+    <string name="auto_purge">Svuota cestino</string>
+    <string name="auto_purge_desc">Svuota il cestino dopo 30 giorni</string>
+    <string name="total_space_freed">Spazio liberato</string>
+    <string name="share_report">Condividi</string>
+    <string name="close">Chiudi</string>
+    <string name="view">Vedi</string>
+    <string name="sort_by">Ordina</string>
+    <string name="highest_clutter">Più ingombro</string>
+    <string name="largest_first">Più grandi</string>
+    <string name="newest_first">Più recenti</string>
+    <string name="oldest_first">Più vecchie</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Privacy e sicurezza</string>
+    <string name="privacy_info_subtitle">Scansione 100% sul dispositivo</string>
+    <string name="privacy_on_device_title">Zero caricamenti cloud</string>
+    <string name="privacy_on_device_desc">Scansione e pulizia avvengono sul telefono. Le foto non escono mai dal dispositivo.</string>
+    <string name="privacy_files_scanned_title">Solo file locali</string>
+    <string name="privacy_files_scanned_desc">SnapSweep controlla foto e video locali solo per aiutarti a liberare spazio.</string>
+    <string name="privacy_permissions_title">Permesso foto</string>
+    <string name="privacy_permissions_desc">L\'accesso serve solo a mostrare anteprime e trovare file inutili.</string>
+    <string name="privacy_guarantee_title">Nessun tracciamento</string>
+    <string name="privacy_guarantee_desc">Le tue foto non vengono mai raccolte né condivise.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Risparmio batteria</string>
+    <string name="power_saving_desc">Pausa scansioni sotto il 20% di batteria</string>
+    <string name="power_saving_status_active">In pausa (batteria &lt; 20%)</string>
+    <string name="power_saving_status_normal">Attivo (batteria normale)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Libera spazio subito</string>
+    <string name="onboarding_sub_1">Trova foto sfocate, vecchi screenshot, duplicati e video pesanti in pochi secondi.</string>
+    <string name="onboarding_badge_1">PULIZIA RAPIDA</string>
+
+    <string name="onboarding_title_2">100% privato e offline</string>
+    <string name="onboarding_sub_2">Le tue foto restano sul telefono. Tutto funziona offline senza caricamenti.</string>
+    <string name="onboarding_badge_2">ZERO CLOUD</string>
+
+    <string name="onboarding_title_3">Scorri per pulire</string>
+    <string name="onboarding_sub_3">Sinistra per cestinare, destra per tenere. Controlla il cestino prima di eliminare.</string>
+    <string name="onboarding_badge_3">PULIZIA FACILE</string>
+
+    <string name="onboarding_title_4">Consenti accesso alle foto</string>
+    <string name="onboarding_sub_4">Consenti l\'accesso alla galleria per analizzare le foto offline.</string>
+    <string name="onboarding_badge_4">ACCESSO GALLERIA</string>
+
+    <string name="skip">Salta</string>
+    <string name="back">Indietro</string>
+    <string name="get_started">Inizia</string>
+    <string name="next">Avanti</string>
+    <string name="access_approved">Accesso consentito</string>
+    <string name="grant_storage_access">Consenti foto</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Vecchi screenshot</string>
+    <string name="category_old_screenshots_desc">Catture schermo datate</string>
+    <string name="category_blurry_photos_title">Foto sfocate</string>
+    <string name="category_blurry_photos_desc">Scatti mossi o fuori fuoco</string>
+    <string name="category_similar_bursts_title">Simili e raffiche</string>
+    <string name="category_similar_bursts_desc">Duplicati e scatti in sequenza</string>
+    <string name="category_receipts_docs_title">Ricevute e doc</string>
+    <string name="category_receipts_docs_desc">Scontrini, appunti e fogli</string>
+    <string name="category_travel_title">Viaggi</string>
+    <string name="category_travel_desc">Viaggi e paesaggi</string>
+    <string name="category_food_title">Cibo</string>
+    <string name="category_food_desc">Piatti e bevande</string>
+    <string name="category_pets_title">Animali</string>
+    <string name="category_pets_desc">Cani, gatti e animali</string>
+    <string name="category_heavy_media_title">File pesanti</string>
+    <string name="category_heavy_media_desc">Foto e video grandi</string>
+    <string name="category_on_this_day_title">Accadde oggi</string>
+    <string name="category_on_this_day_desc">Ricordi degli anni passati</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">ELIMINAZIONE MULTIPLA</string>
+    <string name="local_gallery">GALLERIA LOCALE</string>
+    <string name="select_multiple">Seleziona</string>
+    <string name="group_by">Raggruppa:</string>
+    <string name="photos_selected">%1$d selezionate</string>
+    <string name="to_free">%1$s da liberare</string>
+    <string name="delete_selected">Elimina selezionate</string>
+    <string name="delete_selected_title">Eliminare le foto?</string>
+    <string name="delete_selected_confirm">Eliminare %1$d foto definitivamente? L\'azione è irreversibile.</string>
+    <string name="delete_button">Elimina</string>
+    <string name="cancel">Annulla</string>
+
+    <string name="all_clean">TUTTO PULITO!</string>
+    <string name="all_reviewed">Hai controllato tutto qui.</string>
+    <string name="scan_library_again">Scansiona di nuovo</string>
+    <string name="media_properties">Dettagli</string>
+    <string name="filename">Nome</string>
+    <string name="path">Cartella</string>
+    <string name="date_taken">Data</string>
+    <string name="resolution">Dimensioni (px)</string>
+    <string name="file_size">Dimensione</string>
+    <string name="category">Categoria</string>
+    <string name="blur_metric">Nitidezza</string>
+    <string name="unknown">Sconosciuto</string>
+    <string name="undo_last_swipe">Annulla</string>
+    <string name="keep">TIENI</string>
+    <string name="trash">CESTINA</string>
+    <string name="item_moved_to_trash">Nel cestino • Tocca per annullare</string>
+    <string name="item_of_count">%1$d di %2$d</string>
+    <string name="sort_label">ORDINA:</string>
+    <string name="items_pending">%1$d rimasti</string>
+    <string name="swipe_clean_btn">SCORRI</string>
+    <string name="clean_status">Pulito!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Tutte</string>
+    <string name="deselect_all">Deseleziona</string>
+    <string name="select_filtered">Seleziona filtro</string>
+    <string name="select_low_quality">Bassa qualità</string>
+    <string name="filter_by">Filtro:</string>
+    <string name="filter_all">Tutte</string>
+    <string name="filter_low_quality">Bassa ris.</string>
+    <string name="filter_screenshots">Screenshot</string>
+    <string name="filter_large_files">Grandi</string>
+    <string name="filter_duplicates">Duplicati</string>
+    <string name="no_photos_match_filter">Nessuna foto per questo filtro.</string>
+    <string name="low_quality_badge">Bassa ris.</string>
+    <string name="screenshot_badge">Screenshot</string>
+    <string name="group_date_taken">Data</string>
+    <string name="group_app_origin">Origine</string>
+    <string name="group_all">Tutte</string>
+    <string name="loading_photos_gallery">Caricamento foto…</string>
+    <string name="no_photos_gallery_title">Nessuna foto</string>
+    <string name="no_photos_gallery_desc">Verifica che l\'accesso alle foto sia attivo.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Uso spazio</string>
+    <string name="storage_distribution_subtitle">File inutili per categoria</string>
+    <string name="storage_chart_screenshots">Screenshot</string>
+    <string name="storage_chart_duplicates">Duplicati</string>
+    <string name="storage_chart_blurry">Sfocate</string>
+    <string name="storage_chart_heavy">Pesanti</string>
+    <string name="storage_chart_other">Altro</string>
+    <string name="storage_chart_total">Totale</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Screenshot</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Scansione settimanale</string>
+    <string name="weekly_scan_desc">Scansiona in background ogni settimana.</string>
+    <string name="weekly_scan_notification_title">Pulizia settimanale SnapSweep</string>
+    <string name="weekly_scan_notification_body">%1$d file inutili (%2$d screenshot, %3$d sfocate). Tocca per pulire.</string>
+    <string name="auto_scheduled_status">Settimanale: ogni 7 giorni</string>
+    <string name="run_weekly_scan_now">Scansiona ora</string>
+    <string name="weekly_scan_completed">Scansione settimanale completata.</string>
+    <string name="scan_summary_title">Riepilogo</string>
+    <string name="smart_cleanup_queues">CATEGORIE</string>
+    <string name="offline_ai_badge">Sul dispositivo</string>
+    <string name="local_gallery_preview">GALLERIA</string>
+    <string name="content_resolver_badge">Foto locali</string>
+    <string name="one_tap_bulk_clean">PULIZIA RAPIDA</string>
+    <string name="pending_trash_queue">CESTINO</string>
+    <string name="items_to_free_count">%1$d elementi • %2$s</string>
+    <string name="purge_button">SVUOTA</string>
+    <string name="bulk_delete_prompt">Pulisci %1$d file</string>
+    <string name="screenshots_and_blurry_detected">Vecchi screenshot e foto sfocate</string>
+    <string name="clean_now_btn">PULISCI</string>
+    <string name="total_clutter">File trovati</string>
+    <string name="found_deletable_files">%1$d elementi da rivedere</string>
+    <string name="burst_keep_best_hint">Migliore tenuta • Tocca per tenere</string>
+    <string name="burst_groups_count">%1$d gruppi</string>
+    <string name="burst_group_label">Sequenza #%1$d (%2$d foto)</string>
+    <string name="burst_reclaim_label">Risparmia %1$s</string>
+    <string name="best_shot_badge">MIGLIORE</string>
+    <string name="delete_badge">ELIMINA</string>
+    <string name="sharpest_hint">Più nitida</string>
+    <string name="delete_duplicates_cta">ELIMINA %1$d DUPLICATI (%2$s)</string>
+    <string name="scan_clean_empty">Nessun ingombro. La galleria è pulita.</string>
+    <string name="weekly_threshold_label">Avvisa da:</string>
+    <string name="weekly_threshold_value">%1$d+ file</string>
+    <string name="notifications_disabled_hint">Attiva le notifiche per gli avvisi settimanali.</string>
+    <string name="enable_notifications_btn">ATTIVA</string>
+    <string name="notifications_enabled_badge">Avvisi attivi</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Cestino</string>
+    <string name="tab_kept_photos">Tenute</string>
+    <string name="tab_cleanup_history">Cronologia</string>
+    <string name="trash_sheet_title">Cestino</string>
+    <string name="trash_sheet_subtitle">%1$d elementi • %2$s</string>
+    <string name="trash_confirm_banner">Elimina definitivamente per liberare %1$s.</string>
+    <string name="trash_empty_message">Il cestino è vuoto.</string>
+    <string name="restore_action">Ripristina</string>
+    <string name="confirm_delete_all_btn">ELIMINA TUTTO (%1$s)</string>
+    <string name="kept_photos_title">Foto tenute</string>
+    <string name="kept_photos_subtitle">%1$d elementi protetti nascosti</string>
+    <string name="kept_empty_message">Nessuna foto tenuta. Scorri a destra per proteggere.</string>
+    <string name="kept_photo_label">Foto protetta</string>
+    <string name="kept_video_label">Video protetto</string>
+    <string name="kept_on_date">Tenuta il %1$s</string>
+    <string name="unkeep_action">Rimetti in revisione</string>
+    <string name="restore_all_kept_btn">Ripristina tutte</string>
+    <string name="cleanup_history_title">Cronologia</string>
+    <string name="cleanup_history_subtitle">%1$d pulizie recenti</string>
+    <string name="history_empty_message">Nessuna cronologia ancora.</string>
+    <string name="history_summary_banner">%1$d puliti • %2$s liberati</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Tema</string>
+    <string name="theme_dark_title">Scuro</string>
+    <string name="theme_dark_subtitle">Colori scuri riposanti</string>
+    <string name="theme_light_title">Chiaro</string>
+    <string name="theme_light_subtitle">Look luminoso e nitido</string>
+    <string name="theme_system_title">Sistema</string>
+    <string name="theme_system_subtitle">Segue il tema del telefono</string>
+    <string name="settings_trash_rules">Regole cestino</string>
+    <string name="settings_recurring_scans">Scansione settimanale</string>
+    <string name="weekly_scan_dynamic_desc">Controlla ogni settimana e avvisa da %1$d+ file.</string>
+    <string name="scan_hashes_btn">SCANSIONA</string>
+    <string name="test_weekly_btn">VERIFICA SETTIMANALE</string>
+    <string name="settings_guide_feedback">Guida e feedback</string>
+    <string name="guide_btn">Guida</string>
+    <string name="reset_btn">Ripristina</string>
+    <string name="rate_app_btn">Valuta</string>
+    <string name="privacy_seal_title">Scansione 100% sul dispositivo</string>
+    <string name="privacy_seal_desc">Le foto restano sul telefono. Tocca per dettagli.</string>
+    <string name="info_btn">INFO</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Pulizia rapida?</string>
+    <string name="bulk_clean_dialog_desc">Sposta vecchi screenshot e foto sfocate nel cestino.</string>
+    <string name="items_count_label">%1$d elementi</string>
+    <string name="total_space_reclaimable">Spazio liberabile</string>
+    <string name="bulk_clean_cta">AL CESTINO (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Progressi %1$s</string>
+    <string name="monthly_progress_subtitle">Riepilogo spazio risparmiato</string>
+    <string name="photos_purged_label">Puliti</string>
+    <string name="streak_days_value">%1$d giorni</string>
+    <string name="active_streak_label">Serie</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">Condividi SnapSweep</string>
+    <string name="share_app_subtitle">Aiuta gli amici a liberare spazio</string>
+    <string name="share_button">Condividi</string>
+    <string name="share_app_message">Ho liberato spazio sul telefono con SnapSweep! Scaricala su Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">Condividi SnapSweep</string>
+    <string name="rate_dialog_title">Ti piace SnapSweep?</string>
+    <string name="rate_dialog_subtitle">Tocca una stella per valutare.</string>
+    <string name="rate_star_desc">%1$d stelle</string>
+    <string name="rate_on_play_store_btn">Valuta su Google Play</string>
+    <string name="submit_rating_btn">Invia</string>
+    <string name="maybe_later_btn">Più tardi</string>
+    <string name="rate_thank_you_title">Grazie!</string>
+    <string name="rate_thank_you_desc">Grazie per la valutazione di %1$d stelle!</string>
+    <string name="done_btn">Fatto</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Cestina</string>
+    <string name="keep_action">Tieni</string>
+    <string name="zoom_reset">Ripristina zoom</string>
+    <string name="zoom_level_label">Zoom: %1$d%%</string>
+    <string name="video_playback_error">Impossibile riprodurre il video.</string>
+    <string name="exact_dup_group_label">Copia esatta #%1$d (%2$d file)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Avvisi scansione</string>
+    <string name="media_scan_channel_desc">Notifiche scansione in background</string>
+    <string name="media_scan_notif_title">Scansione SnapSweep</string>
+    <string name="media_scan_notif_found">%1$d duplicati e %2$d screenshot trovati</string>
+    <string name="media_scan_notif_clean">Scansione completata. Tutto pulito.</string>
+    <string name="power_saving_notif_title">Risparmio batteria SnapSweep</string>
+    <string name="power_saving_notif_body">In pausa con batteria sotto il 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Aggiorna</string>
+    <string name="on_this_day_badge">ACCADDE OGGI</string>
+    <string name="on_this_day_desc">%1$d foto di questo giorno negli anni passati.</string>
+    <string name="review_memories_cta">VEDI %1$d RICORDI</string>
+    <string name="streak_days_short">Serie: %1$d g</string>
+    <string name="streak_keep_going">Continua ogni giorno!</string>
+    <string name="streak_start_today">Pulisci oggi per iniziare</string>
+    <string name="monthly_report_short">Report mensile</string>
+    <string name="monthly_report_short_desc">Risparmi e dati</string>
+    <string name="detailed_scan_results_title">Risultati</string>
+    <string name="scan_results_summary_counts">%1$d Screenshot • %2$d Duplicati</string>
+    <string name="analyze_btn">VEDI</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">Questo mese</string>
+    <string name="all_time_summary_label">Totale: %1$s liberati • %2$d file</string>
+    <string name="rank_label">Livello: %1$s</string>
+    <string name="rank_storage_master">Maestro</string>
+    <string name="rank_storage_hero">Eroe</string>
+    <string name="rank_space_cadet">Esploratore</string>
+    <string name="rank_storage_starter">Principiante</string>
+    <string name="share_report_subject">Il mio report SnapSweep (%1$s)</string>
+    <string name="share_report_body">Report SnapSweep (%1$s)\nQuesto mese: %2$s (%3$d file)\nTotale: %4$s (%5$d file)\nSerie: %6$d giorni\nLivello: %7$s</string>
+    <string name="share_report_chooser">Condividi report</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Oggi</string>
+    <string name="gallery_group_yesterday">Ieri</string>
+    <string name="gallery_group_this_week">Questa settimana</string>
+    <string name="gallery_group_this_month">Questo mese</string>
+    <string name="gallery_group_older">Più vecchie</string>
+    <string name="gallery_group_screenshots">Screenshot</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Fotocamera</string>
+    <string name="gallery_group_downloads">Altre cartelle</string>
+    <string name="gallery_group_photos">Foto</string>
+    <string name="gallery_filter_empty_hint">Prova un altro filtro sopra.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">ACCESSO ATTIVO</string>
+    <string name="perm_card_partial_badge">FOTO SCELTE</string>
+    <string name="perm_card_required_badge">ACCESSO RICHIESTO</string>
+    <string name="perm_card_granted_title">Pronto per la scansione</string>
+    <string name="perm_card_partial_title">Scansione foto scelte</string>
+    <string name="perm_card_required_title">Consenti foto e video</string>
+    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_granted_desc">Accesso completo attivo. Tutto avviene sul telefono.</string>
+    <string name="perm_card_partial_desc">Scansione delle foto scelte. Tocca Gestisci per aggiungerne altre.</string>
+    <string name="perm_card_required_desc">Consenti accesso per trovare duplicati, foto sfocate e screenshot. Tutto offline.</string>
+    <string name="perm_badge_images">Foto</string>
+    <string name="perm_badge_videos">Video</string>
+    <string name="perm_partial_tag">Scelte</string>
+    <string name="perm_manage_photos_btn">GESTISCI</string>
+    <string name="perm_grant_access_btn">CONSENTI</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Foto rimessa in revisione</string>
+    <string name="msg_all_kept_restored">Tutte le foto tenute rimesse in revisione</string>
+    <string name="msg_bg_scan_initiated">Scansione avviata…</string>
+    <string name="msg_bg_scan_tagged_summary">%1$d duplicati e %2$d screenshot trovati.</string>
+    <string name="msg_bg_scan_complete">Fatto. %1$d elementi da rivedere.</string>
+    <string name="msg_bg_scan_failed">Scansione non completata.</string>
+    <string name="msg_bg_scan_running">Scansione foto e screenshot…</string>
+    <string name="msg_added_to_trash_queue">%1$d spostati nel cestino.</string>
+    <string name="msg_cleaned_items_simple">%1$d elementi puliti</string>
+    <string name="msg_cleaned_items_with_size">%1$d puliti • %2$s liberati</string>
+    <string name="msg_no_items_deleted">Nessun elemento eliminato. Riprova.</string>
+    <string name="msg_thank_you_rating">Grazie per aver valutato SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Controllo settimanale avviato.</string>
+    <string name="msg_weekly_notified">%1$d file inutili. Avviso inviato.</string>
+    <string name="msg_weekly_perm_disabled">%1$d file trovati, ma avvisi disattivi.</string>
+    <string name="msg_weekly_below_threshold">%1$d file (sotto la soglia %2$d).</string>
+    <string name="msg_weekly_complete">Controllo completato: %1$d trovati.</string>
+    <string name="msg_expired_trash_confirm">%1$d nel cestino hanno +30 giorni. Apri per eliminare.</string>
+    <string name="msg_auto_purged_expired">%1$d vecchi file nel cestino eliminati.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Regole scansione</string>
+    <string name="scan_rule_screenshot_age">Età screenshot</string>
+    <string name="scan_rule_age_all">Tutti</string>
+    <string name="scan_rule_age_days">%1$dg+</string>
+    <string name="scan_rule_heavy_media">Dimensione minima</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">Sensibilità sfocatura</string>
+    <string name="scan_rule_blur_strict">Alta</string>
+    <string name="scan_rule_blur_balanced">Media</string>
+    <string name="scan_rule_blur_lenient">Bassa</string>
+    <string name="scan_rule_rescan_hint">Riscansiona alla chiusura delle Impostazioni.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Foto pronte</string>
+    <string name="cd_cleaner">Pulizia</string>
+    <string name="cd_privacy">Privacy</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">GUIDA RAPIDA</string>
+    <string name="swipe_guide_title">Come pulire</string>
+    <string name="swipe_guide_desc">Sinistra cestina, destra conserva.</string>
+    <string name="swipe_guide_cta">INIZIA</string>
+    <string name="swipe_guide_discard">CESTINA</string>
+    <string name="swipe_guide_keep">TIENI</string>
+    <string name="swipe_guide_trash_short">CESTINO</string>
+    <string name="swipe_guide_swipe_me">SCORRI</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">LIBERATO</string>
+    <string name="header_goal_gb">Obiettivo %.0f GB</string>
+    <string name="header_goal_mb">Obiettivo %.0f MB</string>
+    <string name="header_reclamation_progress">Obiettivo (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d puliti • %2$s</string>
+    <string name="header_scanning_mediastore">Scansione foto…</string>
+    <string name="header_analyzing_metadata">Ricerca duplicati e file inutili</string>
+    <string name="header_privacy_strip">100% Offline • Privato • Senza pubblicità</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">TUTTO PULITO!</string>
+    <string name="card_all_clean_desc">Hai controllato tutto qui.</string>
+    <string name="card_scan_again_btn">Scansiona ancora</string>
+    <string name="card_undo_last_swipe">Annulla</string>
+    <string name="cd_undo">Annulla</string>
+    <string name="cd_swipe_trash">Scorri nel cestino</string>
+    <string name="cd_swipe_keep">Scorri per tenere</string>
+    <string name="cd_zoom">Zoom</string>
+    <string name="cd_show_info">Dettagli</string>
+    <string name="card_date_today">Oggi</string>
+    <string name="card_date_yesterday">Ieri</string>
+    <string name="card_date_this_week">Questa settimana</string>
+    <string name="card_date_this_month">Questo mese</string>
+    <string name="card_date_older">Meno recenti</string>
+    <string name="card_origin_screenshot">Screenshot</string>
+    <string name="card_origin_whatsapp">WhatsApp / Social</string>
+    <string name="card_origin_camera">Fotocamera</string>
+    <string name="card_origin_video">Video</string>
+    <string name="card_origin_gallery">Galleria</string>
+    <string name="card_blur_metric">Nitidezza: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d file</string>
+    <string name="scan_results_selected_ratio">%1$d di %2$d</string>
+    <string name="scan_results_tap_preview_hint">Tocca foto per anteprima • Spunta per includere</string>
+    <string name="scan_results_delete_all_cta">ELIMINA TUTTO %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">ELIMINA %1$d (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d pt</string>
+    <string name="cd_include_in_delete">Selezionato per eliminare</string>
+    <string name="cd_exclude_from_delete">Escluso</string>
+    <string name="cd_toggle_filters">Filtri</string>
+    <string name="bulk_clean_cd">Pulizia rapida</string>
+    <string name="scan_results_summary_all_counts">%1$d Screenshot • %2$d Duplicati • %3$d Altro</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Copia esatta (%1$s…)</string>
+    <string name="worker_reason_screenshot">Formato schermo (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Tutto pulito</string>
+    <string name="storage_chart_zero_clutter">Ingombro</string>
+    <string name="storage_chart_no_clutter_desc">Nessun ingombro. Galleria pulita.</string>
+    <string name="cleanup_complete_title">PULIZIA COMPLETATA</string>
+    <string name="cleanup_complete_stats_summary">%1$d puliti • %2$s liberati</string>
+    <string name="cleanup_complete_desc">Il tuo spazio ora è più leggero.</string>
+    <string name="cleanup_complete_cta">FATTO</string>
+    <string name="card_video_tap_play">VIDEO • TOCCA PER RIPRODURRE</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Foto</string>
+    <string name="default_video_name">Video</string>
+    <string name="default_photo_numbered">Foto %1$d</string>
+</resources>

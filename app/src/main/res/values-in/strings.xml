@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Bersihkan Penyimpanan</string>
+    <string name="duplicate_photos">Foto Duplikat</string>
+    <string name="screenshots">Tangkapan Layar</string>
+    <string name="blurry_photos">Foto Buram</string>
+    <string name="large_files">File Besar</string>
+    <string name="similar_photos">Foto Serupa</string>
+    <string name="documents">Dokumen</string>
+    <string name="swipe_cleaner">Pembersih Geser</string>
+    <string name="settings">Pengaturan</string>
+    <string name="free_up_space">Kosongkan Ruang</string>
+    <string name="storage_used">Penyimpanan Terpakai</string>
+    <string name="permission_required">Izin Diperlukan</string>
+    <string name="grant_permission">Izinkan Akses</string>
+
+    <string name="monthly_cleanup_report">Laporan Bulanan</string>
+    <string name="cleanup_streak">Rentetan Pembersihan</string>
+    <string name="auto_purge">Bersihkan Sampah Otomatis</string>
+    <string name="auto_purge_desc">Hapus item sampah setelah 30 hari</string>
+    <string name="total_space_freed">Ruang Dibebaskan</string>
+    <string name="share_report">Bagikan Laporan</string>
+    <string name="close">Tutup</string>
+    <string name="view">Lihat</string>
+    <string name="sort_by">Urutkan</string>
+    <string name="highest_clutter">Paling Berantakan</string>
+    <string name="largest_first">Terbesar Dulu</string>
+    <string name="newest_first">Terbaru Dulu</string>
+    <string name="oldest_first">Terlama Dulu</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Privasi &amp; Keamanan</string>
+    <string name="privacy_info_subtitle">Pemindaian 100% Di Perangkat</string>
+    <string name="privacy_on_device_title">Tanpa Unggah Cloud</string>
+    <string name="privacy_on_device_desc">Semua pemindaian dan pembersihan berjalan di ponsel Anda. Foto tidak pernah keluar dari perangkat.</string>
+    <string name="privacy_files_scanned_title">Hanya File Lokal</string>
+    <string name="privacy_files_scanned_desc">SnapSweep hanya memeriksa foto dan video lokal untuk membersihkan file tidak perlu.</string>
+    <string name="privacy_permissions_title">Izin Foto</string>
+    <string name="privacy_permissions_desc">Akses media hanya digunakan untuk menampilkan pratinjau dan mencari file sampah di ponsel.</string>
+    <string name="privacy_guarantee_title">Tanpa Pelacakan</string>
+    <string name="privacy_guarantee_desc">Foto Anda tidak pernah dikumpulkan, dianalisis jarak jauh, atau dibagikan.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Penghemat Baterai</string>
+    <string name="power_saving_desc">Jeda pemindaian latar di bawah baterai 20%</string>
+    <string name="power_saving_status_active">Dijeda (baterai di bawah 20%)</string>
+    <string name="power_saving_status_normal">Aktif (baterai normal)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Kosongkan Ruang Cepat</string>
+    <string name="onboarding_sub_1">Temukan foto buram, tangkapan layar lama, duplikat, dan video besar dalam hitungan detik.</string>
+    <string name="onboarding_badge_1">PEMBERSIH FOTO CEPAT</string>
+
+    <string name="onboarding_title_2">100% Pribadi &amp; Offline</string>
+    <string name="onboarding_sub_2">Foto Anda tetap di ponsel. Semuanya berjalan lokal tanpa unggahan.</string>
+    <string name="onboarding_badge_2">TANPA UNGGAH CLOUD</string>
+
+    <string name="onboarding_title_3">Geser untuk Membersihkan</string>
+    <string name="onboarding_sub_3">Geser kiri untuk membuang, kanan untuk menyimpan. Tinjau sampah sebelum menghapus.</string>
+    <string name="onboarding_badge_3">TINJAUAN GESER MUDAH</string>
+
+    <string name="onboarding_title_4">Izinkan Akses Foto</string>
+    <string name="onboarding_sub_4">Izinkan akses galeri agar SnapSweep dapat memindai foto Anda secara offline.</string>
+    <string name="onboarding_badge_4">IZIN PENYIMPANAN</string>
+
+    <string name="skip">Lewati</string>
+    <string name="back">Kembali</string>
+    <string name="get_started">Mulai</string>
+    <string name="next">Lanjut</string>
+    <string name="access_approved">Akses Diberikan</string>
+    <string name="grant_storage_access">Izinkan Akses Foto</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Tangkapan Layar Lama</string>
+    <string name="category_old_screenshots_desc">Tangkapan layar lebih lama</string>
+    <string name="category_blurry_photos_title">Foto Buram</string>
+    <string name="category_blurry_photos_desc">Foto buram atau tidak fokus</string>
+    <string name="category_similar_bursts_title">Serupa &amp; Burst</string>
+    <string name="category_similar_bursts_desc">Duplikat &amp; foto beruntun</string>
+    <string name="category_receipts_docs_title">Struk &amp; Dokumen</string>
+    <string name="category_receipts_docs_desc">Tagihan, catatan &amp; berkas</string>
+    <string name="category_travel_title">Perjalanan &amp; Liburan</string>
+    <string name="category_travel_desc">Perjalanan &amp; pemandangan</string>
+    <string name="category_food_title">Makanan &amp; Minuman</string>
+    <string name="category_food_desc">Hidangan &amp; minuman</string>
+    <string name="category_pets_title">Hewan Peliharaan</string>
+    <string name="category_pets_desc">Anjing, kucing &amp; peliharaan</string>
+    <string name="category_heavy_media_title">Media Besar</string>
+    <string name="category_heavy_media_desc">Foto &amp; video berukuran besar</string>
+    <string name="category_on_this_day_title">Pada Hari Ini</string>
+    <string name="category_on_this_day_desc">Kenangan dari tahun lalu</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">HAPUS MASSAL</string>
+    <string name="local_gallery">GALERI LOKAL</string>
+    <string name="select_multiple">Pilih</string>
+    <string name="group_by">Grup:</string>
+    <string name="photos_selected">%1$d dipilih</string>
+    <string name="to_free">%1$s dibebaskan</string>
+    <string name="delete_selected">Hapus Terpilih</string>
+    <string name="delete_selected_title">Hapus Foto Terpilih?</string>
+    <string name="delete_selected_confirm">Hapus %1$d foto secara permanen? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="delete_button">Hapus</string>
+    <string name="cancel">Batal</string>
+
+    <string name="all_clean">SEMUA BERSIH!</string>
+    <string name="all_reviewed">Semua di sini sudah ditinjau.</string>
+    <string name="scan_library_again">Pindai Lagi</string>
+    <string name="media_properties">Detail Foto</string>
+    <string name="filename">Nama</string>
+    <string name="path">Folder</string>
+    <string name="date_taken">Tanggal</string>
+    <string name="resolution">Ukuran (px)</string>
+    <string name="file_size">Ukuran File</string>
+    <string name="category">Kategori</string>
+    <string name="blur_metric">Ketajaman</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="undo_last_swipe">Urungkan Geser</string>
+    <string name="keep">SIMPAN</string>
+    <string name="trash">SAMPAH</string>
+    <string name="item_moved_to_trash">Dipindah ke Sampah • Ketuk untuk Batal</string>
+    <string name="item_of_count">%1$d dari %2$d</string>
+    <string name="sort_label">URUT:</string>
+    <string name="items_pending">%1$d tersisa</string>
+    <string name="swipe_clean_btn">PEMBERSIH GESER</string>
+    <string name="clean_status">Bersih!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Pilih Semua</string>
+    <string name="deselect_all">Hapus Pilihan</string>
+    <string name="select_filtered">Pilih Terfilter</string>
+    <string name="select_low_quality">Pilih Res Rendah</string>
+    <string name="filter_by">Filter:</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_low_quality">Res Rendah</string>
+    <string name="filter_screenshots">Tangkapan Layar</string>
+    <string name="filter_large_files">Besar</string>
+    <string name="filter_duplicates">Duplikat</string>
+    <string name="no_photos_match_filter">Tidak ada foto sesuai filter ini.</string>
+    <string name="low_quality_badge">Res Rendah</string>
+    <string name="screenshot_badge">Tangkapan Layar</string>
+    <string name="group_date_taken">Tanggal</string>
+    <string name="group_app_origin">Sumber</string>
+    <string name="group_all">Semua</string>
+    <string name="loading_photos_gallery">Memuat foto…</string>
+    <string name="no_photos_gallery_title">Foto tidak ditemukan</string>
+    <string name="no_photos_gallery_desc">Pastikan akses foto diizinkan.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Rincian Penyimpanan</string>
+    <string name="storage_distribution_subtitle">File berantakan per kategori</string>
+    <string name="storage_chart_screenshots">Tangkapan Layar</string>
+    <string name="storage_chart_duplicates">Duplikat</string>
+    <string name="storage_chart_blurry">Buram</string>
+    <string name="storage_chart_heavy">Media Besar</string>
+    <string name="storage_chart_other">Lainnya</string>
+    <string name="storage_chart_total">Total Sampah</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Tangkapan Layar</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Pemindaian Mingguan</string>
+    <string name="weekly_scan_desc">Memindai tiap minggu di latar belakang untuk mencari file sampah.</string>
+    <string name="weekly_scan_notification_title">Pembersihan Mingguan SnapSweep</string>
+    <string name="weekly_scan_notification_body">Ditemukan %1$d item sampah (%2$d tangkapan layar, %3$d buram). Ketuk untuk bersihkan.</string>
+    <string name="auto_scheduled_status">Pemindaian Mingguan: Tiap 7 hari</string>
+    <string name="run_weekly_scan_now">Pindai Sekarang</string>
+    <string name="weekly_scan_completed">Pemindaian mingguan selesai.</string>
+    <string name="scan_summary_title">Ringkasan Pemindaian</string>
+    <string name="smart_cleanup_queues">KATEGORI PEMBERSIHAN</string>
+    <string name="offline_ai_badge">Di perangkat</string>
+    <string name="local_gallery_preview">GALERI</string>
+    <string name="content_resolver_badge">Foto ponsel</string>
+    <string name="one_tap_bulk_clean">BERSIH CEPAT</string>
+    <string name="pending_trash_queue">ANTREAN SAMPAH</string>
+    <string name="items_to_free_count">%1$d item • %2$s</string>
+    <string name="purge_button">HAPUS</string>
+    <string name="bulk_delete_prompt">Bersihkan %1$d Item Sampah</string>
+    <string name="screenshots_and_blurry_detected">Tangkapan layar lama &amp; foto buram</string>
+    <string name="clean_now_btn">BERSIHKAN</string>
+    <string name="total_clutter">Sampah Ditemukan</string>
+    <string name="found_deletable_files">%1$d item siap ditinjau</string>
+    <string name="burst_keep_best_hint">Foto terbaik disimpan • Ketuk foto untuk menyimpan</string>
+    <string name="burst_groups_count">%1$d grup</string>
+    <string name="burst_group_label">Burst #%1$d (%2$d foto)</string>
+    <string name="burst_reclaim_label">Hemat %1$s</string>
+    <string name="best_shot_badge">TERBAIK</string>
+    <string name="delete_badge">HAPUS</string>
+    <string name="sharpest_hint">Paling Tajam</string>
+    <string name="delete_duplicates_cta">HAPUS %1$d DUPLIKAT (%2$s)</string>
+    <string name="scan_clean_empty">Tidak ada item ditemukan. Galeri Anda bersih.</string>
+    <string name="weekly_threshold_label">Ingatkan saat sampah mencapai:</string>
+    <string name="weekly_threshold_value">%1$d+ item</string>
+    <string name="notifications_disabled_hint">Aktifkan notifikasi untuk peringatan mingguan.</string>
+    <string name="enable_notifications_btn">AKTIFKAN</string>
+    <string name="notifications_enabled_badge">Notifikasi Aktif</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Sampah</string>
+    <string name="tab_kept_photos">Disimpan</string>
+    <string name="tab_cleanup_history">Riwayat</string>
+    <string name="trash_sheet_title">Antrean Sampah</string>
+    <string name="trash_sheet_subtitle">%1$d item • %2$s</string>
+    <string name="trash_confirm_banner">Hapus item secara permanen untuk mengosongkan %1$s.</string>
+    <string name="trash_empty_message">Antrean sampah kosong.</string>
+    <string name="restore_action">Pulihkan</string>
+    <string name="confirm_delete_all_btn">HAPUS SEMUA (%1$s)</string>
+    <string name="kept_photos_title">Foto Disimpan</string>
+    <string name="kept_photos_subtitle">%1$d item disimpan disembunyikan dari pemindaian</string>
+    <string name="kept_empty_message">Belum ada foto disimpan. Geser kanan untuk menyimpan.</string>
+    <string name="kept_photo_label">Foto Disimpan</string>
+    <string name="kept_video_label">Video Disimpan</string>
+    <string name="kept_on_date">Disimpan pada %1$s</string>
+    <string name="unkeep_action">Kembalikan ke tinjauan</string>
+    <string name="restore_all_kept_btn">Pulihkan Semua Foto Disimpan</string>
+    <string name="cleanup_history_title">Riwayat</string>
+    <string name="cleanup_history_subtitle">%1$d pembersihan terakhir</string>
+    <string name="history_empty_message">Belum ada riwayat pembersihan.</string>
+    <string name="history_summary_banner">%1$d item dibersihkan • %2$s dibebaskan</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Tema</string>
+    <string name="theme_dark_title">Gelap</string>
+    <string name="theme_dark_subtitle">Warna gelap, nyaman di mata</string>
+    <string name="theme_light_title">Terang</string>
+    <string name="theme_light_subtitle">Tampilan cerah, kontras tinggi</string>
+    <string name="theme_system_title">Default Sistem</string>
+    <string name="theme_system_subtitle">Mengikuti tema perangkat</string>
+    <string name="settings_trash_rules">Aturan Sampah</string>
+    <string name="settings_recurring_scans">Pemindaian Latar Mingguan</string>
+    <string name="weekly_scan_dynamic_desc">Memeriksa tiap minggu dan memberi tahu pada %1$d+ item sampah.</string>
+    <string name="scan_hashes_btn">PINDAI SEKARANG</string>
+    <string name="test_weekly_btn">CEK MINGGUAN</string>
+    <string name="settings_guide_feedback">Bantuan &amp; Masukan</string>
+    <string name="guide_btn">Panduan</string>
+    <string name="reset_btn">Atur Ulang</string>
+    <string name="rate_app_btn">Nilai Aplikasi</string>
+    <string name="privacy_seal_title">Pemindaian 100% Di Perangkat</string>
+    <string name="privacy_seal_desc">Foto tetap berada di perangkat Anda. Ketuk untuk detail.</string>
+    <string name="info_btn">INFO</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Bersihkan Cepat?</string>
+    <string name="bulk_clean_dialog_desc">Tambahkan tangkapan layar lama dan foto buram ke Sampah.</string>
+    <string name="items_count_label">%1$d item</string>
+    <string name="total_space_reclaimable">Ruang Dibebaskan</string>
+    <string name="bulk_clean_cta">TAMBAH KE SAMPAH (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Kemajuan %1$s</string>
+    <string name="monthly_progress_subtitle">Ringkasan penghematan penyimpanan Anda</string>
+    <string name="photos_purged_label">Item Dibersihkan</string>
+    <string name="streak_days_value">%1$d Hari</string>
+    <string name="active_streak_label">Rentetan</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">Bagikan SnapSweep</string>
+    <string name="share_app_subtitle">Bantu teman mengosongkan ruang ponsel</string>
+    <string name="share_button">Bagikan</string>
+    <string name="share_app_message">Saya mengosongkan ruang ponsel dengan SnapSweep! Dapatkan di Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">Bagikan SnapSweep lewat</string>
+    <string name="rate_dialog_title">Suka dengan SnapSweep?</string>
+    <string name="rate_dialog_subtitle">Ketuk bintang untuk menilai pengalaman Anda.</string>
+    <string name="rate_star_desc">%1$d Bintang</string>
+    <string name="rate_on_play_store_btn">Nilai di Google Play</string>
+    <string name="submit_rating_btn">Kirim Penilaian</string>
+    <string name="maybe_later_btn">Nanti Saja</string>
+    <string name="rate_thank_you_title">Terima Kasih!</string>
+    <string name="rate_thank_you_desc">Terima kasih atas penilaian %1$d bintang Anda!</string>
+    <string name="done_btn">Selesai</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Sampah</string>
+    <string name="keep_action">Simpan</string>
+    <string name="zoom_reset">Atur Ulang Zoom</string>
+    <string name="zoom_level_label">Zoom: %1$d%%</string>
+    <string name="video_playback_error">Tidak dapat memutar video ini.</string>
+    <string name="exact_dup_group_label">Salinan Persis #%1$d (%2$d file)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Notifikasi Pemindaian Foto</string>
+    <string name="media_scan_channel_desc">Notifikasi pemindaian foto latar belakang</string>
+    <string name="media_scan_notif_title">Pemindaian SnapSweep</string>
+    <string name="media_scan_notif_found">Ditemukan %1$d duplikat dan %2$d tangkapan layar</string>
+    <string name="media_scan_notif_clean">Pemindaian selesai. Tidak ada sampah ditemukan.</string>
+    <string name="power_saving_notif_title">Penghemat Baterai SnapSweep</string>
+    <string name="power_saving_notif_body">Pemindaian dijeda di bawah baterai 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Segarkan Pemindaian</string>
+    <string name="on_this_day_badge">PADA HARI INI</string>
+    <string name="on_this_day_desc">%1$d foto dari hari ini di tahun-tahun lalu.</string>
+    <string name="review_memories_cta">TINJAU %1$d KENANGAN</string>
+    <string name="streak_days_short">Rentetan %1$d Hari</string>
+    <string name="streak_keep_going">Terus bersihkan tiap hari!</string>
+    <string name="streak_start_today">Bersihkan hari ini untuk memulai</string>
+    <string name="monthly_report_short">Laporan Bulanan</string>
+    <string name="monthly_report_short_desc">Penghematan &amp; statistik</string>
+    <string name="detailed_scan_results_title">Hasil Pemindaian</string>
+    <string name="scan_results_summary_counts">%1$d Tangkapan Layar • %2$d Duplikat</string>
+    <string name="analyze_btn">LIHAT</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">Dibebaskan Bulan Ini</string>
+    <string name="all_time_summary_label">Sepanjang waktu: %1$s dibebaskan • %2$d item</string>
+    <string name="rank_label">Tingkat: %1$s</string>
+    <string name="rank_storage_master">Master Penyimpanan</string>
+    <string name="rank_storage_hero">Pahlawan Penyimpanan</string>
+    <string name="rank_space_cadet">Penjelajah Ruang</string>
+    <string name="rank_storage_starter">Pemula</string>
+    <string name="share_report_subject">Laporan SnapSweep %1$s Saya</string>
+    <string name="share_report_body">Laporan SnapSweep Saya (%1$s)\nBulan ini: %2$s dibebaskan (%3$d item)\nSepanjang waktu: %4$s dibebaskan (%5$d item)\nRentetan: %6$d hari\nTingkat: %7$s</string>
+    <string name="share_report_chooser">Bagikan Laporan</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Hari Ini</string>
+    <string name="gallery_group_yesterday">Kemarin</string>
+    <string name="gallery_group_this_week">Minggu Ini</string>
+    <string name="gallery_group_this_month">Bulan Ini</string>
+    <string name="gallery_group_older">Lebih Lama</string>
+    <string name="gallery_group_screenshots">Tangkapan Layar</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Kamera</string>
+    <string name="gallery_group_downloads">Folder Lain</string>
+    <string name="gallery_group_photos">Foto</string>
+    <string name="gallery_filter_empty_hint">Coba filter lain di atas.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">AKSES DIBERIKAN</string>
+    <string name="perm_card_partial_badge">FOTO TERPILIH</string>
+    <string name="perm_card_required_badge">IZIN DIPERLUKAN</string>
+    <string name="perm_card_granted_title">Siap memindai foto &amp; video</string>
+    <string name="perm_card_partial_title">Memindai foto terpilih</string>
+    <string name="perm_card_required_title">Izinkan Akses Foto &amp; Video</string>
+    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_granted_desc">Akses foto lokal penuh aktif. Semua pemindaian berjalan di ponsel Anda.</string>
+    <string name="perm_card_partial_desc">Memindai foto pilihan Anda. Ketuk Kelola Foto untuk menambah lagi.</string>
+    <string name="perm_card_required_desc">Izinkan akses foto untuk menemukan duplikat, foto buram, dan tangkapan layar lama. Semua berjalan offline.</string>
+    <string name="perm_badge_images">Gambar</string>
+    <string name="perm_badge_videos">Video</string>
+    <string name="perm_partial_tag">Terpilih</string>
+    <string name="perm_manage_photos_btn">KELOLA FOTO</string>
+    <string name="perm_grant_access_btn">IZINKAN AKSES</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Foto dikembalikan ke tinjauan</string>
+    <string name="msg_all_kept_restored">Semua foto disimpan dikembalikan ke tinjauan</string>
+    <string name="msg_bg_scan_initiated">Pemindaian dimulai…</string>
+    <string name="msg_bg_scan_tagged_summary">Ditemukan %1$d duplikat &amp; %2$d tangkapan layar.</string>
+    <string name="msg_bg_scan_complete">Pemindaian selesai. %1$d item siap ditinjau.</string>
+    <string name="msg_bg_scan_failed">Pemindaian gagal diselesaikan.</string>
+    <string name="msg_bg_scan_running">Memindai foto dan tangkapan layar…</string>
+    <string name="msg_added_to_trash_queue">Memindahkan %1$d item ke Sampah.</string>
+    <string name="msg_cleaned_items_simple">Membersihkan %1$d item</string>
+    <string name="msg_cleaned_items_with_size">Membersihkan %1$d item • %2$s dibebaskan</string>
+    <string name="msg_no_items_deleted">Tidak ada item yang dihapus. Coba lagi.</string>
+    <string name="msg_thank_you_rating">Terima kasih sudah menilai SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Cek mingguan dimulai.</string>
+    <string name="msg_weekly_notified">Ditemukan %1$d item sampah. Notifikasi dikirim.</string>
+    <string name="msg_weekly_perm_disabled">Ditemukan %1$d item, tetapi notifikasi nonaktif.</string>
+    <string name="msg_weekly_below_threshold">Ditemukan %1$d item (di bawah batas %2$d notifikasi).</string>
+    <string name="msg_weekly_complete">Cek mingguan selesai: %1$d item ditemukan.</string>
+    <string name="msg_expired_trash_confirm">%1$d item sampah lebih dari 30 hari. Buka Sampah untuk menghapus.</string>
+    <string name="msg_auto_purged_expired">Menghapus %1$d item sampah lebih dari 30 hari.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Aturan Pemindaian</string>
+    <string name="scan_rule_screenshot_age">Usia tangkapan layar</string>
+    <string name="scan_rule_age_all">Semua</string>
+    <string name="scan_rule_age_days">%1$dh+</string>
+    <string name="scan_rule_heavy_media">Ukuran file besar</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">Sensitivitas buram</string>
+    <string name="scan_rule_blur_strict">Ketat</string>
+    <string name="scan_rule_blur_balanced">Seimbang</string>
+    <string name="scan_rule_blur_lenient">Longgar</string>
+    <string name="scan_rule_rescan_hint">Memindai ulang otomatis saat Pengaturan ditutup.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Foto Terpilih Siap</string>
+    <string name="cd_cleaner">Pembersih</string>
+    <string name="cd_privacy">Privasi</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">PANDUAN CEPAT</string>
+    <string name="swipe_guide_title">Cara Membersihkan</string>
+    <string name="swipe_guide_desc">Geser kiri untuk buang atau kanan untuk simpan.</string>
+    <string name="swipe_guide_cta">MULAI GESER</string>
+    <string name="swipe_guide_discard">BUANG</string>
+    <string name="swipe_guide_keep">SIMPAN</string>
+    <string name="swipe_guide_trash_short">SAMPAH</string>
+    <string name="swipe_guide_swipe_me">GESER SAYA</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">RUANG DIHEMAT</string>
+    <string name="header_goal_gb">Target %.0f GB</string>
+    <string name="header_goal_mb">Target %.0f MB</string>
+    <string name="header_reclamation_progress">Target (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d Dibersihkan • %2$s</string>
+    <string name="header_scanning_mediastore">Memindai foto Anda…</string>
+    <string name="header_analyzing_metadata">Memeriksa duplikat &amp; sampah</string>
+    <string name="header_privacy_strip">100% Offline • Pribadi • Tanpa Iklan</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">SEMUA BERSIH!</string>
+    <string name="card_all_clean_desc">Semua di sini sudah ditinjau.</string>
+    <string name="card_scan_again_btn">Pindai Lagi</string>
+    <string name="card_undo_last_swipe">Urungkan Geser</string>
+    <string name="cd_undo">Urungkan</string>
+    <string name="cd_swipe_trash">Geser Sampah</string>
+    <string name="cd_swipe_keep">Geser Simpan</string>
+    <string name="cd_zoom">Perbesar</string>
+    <string name="cd_show_info">Detail</string>
+    <string name="card_date_today">Hari Ini</string>
+    <string name="card_date_yesterday">Kemarin</string>
+    <string name="card_date_this_week">Minggu Ini</string>
+    <string name="card_date_this_month">Bulan Ini</string>
+    <string name="card_date_older">Lebih Lama</string>
+    <string name="card_origin_screenshot">Tangkapan Layar</string>
+    <string name="card_origin_whatsapp">WhatsApp / Sosial</string>
+    <string name="card_origin_camera">Kamera</string>
+    <string name="card_origin_video">Video</string>
+    <string name="card_origin_gallery">Galeri</string>
+    <string name="card_blur_metric">Ketajaman: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d file</string>
+    <string name="scan_results_selected_ratio">%1$d dari %2$d dipilih</string>
+    <string name="scan_results_tap_preview_hint">Ketuk foto untuk pratinjau • Ketuk centang untuk sertakan</string>
+    <string name="scan_results_delete_all_cta">HAPUS SEMUA %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">HAPUS %1$d TERPILIH (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d poin</string>
+    <string name="cd_include_in_delete">Dipilih untuk dihapus</string>
+    <string name="cd_exclude_from_delete">Dikecualikan dari penghapusan</string>
+    <string name="cd_toggle_filters">Alihkan filter</string>
+    <string name="bulk_clean_cd">Bersih Cepat</string>
+    <string name="scan_results_summary_all_counts">%1$d Tangkapan Layar • %2$d Duplikat • %3$d Lainnya</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Duplikat persis (%1$s…)</string>
+    <string name="worker_reason_screenshot">Gambar seukuran layar (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Semua Bersih</string>
+    <string name="storage_chart_zero_clutter">Sampah Ditemukan</string>
+    <string name="storage_chart_no_clutter_desc">Tidak ada sampah ditemukan. Galeri Anda tampak bersih.</string>
+    <string name="cleanup_complete_title">PEMBERSIHAN SELESAI</string>
+    <string name="cleanup_complete_stats_summary">%1$d item dibersihkan • %2$s dibebaskan</string>
+    <string name="cleanup_complete_desc">Penyimpanan Anda lebih bersih dan ringan.</string>
+    <string name="cleanup_complete_cta">SELESAI</string>
+    <string name="card_video_tap_play">VIDEO • KETUK UNTUK PUTAR</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Foto</string>
+    <string name="default_video_name">Video</string>
+    <string name="default_photo_numbered">Foto %1$d</string>
+</resources>

@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Очистити пам\'ять</string>
+    <string name="duplicate_photos">Дублікати фото</string>
+    <string name="screenshots">Скриншоти</string>
+    <string name="blurry_photos">Розмиті фото</string>
+    <string name="large_files">Великі файли</string>
+    <string name="similar_photos">Схожі фото</string>
+    <string name="documents">Документи</string>
+    <string name="swipe_cleaner">Очищення свайпом</string>
+    <string name="settings">Налаштування</string>
+    <string name="free_up_space">Звільнити місце</string>
+    <string name="storage_used">Зайнято пам\'яті</string>
+    <string name="permission_required">Потрібен дозвіл</string>
+    <string name="grant_permission">Надати доступ</string>
+
+    <string name="monthly_cleanup_report">Місячний звіт</string>
+    <string name="cleanup_streak">Серія очищень</string>
+    <string name="auto_purge">Автоочищення кошика</string>
+    <string name="auto_purge_desc">Видаляти елементи з кошика через 30 днів</string>
+    <string name="total_space_freed">Звільнено місця</string>
+    <string name="share_report">Поділитися звітом</string>
+    <string name="close">Закрити</string>
+    <string name="view">Переглянути</string>
+    <string name="sort_by">Сортування</string>
+    <string name="highest_clutter">Найбільше зайвого</string>
+    <string name="largest_first">Спочатку великі</string>
+    <string name="newest_first">Спочатку нові</string>
+    <string name="oldest_first">Спочатку старі</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Приватність і безпека</string>
+    <string name="privacy_info_subtitle">100% на пристрої</string>
+    <string name="privacy_on_device_title">Без завантаження у хмару</string>
+    <string name="privacy_on_device_desc">Сканування й очищення відбуваються лише на телефоні. Фото не залишають пристрій.</string>
+    <string name="privacy_files_scanned_title">Лише локальні файли</string>
+    <string name="privacy_files_scanned_desc">SnapSweep перевіряє лише локальні фото й відео, щоб прибрати зайве.</string>
+    <string name="privacy_permissions_title">Доступ до фото</string>
+    <string name="privacy_permissions_desc">Доступ до медіа потрібен лише для перегляду та пошуку зайвих файлів на телефоні.</string>
+    <string name="privacy_guarantee_title">Без відстеження</string>
+    <string name="privacy_guarantee_desc">Ваші фото ніколи не збираються, не аналізуються віддалено і не передаються.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Економія заряду</string>
+    <string name="power_saving_desc">Призупиняти фоновий пошук за заряду нижче 20%</string>
+    <string name="power_saving_status_active">Призупинено (заряд нижче 20%)</string>
+    <string name="power_saving_status_normal">Активно (заряд у нормі)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Швидко звільніть місце</string>
+    <string name="onboarding_sub_1">Знаходьте розмиті кадри, старі скриншоти, дублікати й великі відео за секунди.</string>
+    <string name="onboarding_badge_1">ШВИДКЕ ОЧИЩЕННЯ ФОТО</string>
+
+    <string name="onboarding_title_2">100% приватно й офлайн</string>
+    <string name="onboarding_sub_2">Ваші фото залишаються на телефоні. Усе працює локально без завантажень.</string>
+    <string name="onboarding_badge_2">БЕЗ ХМАРНИХ ЗАВАНТАЖЕНЬ</string>
+
+    <string name="onboarding_title_3">Свайпайте для очищення</string>
+    <string name="onboarding_sub_3">Ліворуч — у кошик, праворуч — залишити. Перевірте кошик перед видаленням.</string>
+    <string name="onboarding_badge_3">ЗРУЧНИЙ ОГЛЯД СВАЙПОМ</string>
+
+    <string name="onboarding_title_4">Надайте доступ до фото</string>
+    <string name="onboarding_sub_4">Дозвольте доступ до галереї, щоб SnapSweep міг сканувати фото офлайн.</string>
+    <string name="onboarding_badge_4">ДОСТУП ДО ПАМ\'ЯТІ</string>
+
+    <string name="skip">Пропустити</string>
+    <string name="back">Назад</string>
+    <string name="get_started">Почати</string>
+    <string name="next">Далі</string>
+    <string name="access_approved">Доступ надано</string>
+    <string name="grant_storage_access">Надати доступ до фото</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Старі скриншоти</string>
+    <string name="category_old_screenshots_desc">Давніші знімки екрана</string>
+    <string name="category_blurry_photos_title">Розмиті фото</string>
+    <string name="category_blurry_photos_desc">Нечіткі або змазані кадри</string>
+    <string name="category_similar_bursts_title">Схожі та серії</string>
+    <string name="category_similar_bursts_desc">Дублікати та серійна зйомка</string>
+    <string name="category_receipts_docs_title">Чеки та документи</string>
+    <string name="category_receipts_docs_desc">Рахунки, нотатки й папери</string>
+    <string name="category_travel_title">Подорожі</string>
+    <string name="category_travel_desc">Поїздки та краєвиди</string>
+    <string name="category_food_title">Їжа та напої</string>
+    <string name="category_food_desc">Страви та напої</string>
+    <string name="category_pets_title">Улюбленці</string>
+    <string name="category_pets_desc">Собаки, коти та тварини</string>
+    <string name="category_heavy_media_title">Великі медіа</string>
+    <string name="category_heavy_media_desc">Великі фото й відео</string>
+    <string name="category_on_this_day_title">У цей день</string>
+    <string name="category_on_this_day_desc">Спогади з минулих років</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">ПАКЕТНЕ ВИДАЛЕННЯ</string>
+    <string name="local_gallery">ЛОКАЛЬНА ГАЛЕРЕЯ</string>
+    <string name="select_multiple">Вибрати</string>
+    <string name="group_by">Група:</string>
+    <string name="photos_selected">Вибрано: %1$d</string>
+    <string name="to_free">Звільнить %1$s</string>
+    <string name="delete_selected">Видалити вибране</string>
+    <string name="delete_selected_title">Видалити вибрані фото?</string>
+    <string name="delete_selected_confirm">Видалити %1$d фото назавжди? Цю дію неможливо скасувати.</string>
+    <string name="delete_button">Видалити</string>
+    <string name="cancel">Скасувати</string>
+
+    <string name="all_clean">УСЕ ЧИСТО!</string>
+    <string name="all_reviewed">Усе тут уже перевірено.</string>
+    <string name="scan_library_again">Сканувати знову</string>
+    <string name="media_properties">Деталі фото</string>
+    <string name="filename">Назва</string>
+    <string name="path">Папка</string>
+    <string name="date_taken">Дата</string>
+    <string name="resolution">Розмір (px)</string>
+    <string name="file_size">Розмір файлу</string>
+    <string name="category">Категорія</string>
+    <string name="blur_metric">Різкість</string>
+    <string name="unknown">Невідомо</string>
+    <string name="undo_last_swipe">Скасувати свайп</string>
+    <string name="keep">ЗАЛИШИТИ</string>
+    <string name="trash">У КОШИК</string>
+    <string name="item_moved_to_trash">У кошику • Торкніться, щоб скасувати</string>
+    <string name="item_of_count">%1$d з %2$d</string>
+    <string name="sort_label">СОРТ.:</string>
+    <string name="items_pending">Залишилось %1$d</string>
+    <string name="swipe_clean_btn">ОЧИЩЕННЯ СВАЙПОМ</string>
+    <string name="clean_status">Чисто!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Вибрати все</string>
+    <string name="deselect_all">Очистити</string>
+    <string name="select_filtered">Вибрати за фільтром</string>
+    <string name="select_low_quality">Вибрати низьку якість</string>
+    <string name="filter_by">Фільтр:</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_low_quality">Низька якість</string>
+    <string name="filter_screenshots">Скриншоти</string>
+    <string name="filter_large_files">Великі</string>
+    <string name="filter_duplicates">Дублікати</string>
+    <string name="no_photos_match_filter">Немає фото за цим фільтром.</string>
+    <string name="low_quality_badge">Низьк. розд.</string>
+    <string name="screenshot_badge">Скриншот</string>
+    <string name="group_date_taken">Дата</string>
+    <string name="group_app_origin">Джерело</string>
+    <string name="group_all">Усі</string>
+    <string name="loading_photos_gallery">Завантаження фото…</string>
+    <string name="no_photos_gallery_title">Фото не знайдено</string>
+    <string name="no_photos_gallery_desc">Перевірте, чи надано доступ до фото.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Розподіл пам\'яті</string>
+    <string name="storage_distribution_subtitle">Зайві файли за категоріями</string>
+    <string name="storage_chart_screenshots">Скриншоти</string>
+    <string name="storage_chart_duplicates">Дублікати</string>
+    <string name="storage_chart_blurry">Розмиті</string>
+    <string name="storage_chart_heavy">Великі медіа</string>
+    <string name="storage_chart_other">Інше</string>
+    <string name="storage_chart_total">Усього зайвого</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Скриншоти</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Щотижневе сканування</string>
+    <string name="weekly_scan_desc">Сканує щотижня у фоні для пошуку зайвих файлів.</string>
+    <string name="weekly_scan_notification_title">Щотижневе очищення SnapSweep</string>
+    <string name="weekly_scan_notification_body">Знайдено %1$d зайвих файлів (%2$d скриншотів, %3$d розмитих). Торкніться, щоб очистити.</string>
+    <string name="auto_scheduled_status">Щотижневе сканування: кожні 7 днів</string>
+    <string name="run_weekly_scan_now">Сканувати зараз</string>
+    <string name="weekly_scan_completed">Щотижневе сканування завершено.</string>
+    <string name="scan_summary_title">Підсумок пошуку</string>
+    <string name="smart_cleanup_queues">КАТЕГОРІЇ ОЧИЩЕННЯ</string>
+    <string name="offline_ai_badge">На пристрої</string>
+    <string name="local_gallery_preview">ГАЛЕРЕЯ</string>
+    <string name="content_resolver_badge">Фото телефону</string>
+    <string name="one_tap_bulk_clean">ШВИДКЕ ОЧИЩЕННЯ</string>
+    <string name="pending_trash_queue">ЧЕРГА КОШИКА</string>
+    <string name="items_to_free_count">%1$d файлів • %2$s</string>
+    <string name="purge_button">ОЧИСТИТИ</string>
+    <string name="bulk_delete_prompt">Очистити %1$d зайвих файлів</string>
+    <string name="screenshots_and_blurry_detected">Старі скриншоти та розмиті фото</string>
+    <string name="clean_now_btn">ОЧИСТИТИ ЗАРАЗ</string>
+    <string name="total_clutter">Знайдено зайвого</string>
+    <string name="found_deletable_files">%1$d файлів готові до огляду</string>
+    <string name="burst_keep_best_hint">Найкращий кадр збережено • Торкніться фото, щоб залишити</string>
+    <string name="burst_groups_count">%1$d груп</string>
+    <string name="burst_group_label">Серія #%1$d (%2$d фото)</string>
+    <string name="burst_reclaim_label">Звільнити %1$s</string>
+    <string name="best_shot_badge">НАЙКРАЩЕ</string>
+    <string name="delete_badge">ВИДАЛИТИ</string>
+    <string name="sharpest_hint">Найчіткіше</string>
+    <string name="delete_duplicates_cta">ВИДАЛИТИ %1$d ДУБЛІКАТІВ (%2$s)</string>
+    <string name="scan_clean_empty">Нічого не знайдено. Ваша галерея чиста.</string>
+    <string name="weekly_threshold_label">Сповіщати, коли зайвого стане:</string>
+    <string name="weekly_threshold_value">%1$d+ файлів</string>
+    <string name="notifications_disabled_hint">Увімкніть сповіщення для щотижневих нагадувань.</string>
+    <string name="enable_notifications_btn">УВІМКНУТИ</string>
+    <string name="notifications_enabled_badge">Сповіщення увімкнено</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Кошик</string>
+    <string name="tab_kept_photos">Збережені</string>
+    <string name="tab_cleanup_history">Історія</string>
+    <string name="trash_sheet_title">Черга кошика</string>
+    <string name="trash_sheet_subtitle">%1$d файлів • %2$s</string>
+    <string name="trash_confirm_banner">Видаліть файли назавжди, щоб звільнити %1$s.</string>
+    <string name="trash_empty_message">Черга кошика порожня.</string>
+    <string name="restore_action">Відновити</string>
+    <string name="confirm_delete_all_btn">ВИДАЛИТИ ВСЕ (%1$s)</string>
+    <string name="kept_photos_title">Збережені фото</string>
+    <string name="kept_photos_subtitle">%1$d збережених файлів приховано від сканування</string>
+    <string name="kept_empty_message">Немає збережених фото. Свайпніть праворуч, щоб залишити.</string>
+    <string name="kept_photo_label">Збережене фото</string>
+    <string name="kept_video_label">Збережене відео</string>
+    <string name="kept_on_date">Збережено %1$s</string>
+    <string name="unkeep_action">Повернути до огляду</string>
+    <string name="restore_all_kept_btn">Повернути всі збережені</string>
+    <string name="cleanup_history_title">Історія</string>
+    <string name="cleanup_history_subtitle">Нещодавні очищення: %1$d</string>
+    <string name="history_empty_message">Історія очищень поки порожня.</string>
+    <string name="history_summary_banner">Очищено %1$d файлів • звільнено %2$s</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Тема</string>
+    <string name="theme_dark_title">Темна</string>
+    <string name="theme_dark_subtitle">Темні кольори, комфортні для очей</string>
+    <string name="theme_light_title">Світла</string>
+    <string name="theme_light_subtitle">Яскравий, контрастний вигляд</string>
+    <string name="theme_system_title">Системна</string>
+    <string name="theme_system_subtitle">За темою пристрою</string>
+    <string name="settings_trash_rules">Правила кошика</string>
+    <string name="settings_recurring_scans">Щотижневе фонове сканування</string>
+    <string name="weekly_scan_dynamic_desc">Перевіряє щотижня й сповіщає при %1$d+ зайвих файлах.</string>
+    <string name="scan_hashes_btn">СКАНУВАТИ ЗАРАЗ</string>
+    <string name="test_weekly_btn">ПЕРЕВІРКА</string>
+    <string name="settings_guide_feedback">Допомога та відгук</string>
+    <string name="guide_btn">Посібник</string>
+    <string name="reset_btn">Скинути</string>
+    <string name="rate_app_btn">Оцінити додаток</string>
+    <string name="privacy_seal_title">100% на пристрої</string>
+    <string name="privacy_seal_desc">Фото залишаються на пристрої. Торкніться для деталей.</string>
+    <string name="info_btn">ІНФО</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Швидке очищення?</string>
+    <string name="bulk_clean_dialog_desc">Додати старі скриншоти та розмиті фото до Кошика.</string>
+    <string name="items_count_label">%1$d файлів</string>
+    <string name="total_space_reclaimable">Буде звільнено</string>
+    <string name="bulk_clean_cta">ДО КОШИКА (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Прогрес: %1$s</string>
+    <string name="monthly_progress_subtitle">Підсумок економії пам\'яті</string>
+    <string name="photos_purged_label">Очищено файлів</string>
+    <string name="streak_days_value">%1$d дн.</string>
+    <string name="active_streak_label">Серія</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">Поділитися SnapSweep</string>
+    <string name="share_app_subtitle">Допоможіть друзям звільнити пам\'ять</string>
+    <string name="share_button">Поділитися</string>
+    <string name="share_app_message">Я звільнив місце на телефоні зі SnapSweep! Завантажити в Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">Поділитися SnapSweep через</string>
+    <string name="rate_dialog_title">Подобається SnapSweep?</string>
+    <string name="rate_dialog_subtitle">Торкніться зірки, щоб оцінити додаток.</string>
+    <string name="rate_star_desc">Зірок: %1$d</string>
+    <string name="rate_on_play_store_btn">Оцінити в Google Play</string>
+    <string name="submit_rating_btn">Надіслати оцінку</string>
+    <string name="maybe_later_btn">Можливо пізніше</string>
+    <string name="rate_thank_you_title">Дякуємо!</string>
+    <string name="rate_thank_you_desc">Дякуємо за оцінку %1$d зір.!</string>
+    <string name="done_btn">Готово</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Кошик</string>
+    <string name="keep_action">Залишити</string>
+    <string name="zoom_reset">Скинути масштаб</string>
+    <string name="zoom_level_label">Масштаб: %1$d%%</string>
+    <string name="video_playback_error">Не вдається відтворити це відео.</string>
+    <string name="exact_dup_group_label">Точна копія #%1$d (%2$d файли)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Сповіщення сканування</string>
+    <string name="media_scan_channel_desc">Сповіщення про фонове сканування фото</string>
+    <string name="media_scan_notif_title">Сканування SnapSweep</string>
+    <string name="media_scan_notif_found">Знайдено %1$d дублікатів і %2$d скриншотів</string>
+    <string name="media_scan_notif_clean">Сканування завершено. Зайвого не знайдено.</string>
+    <string name="power_saving_notif_title">Економія заряду SnapSweep</string>
+    <string name="power_saving_notif_body">Пошук призупинено при заряді нижче 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Оновити пошук</string>
+    <string name="on_this_day_badge">У ЦЕЙ ДЕНЬ</string>
+    <string name="on_this_day_desc">%1$d фото за цей день у минулі роки.</string>
+    <string name="review_memories_cta">ПЕРЕГЛЯНУТИ %1$d СПОГАДІВ</string>
+    <string name="streak_days_short">Серія: %1$d дн.</string>
+    <string name="streak_keep_going">Очищайте щодня!</string>
+    <string name="streak_start_today">Очистіть сьогодні, щоб почати</string>
+    <string name="monthly_report_short">Місячний звіт</string>
+    <string name="monthly_report_short_desc">Економія та статистика</string>
+    <string name="detailed_scan_results_title">Результати пошуку</string>
+    <string name="scan_results_summary_counts">%1$d скриншотів • %2$d дублікатів</string>
+    <string name="analyze_btn">ВІДКРИТИ</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">За цей місяць</string>
+    <string name="all_time_summary_label">За весь час: %1$s • %2$d файлів</string>
+    <string name="rank_label">Рівень: %1$s</string>
+    <string name="rank_storage_master">Майстер пам\'яті</string>
+    <string name="rank_storage_hero">Герой пам\'яті</string>
+    <string name="rank_space_cadet">Дослідник</string>
+    <string name="rank_storage_starter">Початківець</string>
+    <string name="share_report_subject">Мій звіт SnapSweep за %1$s</string>
+    <string name="share_report_body">Мій звіт SnapSweep (%1$s)\nЗа місяць: %2$s звільнено (%3$d файлів)\nУсього: %4$s звільнено (%5$d файлів)\nСерія: %6$d дн.\nРівень: %7$s</string>
+    <string name="share_report_chooser">Поділитися звітом</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Сьогодні</string>
+    <string name="gallery_group_yesterday">Вчора</string>
+    <string name="gallery_group_this_week">Цього тижня</string>
+    <string name="gallery_group_this_month">Цього місяця</string>
+    <string name="gallery_group_older">Давніші</string>
+    <string name="gallery_group_screenshots">Скриншоти</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Камера</string>
+    <string name="gallery_group_downloads">Інші папки</string>
+    <string name="gallery_group_photos">Фото</string>
+    <string name="gallery_filter_empty_hint">Спробуйте інший фільтр вище.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">ДОСТУП НАДАНО</string>
+    <string name="perm_card_partial_badge">ВИБРАНІ ФОТО</string>
+    <string name="perm_card_required_badge">ПОТРІБЕН ДОЗВІЛ</string>
+    <string name="perm_card_granted_title">Готово до сканування фото й відео</string>
+    <string name="perm_card_partial_title">Сканування вибраних фото</string>
+    <string name="perm_card_required_title">Надайте доступ до фото й відео</string>
+    <string name="perm_card_offline_badge">100% ОФЛАЙН</string>
+    <string name="perm_card_granted_desc">Повний локальний доступ увімкнено. Усе сканується на телефоні.</string>
+    <string name="perm_card_partial_desc">Скануються вибрані фото. Торкніться «Керувати фото», щоб додати ще.</string>
+    <string name="perm_card_required_desc">Надайте доступ до фото для пошуку дублікатів, розмитих кадрів і старих скриншотів. Усе працює офлайн.</string>
+    <string name="perm_badge_images">Зображення</string>
+    <string name="perm_badge_videos">Відео</string>
+    <string name="perm_partial_tag">Вибрані</string>
+    <string name="perm_manage_photos_btn">КЕРУВАТИ ФОТО</string>
+    <string name="perm_grant_access_btn">НАДАТИ ДОСТУП</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Фото повернуто до огляду</string>
+    <string name="msg_all_kept_restored">Усі збережені фото повернуто до огляду</string>
+    <string name="msg_bg_scan_initiated">Сканування почалося…</string>
+    <string name="msg_bg_scan_tagged_summary">Знайдено %1$d дублікатів і %2$d скриншотів.</string>
+    <string name="msg_bg_scan_complete">Готово. %1$d файлів готові до огляду.</string>
+    <string name="msg_bg_scan_failed">Не вдалося завершити пошук.</string>
+    <string name="msg_bg_scan_running">Сканування фото й скриншотів…</string>
+    <string name="msg_added_to_trash_queue">Переміщено %1$d файлів до Кошика.</string>
+    <string name="msg_cleaned_items_simple">Очищено %1$d файлів</string>
+    <string name="msg_cleaned_items_with_size">Очищено %1$d файлів • %2$s звільнено</string>
+    <string name="msg_no_items_deleted">Файли не видалено. Спробуйте знову.</string>
+    <string name="msg_thank_you_rating">Дякуємо за оцінку SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Щотижневу перевірку запущено.</string>
+    <string name="msg_weekly_notified">Знайдено %1$d зайвих файлів. Надіслано сповіщення.</string>
+    <string name="msg_weekly_perm_disabled">Знайдено %1$d файлів, але сповіщення вимкнено.</string>
+    <string name="msg_weekly_below_threshold">Знайдено %1$d файлів (менше порога %2$d).</string>
+    <string name="msg_weekly_complete">Перевірку завершено: знайдено %1$d файлів.</string>
+    <string name="msg_expired_trash_confirm">%1$d файлів у кошику старші за 30 днів. Відкрийте Кошик для видалення.</string>
+    <string name="msg_auto_purged_expired">Видалено %1$d файлів із кошика, старших за 30 днів.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Правила сканування</string>
+    <string name="scan_rule_screenshot_age">Вік скриншотів</string>
+    <string name="scan_rule_age_all">Усі</string>
+    <string name="scan_rule_age_days">%1$dд+</string>
+    <string name="scan_rule_heavy_media">Розмір великих файлів</string>
+    <string name="scan_rule_size_mb">%1$d МБ</string>
+    <string name="scan_rule_blur_sensitivity">Чутливість розмиття</string>
+    <string name="scan_rule_blur_strict">Висока</string>
+    <string name="scan_rule_blur_balanced">Середня</string>
+    <string name="scan_rule_blur_lenient">М\'яка</string>
+    <string name="scan_rule_rescan_hint">Автоматично перескановує після закриття Налаштувань.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Вибрані фото готові</string>
+    <string name="cd_cleaner">Очищувач</string>
+    <string name="cd_privacy">Приватність</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">ГІД</string>
+    <string name="swipe_guide_title">Як очищати</string>
+    <string name="swipe_guide_desc">Свайп ліворуч — у кошик, праворуч — залишити.</string>
+    <string name="swipe_guide_cta">ПОЧАТИ</string>
+    <string name="swipe_guide_discard">ВИДАЛИТИ</string>
+    <string name="swipe_guide_keep">ЗАЛИШИТИ</string>
+    <string name="swipe_guide_trash_short">КОШИК</string>
+    <string name="swipe_guide_swipe_me">СВАЙПНИ</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">ЗАОЩАДЖЕНО</string>
+    <string name="header_goal_gb">Ціль %.0f ГБ</string>
+    <string name="header_goal_mb">Ціль %.0f МБ</string>
+    <string name="header_reclamation_progress">Ціль (%1$d%%)</string>
+    <string name="header_items_cleaned_target">Очищено: %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">Скануємо ваші фото…</string>
+    <string name="header_analyzing_metadata">Пошук дублікатів і зайвого</string>
+    <string name="header_privacy_strip">100% Офлайн • Приватно • Без реклами</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">УСЕ ЧИСТО!</string>
+    <string name="card_all_clean_desc">Усе тут уже перевірено.</string>
+    <string name="card_scan_again_btn">Сканувати знову</string>
+    <string name="card_undo_last_swipe">Скасувати свайп</string>
+    <string name="cd_undo">Скасувати</string>
+    <string name="cd_swipe_trash">У кошик</string>
+    <string name="cd_swipe_keep">Залишити</string>
+    <string name="cd_zoom">Масштаб</string>
+    <string name="cd_show_info">Деталі</string>
+    <string name="card_date_today">Сьогодні</string>
+    <string name="card_date_yesterday">Вчора</string>
+    <string name="card_date_this_week">Цього тижня</string>
+    <string name="card_date_this_month">Цього місяця</string>
+    <string name="card_date_older">Давніші</string>
+    <string name="card_origin_screenshot">Скриншот</string>
+    <string name="card_origin_whatsapp">WhatsApp / Соцмережі</string>
+    <string name="card_origin_camera">Камера</string>
+    <string name="card_origin_video">Відео</string>
+    <string name="card_origin_gallery">Галерея</string>
+    <string name="card_blur_metric">Різкість: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d файлів</string>
+    <string name="scan_results_selected_ratio">Вибрано %1$d з %2$d</string>
+    <string name="scan_results_tap_preview_hint">Торкніться фото для перегляду • Торкніться позначки для вибору</string>
+    <string name="scan_results_delete_all_cta">ВИДАЛИТИ ВСІ %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">ВИДАЛИТИ %1$d ВИБРАНИХ (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d б.</string>
+    <string name="cd_include_in_delete">Вибрано для видалення</string>
+    <string name="cd_exclude_from_delete">Виключено з видалення</string>
+    <string name="cd_toggle_filters">Перемкнути фільтри</string>
+    <string name="bulk_clean_cd">Швидке очищення</string>
+    <string name="scan_results_summary_all_counts">%1$d скриншотів • %2$d дублікатів • ще %3$d</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Точний дублікат (%1$s…)</string>
+    <string name="worker_reason_screenshot">Зображення розміру екрана (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Усе чисто</string>
+    <string name="storage_chart_zero_clutter">Знайдено зайвого</string>
+    <string name="storage_chart_no_clutter_desc">Зайвих файлів не знайдено. Галерея чиста.</string>
+    <string name="cleanup_complete_title">ОЧИЩЕННЯ ЗАВЕРШЕНО</string>
+    <string name="cleanup_complete_stats_summary">Очищено %1$d файлів • %2$s звільнено</string>
+    <string name="cleanup_complete_desc">Пам\'ять стала чистішою та вільнішою.</string>
+    <string name="cleanup_complete_cta">ГОТОВО</string>
+    <string name="card_video_tap_play">ВІДЕО • ТОРКНІТЬСЯ ДЛЯ ВІДТВОРЕННЯ</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Фото</string>
+    <string name="default_video_name">Відео</string>
+    <string name="default_photo_numbered">Фото %1$d</string>
+</resources>

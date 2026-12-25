@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">ล้างพื้นที่จัดเก็บ</string>
+    <string name="duplicate_photos">รูปภาพซ้ำ</string>
+    <string name="screenshots">ภาพหน้าจอ</string>
+    <string name="blurry_photos">รูปภาพเบลอ</string>
+    <string name="large_files">ไฟล์ขนาดใหญ่</string>
+    <string name="similar_photos">รูปภาพคล้ายกัน</string>
+    <string name="documents">เอกสาร</string>
+    <string name="swipe_cleaner">ปัดเพื่อล้าง</string>
+    <string name="settings">การตั้งค่า</string>
+    <string name="free_up_space">เพิ่มพื้นที่ว่าง</string>
+    <string name="storage_used">พื้นที่ที่ใช้ไป</string>
+    <string name="permission_required">ต้องได้รับอนุญาต</string>
+    <string name="grant_permission">อนุญาตการเข้าถึง</string>
+
+    <string name="monthly_cleanup_report">รายงานประจำเดือน</string>
+    <string name="cleanup_streak">สถิติต่อเนื่อง</string>
+    <string name="auto_purge">ล้างถังขยะอัตโนมัติ</string>
+    <string name="auto_purge_desc">ล้างรายการในถังขยะหลัง 30 วัน</string>
+    <string name="total_space_freed">พื้นที่ที่ได้คืน</string>
+    <string name="share_report">แชร์รายงาน</string>
+    <string name="close">ปิด</string>
+    <string name="view">ดู</string>
+    <string name="sort_by">เรียงตาม</string>
+    <string name="highest_clutter">ขยะมากที่สุด</string>
+    <string name="largest_first">ใหญ่ที่สุดก่อน</string>
+    <string name="newest_first">ใหม่ที่สุดก่อน</string>
+    <string name="oldest_first">เก่าที่สุดก่อน</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">ความเป็นส่วนตัวและความปลอดภัย</string>
+    <string name="privacy_info_subtitle">สแกนบนอุปกรณ์ 100%</string>
+    <string name="privacy_on_device_title">ไม่อัปโหลดขึ้นคลาวด์</string>
+    <string name="privacy_on_device_desc">การสแกนและการล้างข้อมูลทั้งหมดทำงานบนโทรศัพท์ รูปภาพจะไม่ออกจากอุปกรณ์ของคุณ</string>
+    <string name="privacy_files_scanned_title">ไฟล์ในเครื่องเท่านั้น</string>
+    <string name="privacy_files_scanned_desc">SnapSweep ตรวจสอบเฉพาะรูปภาพและวิดีโอในเครื่องเพื่อช่วยล้างไฟล์ที่ไม่จำเป็น</string>
+    <string name="privacy_permissions_title">สิทธิ์เข้าถึงรูปภาพ</string>
+    <string name="privacy_permissions_desc">สิทธิ์สื่อใช้เพื่อแสดงตัวอย่างและค้นหาไฟล์ที่ไม่จำเป็นบนโทรศัพท์เท่านั้น</string>
+    <string name="privacy_guarantee_title">ไม่มีการติดตาม</string>
+    <string name="privacy_guarantee_desc">รูปภาพของคุณจะไม่ถูกเก็บรวบรวม วิเคราะห์จากระยะไกล หรือแชร์</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">ประหยัดแบตเตอรี่</string>
+    <string name="power_saving_desc">หยุดสแกนเบื้องหลังชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
+    <string name="power_saving_status_active">หยุดชั่วคราว (แบตเตอรี่ต่ำกว่า 20%)</string>
+    <string name="power_saving_status_normal">ทำงานอยู่ (แบตเตอรี่ปกติ)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">เพิ่มพื้นที่ว่างอย่างรวดเร็ว</string>
+    <string name="onboarding_sub_1">ค้นหารูปเบลอ ภาพหน้าจอเก่า รูปซ้ำ และวิดีโอขนาดใหญ่ได้ในไม่กี่วินาที</string>
+    <string name="onboarding_badge_1">ตัวล้างรูปภาพรวดเร็ว</string>
+
+    <string name="onboarding_title_2">ส่วนตัว 100% และออฟไลน์</string>
+    <string name="onboarding_sub_2">รูปภาพของคุณอยู่บนโทรศัพท์ ทำงานในเครื่องทั้งหมดโดยไม่อัปโหลด</string>
+    <string name="onboarding_badge_2">ไม่อัปโหลดขึ้นคลาวด์</string>
+
+    <string name="onboarding_title_3">ปัดเพื่อทำความสะอาด</string>
+    <string name="onboarding_sub_3">ปัดซ้ายเพื่อทิ้ง ปัดขวาเพื่อเก็บ ตรวจสอบถังขยะก่อนลบจริง</string>
+    <string name="onboarding_badge_3">ปัดตรวจสอบได้ง่าย</string>
+
+    <string name="onboarding_title_4">อนุญาตการเข้าถึงรูปภาพ</string>
+    <string name="onboarding_sub_4">อนุญาตการเข้าถึงคลังภาพเพื่อให้ SnapSweep สแกนรูปภาพแบบออฟไลน์</string>
+    <string name="onboarding_badge_4">สิทธิ์พื้นที่จัดเก็บ</string>
+
+    <string name="skip">ข้าม</string>
+    <string name="back">ย้อนกลับ</string>
+    <string name="get_started">เริ่มต้นใช้งาน</string>
+    <string name="next">ถัดไป</string>
+    <string name="access_approved">อนุญาตแล้ว</string>
+    <string name="grant_storage_access">อนุญาตเข้าถึงรูปภาพ</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">ภาพหน้าจอเก่า</string>
+    <string name="category_old_screenshots_desc">ภาพถ่ายหน้าจอเก่า</string>
+    <string name="category_blurry_photos_title">รูปภาพเบลอ</string>
+    <string name="category_blurry_photos_desc">รูปที่ไม่ชัดหรือหลุดโฟกัส</string>
+    <string name="category_similar_bursts_title">คล้ายกันและถ่ายต่อเนื่อง</string>
+    <string name="category_similar_bursts_desc">รูปซ้ำและชุดภาพต่อเนื่อง</string>
+    <string name="category_receipts_docs_title">ใบเสร็จและเอกสาร</string>
+    <string name="category_receipts_docs_desc">บิล โน้ต และเอกสาร</string>
+    <string name="category_travel_title">ท่องเที่ยวและทริป</string>
+    <string name="category_travel_desc">การเดินทางและทิวทัศน์</string>
+    <string name="category_food_title">อาหารและเครื่องดื่ม</string>
+    <string name="category_food_desc">มื้ออาหารและเครื่องดื่ม</string>
+    <string name="category_pets_title">สัตว์เลี้ยง</string>
+    <string name="category_pets_desc">สุนัข แมว และสัตว์เลี้ยง</string>
+    <string name="category_heavy_media_title">ไฟล์สื่อขนาดใหญ่</string>
+    <string name="category_heavy_media_desc">รูปภาพและวิดีโอขนาดใหญ่</string>
+    <string name="category_on_this_day_title">วันนี้ในอดีต</string>
+    <string name="category_on_this_day_desc">ความทรงจำจากปีก่อน</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">ลบเป็นชุด</string>
+    <string name="local_gallery">คลังภาพในเครื่อง</string>
+    <string name="select_multiple">เลือก</string>
+    <string name="group_by">จัดกลุ่ม:</string>
+    <string name="photos_selected">เลือก %1$d รายการ</string>
+    <string name="to_free">จะได้คืน %1$s</string>
+    <string name="delete_selected">ลบที่เลือก</string>
+    <string name="delete_selected_title">ลบรูปภาพที่เลือก?</string>
+    <string name="delete_selected_confirm">ลบรูปภาพ %1$d รูปอย่างถาวร? การกระทำนี้ย้อนกลับไม่ได้</string>
+    <string name="delete_button">ลบ</string>
+    <string name="cancel">ยกเลิก</string>
+
+    <string name="all_clean">สะอาดหมดจด!</string>
+    <string name="all_reviewed">ตรวจสอบทั้งหมดที่นี่แล้ว</string>
+    <string name="scan_library_again">สแกนอีกครั้ง</string>
+    <string name="media_properties">รายละเอียดรูปภาพ</string>
+    <string name="filename">ชื่อ</string>
+    <string name="path">โฟลเดอร์</string>
+    <string name="date_taken">วันที่</string>
+    <string name="resolution">ขนาด (px)</string>
+    <string name="file_size">ขนาดไฟล์</string>
+    <string name="category">หมวดหมู่</string>
+    <string name="blur_metric">ความคมชัด</string>
+    <string name="unknown">ไม่ทราบ</string>
+    <string name="undo_last_swipe">เลิกทำการปัด</string>
+    <string name="keep">เก็บ</string>
+    <string name="trash">ทิ้ง</string>
+    <string name="item_moved_to_trash">ย้ายลงถังขยะแล้ว • แตะเพื่อเลิกทำ</string>
+    <string name="item_of_count">%1$d จาก %2$d</string>
+    <string name="sort_label">เรียง:</string>
+    <string name="items_pending">เหลือ %1$d</string>
+    <string name="swipe_clean_btn">ปัดเพื่อล้าง</string>
+    <string name="clean_status">สะอาด!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">เลือกทั้งหมด</string>
+    <string name="deselect_all">ล้าง</string>
+    <string name="select_filtered">เลือกที่กรอง</string>
+    <string name="select_low_quality">เลือกความละเอียดต่ำ</string>
+    <string name="filter_by">กรอง:</string>
+    <string name="filter_all">ทั้งหมด</string>
+    <string name="filter_low_quality">ความละเอียดต่ำ</string>
+    <string name="filter_screenshots">ภาพหน้าจอ</string>
+    <string name="filter_large_files">ขนาดใหญ่</string>
+    <string name="filter_duplicates">ซ้ำ</string>
+    <string name="no_photos_match_filter">ไม่มีรูปภาพที่ตรงกับตัวกรองนี้</string>
+    <string name="low_quality_badge">ความละเอียดต่ำ</string>
+    <string name="screenshot_badge">ภาพหน้าจอ</string>
+    <string name="group_date_taken">วันที่</string>
+    <string name="group_app_origin">แหล่งที่มา</string>
+    <string name="group_all">ทั้งหมด</string>
+    <string name="loading_photos_gallery">กำลังโหลดรูปภาพ…</string>
+    <string name="no_photos_gallery_title">ไม่พบรูปภาพ</string>
+    <string name="no_photos_gallery_desc">ตรวจสอบว่าอนุญาตการเข้าถึงรูปภาพแล้ว</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">สรุปพื้นที่จัดเก็บ</string>
+    <string name="storage_distribution_subtitle">ไฟล์ขยะตามหมวดหมู่</string>
+    <string name="storage_chart_screenshots">ภาพหน้าจอ</string>
+    <string name="storage_chart_duplicates">ซ้ำ</string>
+    <string name="storage_chart_blurry">เบลอ</string>
+    <string name="storage_chart_heavy">ไฟล์ใหญ่</string>
+    <string name="storage_chart_other">อื่นๆ</string>
+    <string name="storage_chart_total">ไฟล์ขยะรวม</string>
+    <string name="storage_chart_screenshots_share">ภาพหน้าจอ %1$.1f%%</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">สแกนรายสัปดาห์</string>
+    <string name="weekly_scan_desc">สแกนเบื้องหลังทุกสัปดาห์เพื่อค้นหาไฟล์ขยะ</string>
+    <string name="weekly_scan_notification_title">การล้างข้อมูลรายสัปดาห์ SnapSweep</string>
+    <string name="weekly_scan_notification_body">พบไฟล์ขยะ %1$d รายการ (%2$d ภาพหน้าจอ, %3$d เบลอ) แตะเพื่อล้าง</string>
+    <string name="auto_scheduled_status">สแกนรายสัปดาห์: ทุก 7 วัน</string>
+    <string name="run_weekly_scan_now">สแกนตอนนี้</string>
+    <string name="weekly_scan_completed">สแกนรายสัปดาห์เสร็จสิ้น</string>
+    <string name="scan_summary_title">สรุปผลการสแกน</string>
+    <string name="smart_cleanup_queues">หมวดหมู่การล้าง</string>
+    <string name="offline_ai_badge">บนอุปกรณ์</string>
+    <string name="local_gallery_preview">คลังภาพ</string>
+    <string name="content_resolver_badge">รูปในโทรศัพท์</string>
+    <string name="one_tap_bulk_clean">ล้างด่วน</string>
+    <string name="pending_trash_queue">คิวถังขยะ</string>
+    <string name="items_to_free_count">%1$d รายการ • %2$s</string>
+    <string name="purge_button">ล้าง</string>
+    <string name="bulk_delete_prompt">ล้างไฟล์ขยะ %1$d รายการ</string>
+    <string name="screenshots_and_blurry_detected">ภาพหน้าจอเก่าและรูปเบลอ</string>
+    <string name="clean_now_btn">ล้างตอนนี้</string>
+    <string name="total_clutter">ไฟล์ขยะที่พบ</string>
+    <string name="found_deletable_files">พร้อมตรวจสอบ %1$d รายการ</string>
+    <string name="burst_keep_best_hint">เก็บภาพที่ดีที่สุดแล้ว • แตะรูปเพื่อเก็บ</string>
+    <string name="burst_groups_count">%1$d กลุ่ม</string>
+    <string name="burst_group_label">ชุดภาพ #%1$d (%2$d รูป)</string>
+    <string name="burst_reclaim_label">ประหยัด %1$s</string>
+    <string name="best_shot_badge">ดีที่สุด</string>
+    <string name="delete_badge">ลบ</string>
+    <string name="sharpest_hint">คมชัดสุด</string>
+    <string name="delete_duplicates_cta">ลบไฟล์ซ้ำ %1$d รายการ (%2$s)</string>
+    <string name="scan_clean_empty">ไม่พบรายการ คลังภาพของคุณสะอาดแล้ว</string>
+    <string name="weekly_threshold_label">แจ้งเตือนเมื่อไฟล์ขยะถึง:</string>
+    <string name="weekly_threshold_value">%1$d+ รายการ</string>
+    <string name="notifications_disabled_hint">เปิดการแจ้งเตือนเพื่อรับการเตือนรายสัปดาห์</string>
+    <string name="enable_notifications_btn">เปิดใช้งาน</string>
+    <string name="notifications_enabled_badge">เปิดการแจ้งเตือนแล้ว</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">ถังขยะ</string>
+    <string name="tab_kept_photos">ที่เก็บไว้</string>
+    <string name="tab_cleanup_history">ประวัติ</string>
+    <string name="trash_sheet_title">คิวถังขยะ</string>
+    <string name="trash_sheet_subtitle">%1$d รายการ • %2$s</string>
+    <string name="trash_confirm_banner">ลบถาวรเพื่อเพิ่มพื้นที่ว่าง %1$s</string>
+    <string name="trash_empty_message">คิวถังขยะว่างเปล่า</string>
+    <string name="restore_action">กู้คืน</string>
+    <string name="confirm_delete_all_btn">ลบทั้งหมด (%1$s)</string>
+    <string name="kept_photos_title">รูปที่เก็บไว้</string>
+    <string name="kept_photos_subtitle">ซ่อน %1$d รายการที่เก็บไว้จากการสแกน</string>
+    <string name="kept_empty_message">ยังไม่มีรูปที่เก็บไว้ ปัดขวาเพื่อเก็บ</string>
+    <string name="kept_photo_label">รูปที่เก็บไว้</string>
+    <string name="kept_video_label">วิดีโอที่เก็บไว้</string>
+    <string name="kept_on_date">เก็บไว้เมื่อ %1$s</string>
+    <string name="unkeep_action">ส่งกลับไปตรวจสอบ</string>
+    <string name="restore_all_kept_btn">กู้คืนรูปที่เก็บไว้ทั้งหมด</string>
+    <string name="cleanup_history_title">ประวัติ</string>
+    <string name="cleanup_history_subtitle">การล้างล่าสุด %1$d ครั้ง</string>
+    <string name="history_empty_message">ยังไม่มีประวัติการล้าง</string>
+    <string name="history_summary_banner">ล้าง %1$d รายการ • ได้คืน %2$s</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">ธีม</string>
+    <string name="theme_dark_title">มืด</string>
+    <string name="theme_dark_subtitle">โทนสีมืด สบายตา</string>
+    <string name="theme_light_title">สว่าง</string>
+    <string name="theme_light_subtitle">สว่าง คมชัด</string>
+    <string name="theme_system_title">ค่าเริ่มต้นระบบ</string>
+    <string name="theme_system_subtitle">ตามธีมของอุปกรณ์</string>
+    <string name="settings_trash_rules">กฎถังขยะ</string>
+    <string name="settings_recurring_scans">สแกนเบื้องหลังรายสัปดาห์</string>
+    <string name="weekly_scan_dynamic_desc">ตรวจสอบทุกสัปดาห์และแจ้งเตือนเมื่อมีไฟล์ขยะ %1$d+ รายการ</string>
+    <string name="scan_hashes_btn">สแกนตอนนี้</string>
+    <string name="test_weekly_btn">ตรวจรายสัปดาห์</string>
+    <string name="settings_guide_feedback">ช่วยเหลือและข้อเสนอแนะ</string>
+    <string name="guide_btn">คู่มือ</string>
+    <string name="reset_btn">รีเซ็ต</string>
+    <string name="rate_app_btn">ให้คะแนนแอป</string>
+    <string name="privacy_seal_title">สแกนบนอุปกรณ์ 100%</string>
+    <string name="privacy_seal_desc">รูปภาพอยู่บนอุปกรณ์ของคุณ แตะเพื่อดูรายละเอียด</string>
+    <string name="info_btn">ข้อมูล</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">ล้างด่วน?</string>
+    <string name="bulk_clean_dialog_desc">เพิ่มภาพหน้าจอเก่าและรูปเบลอลงถังขยะ</string>
+    <string name="items_count_label">%1$d รายการ</string>
+    <string name="total_space_reclaimable">พื้นที่ที่จะได้คืน</string>
+    <string name="bulk_clean_cta">เพิ่มลงถังขยะ (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">ความคืบหน้า %1$s</string>
+    <string name="monthly_progress_subtitle">สรุปพื้นที่จัดเก็บที่ประหยัดได้</string>
+    <string name="photos_purged_label">รายการที่ล้างแล้ว</string>
+    <string name="streak_days_value">%1$d วัน</string>
+    <string name="active_streak_label">ต่อเนื่อง</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">แชร์ SnapSweep</string>
+    <string name="share_app_subtitle">ช่วยเพื่อนเพิ่มพื้นที่ว่างบนโทรศัพท์</string>
+    <string name="share_button">แชร์</string>
+    <string name="share_app_message">ฉันเพิ่มพื้นที่ว่างบนโทรศัพท์ด้วย SnapSweep! ดาวน์โหลดบน Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">แชร์ SnapSweep ผ่าน</string>
+    <string name="rate_dialog_title">ชอบ SnapSweep ไหม?</string>
+    <string name="rate_dialog_subtitle">แตะดาวเพื่อให้คะแนนประสบการณ์ของคุณ</string>
+    <string name="rate_star_desc">%1$d ดาว</string>
+    <string name="rate_on_play_store_btn">ให้คะแนนบน Google Play</string>
+    <string name="submit_rating_btn">ส่งคะแนน</string>
+    <string name="maybe_later_btn">ไว้ทีหลัง</string>
+    <string name="rate_thank_you_title">ขอบคุณ!</string>
+    <string name="rate_thank_you_desc">ขอบคุณสำหรับการให้คะแนน %1$d ดาว!</string>
+    <string name="done_btn">เสร็จสิ้น</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">ทิ้ง</string>
+    <string name="keep_action">เก็บ</string>
+    <string name="zoom_reset">รีเซ็ตซูม</string>
+    <string name="zoom_level_label">ซูม: %1$d%%</string>
+    <string name="video_playback_error">ไม่สามารถเล่นวิดีโอนี้ได้</string>
+    <string name="exact_dup_group_label">ไฟล์ซ้ำ #%1$d (%2$d ไฟล์)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">การแจ้งเตือนการสแกนรูป</string>
+    <string name="media_scan_channel_desc">การแจ้งเตือนสำหรับการสแกนรูปเบื้องหลัง</string>
+    <string name="media_scan_notif_title">การสแกน SnapSweep</string>
+    <string name="media_scan_notif_found">พบไฟล์ซ้ำ %1$d และภาพหน้าจอ %2$d</string>
+    <string name="media_scan_notif_clean">สแกนเสร็จสิ้น ไม่พบไฟล์ขยะ</string>
+    <string name="power_saving_notif_title">ประหยัดแบตเตอรี่ SnapSweep</string>
+    <string name="power_saving_notif_body">หยุดสแกนชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">รีเฟรชการสแกน</string>
+    <string name="on_this_day_badge">วันนี้ในอดีต</string>
+    <string name="on_this_day_desc">%1$d รูปจากวันนี้ในปีที่ผ่านมา</string>
+    <string name="review_memories_cta">ดู %1$d ความทรงจำ</string>
+    <string name="streak_days_short">ต่อเนื่อง %1$d วัน</string>
+    <string name="streak_keep_going">ล้างทุกวันอย่างต่อเนื่อง!</string>
+    <string name="streak_start_today">ล้างวันนี้เพื่อเริ่มต้น</string>
+    <string name="monthly_report_short">รายงานประจำเดือน</string>
+    <string name="monthly_report_short_desc">สถิติและการประหยัด</string>
+    <string name="detailed_scan_results_title">ผลการสแกน</string>
+    <string name="scan_results_summary_counts">%1$d ภาพหน้าจอ • %2$d ซ้ำ</string>
+    <string name="analyze_btn">ดู</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">ได้คืนเดือนนี้</string>
+    <string name="all_time_summary_label">ทั้งหมด: ได้คืน %1$s • %2$d รายการ</string>
+    <string name="rank_label">ระดับ: %1$s</string>
+    <string name="rank_storage_master">ปรมาจารย์พื้นที่</string>
+    <string name="rank_storage_hero">ฮีโร่พื้นที่</string>
+    <string name="rank_space_cadet">นักสำรวจพื้นที่</string>
+    <string name="rank_storage_starter">ผู้เริ่มต้น</string>
+    <string name="share_report_subject">รายงาน SnapSweep %1$s ของฉัน</string>
+    <string name="share_report_body">รายงาน SnapSweep ของฉัน (%1$s)\nเดือนนี้: ได้คืน %2$s (%3$d รายการ)\nทั้งหมด: ได้คืน %4$s (%5$d รายการ)\nต่อเนื่อง: %6$d วัน\nระดับ: %7$s</string>
+    <string name="share_report_chooser">แชร์รายงาน</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">วันนี้</string>
+    <string name="gallery_group_yesterday">เมื่อวาน</string>
+    <string name="gallery_group_this_week">สัปดาห์นี้</string>
+    <string name="gallery_group_this_month">เดือนนี้</string>
+    <string name="gallery_group_older">เก่ากว่า</string>
+    <string name="gallery_group_screenshots">ภาพหน้าจอ</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">กล้อง</string>
+    <string name="gallery_group_downloads">โฟลเดอร์อื่น</string>
+    <string name="gallery_group_photos">รูปภาพ</string>
+    <string name="gallery_filter_empty_hint">ลองตัวกรองอื่นด้านบน</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">อนุญาตแล้ว</string>
+    <string name="perm_card_partial_badge">รูปภาพที่เลือก</string>
+    <string name="perm_card_required_badge">ต้องได้รับอนุญาต</string>
+    <string name="perm_card_granted_title">พร้อมสแกนรูปภาพและวิดีโอ</string>
+    <string name="perm_card_partial_title">กำลังสแกนรูปภาพที่เลือก</string>
+    <string name="perm_card_required_title">อนุญาตการเข้าถึงรูปและวิดีโอ</string>
+    <string name="perm_card_offline_badge">ออฟไลน์ 100%</string>
+    <string name="perm_card_granted_desc">สิทธิ์เข้าถึงรูปในเครื่องทั้งหมดทำงานอยู่ ทุกอย่างสแกนบนโทรศัพท์ของคุณ</string>
+    <string name="perm_card_partial_desc">กำลังสแกนรูปที่คุณเลือก แตะจัดการรูปภาพเพื่อเพิ่ม</string>
+    <string name="perm_card_required_desc">อนุญาตการเข้าถึงรูปภาพเพื่อค้นหารูปซ้ำ รูปเบลอ และภาพหน้าจอเก่า ทุกอย่างทำงานออฟไลน์</string>
+    <string name="perm_badge_images">รูปภาพ</string>
+    <string name="perm_badge_videos">วิดีโอ</string>
+    <string name="perm_partial_tag">ที่เลือก</string>
+    <string name="perm_manage_photos_btn">จัดการรูปภาพ</string>
+    <string name="perm_grant_access_btn">อนุญาตการเข้าถึง</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">ส่งรูปกลับไปตรวจสอบแล้ว</string>
+    <string name="msg_all_kept_restored">ส่งรูปที่เก็บไว้ทั้งหมดกลับไปตรวจสอบแล้ว</string>
+    <string name="msg_bg_scan_initiated">เริ่มสแกนแล้ว…</string>
+    <string name="msg_bg_scan_tagged_summary">พบไฟล์ซ้ำ %1$d &amp; ภาพหน้าจอ %2$d</string>
+    <string name="msg_bg_scan_complete">สแกนเสร็จสิ้น พร้อมตรวจสอบ %1$d รายการ</string>
+    <string name="msg_bg_scan_failed">ไม่สามารถสแกนให้เสร็จได้</string>
+    <string name="msg_bg_scan_running">กำลังสแกนรูปภาพและภาพหน้าจอ…</string>
+    <string name="msg_added_to_trash_queue">ย้าย %1$d รายการลงถังขยะแล้ว</string>
+    <string name="msg_cleaned_items_simple">ล้างแล้ว %1$d รายการ</string>
+    <string name="msg_cleaned_items_with_size">ล้าง %1$d รายการ • ได้คืน %2$s</string>
+    <string name="msg_no_items_deleted">ไม่มีรายการที่ถูกลบ ลองอีกครั้ง</string>
+    <string name="msg_thank_you_rating">ขอบคุณที่ให้คะแนน SnapSweep!</string>
+    <string name="msg_weekly_enqueued">เริ่มตรวจรายสัปดาห์แล้ว</string>
+    <string name="msg_weekly_notified">พบไฟล์ขยะ %1$d รายการ ส่งแจ้งเตือนแล้ว</string>
+    <string name="msg_weekly_perm_disabled">พบ %1$d รายการ แต่การแจ้งเตือนปิดอยู่</string>
+    <string name="msg_weekly_below_threshold">พบ %1$d รายการ (ต่ำกว่าเกณฑ์แจ้งเตือน %2$d)</string>
+    <string name="msg_weekly_complete">ตรวจรายสัปดาห์เสร็จสิ้น: พบ %1$d รายการ</string>
+    <string name="msg_expired_trash_confirm">รายการในถังขยะ %1$d รายการเก่ากว่า 30 วัน เปิดถังขยะเพื่อลบ</string>
+    <string name="msg_auto_purged_expired">ล้างรายการในถังขยะที่เก่ากว่า 30 วัน %1$d รายการแล้ว</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">กฎการสแกน</string>
+    <string name="scan_rule_screenshot_age">อายุภาพหน้าจอ</string>
+    <string name="scan_rule_age_all">ทั้งหมด</string>
+    <string name="scan_rule_age_days">%1$dวัน+</string>
+    <string name="scan_rule_heavy_media">ขนาดไฟล์ใหญ่</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">ความไวต่อความเบลอ</string>
+    <string name="scan_rule_blur_strict">เข้มงวด</string>
+    <string name="scan_rule_blur_balanced">สมดุล</string>
+    <string name="scan_rule_blur_lenient">ผ่อนปรน</string>
+    <string name="scan_rule_rescan_hint">สแกนใหม่โดยอัตโนมัติเมื่อปิดการตั้งค่า</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">รูปภาพที่เลือกพร้อมแล้ว</string>
+    <string name="cd_cleaner">ตัวล้าง</string>
+    <string name="cd_privacy">ความเป็นส่วนตัว</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">คู่มือด่วน</string>
+    <string name="swipe_guide_title">วิธีทำความสะอาด</string>
+    <string name="swipe_guide_desc">ปัดซ้ายเพื่อทิ้ง หรือปัดขวาเพื่อเก็บ</string>
+    <string name="swipe_guide_cta">เริ่มปัดเลย</string>
+    <string name="swipe_guide_discard">ทิ้ง</string>
+    <string name="swipe_guide_keep">เก็บ</string>
+    <string name="swipe_guide_trash_short">ถังขยะ</string>
+    <string name="swipe_guide_swipe_me">ปัดฉัน</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">พื้นที่ที่ประหยัดได้</string>
+    <string name="header_goal_gb">เป้าหมาย %.0f GB</string>
+    <string name="header_goal_mb">เป้าหมาย %.0f MB</string>
+    <string name="header_reclamation_progress">เป้าหมาย (%1$d%%)</string>
+    <string name="header_items_cleaned_target">ล้างแล้ว %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">กำลังสแกนรูปภาพของคุณ…</string>
+    <string name="header_analyzing_metadata">กำลังตรวจหารูปซ้ำและขยะ</string>
+    <string name="header_privacy_strip">ออฟไลน์ 100% • ส่วนตัว • ไร้โฆษณา</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">สะอาดหมดจด!</string>
+    <string name="card_all_clean_desc">ตรวจสอบทั้งหมดที่นี่แล้ว</string>
+    <string name="card_scan_again_btn">สแกนอีกครั้ง</string>
+    <string name="card_undo_last_swipe">เลิกทำการปัด</string>
+    <string name="cd_undo">เลิกทำ</string>
+    <string name="cd_swipe_trash">ปัดทิ้ง</string>
+    <string name="cd_swipe_keep">ปัดเก็บ</string>
+    <string name="cd_zoom">ซูม</string>
+    <string name="cd_show_info">รายละเอียด</string>
+    <string name="card_date_today">วันนี้</string>
+    <string name="card_date_yesterday">เมื่อวาน</string>
+    <string name="card_date_this_week">สัปดาห์นี้</string>
+    <string name="card_date_this_month">เดือนนี้</string>
+    <string name="card_date_older">เก่ากว่า</string>
+    <string name="card_origin_screenshot">ภาพหน้าจอ</string>
+    <string name="card_origin_whatsapp">WhatsApp / โซเชียล</string>
+    <string name="card_origin_camera">กล้อง</string>
+    <string name="card_origin_video">วิดีโอ</string>
+    <string name="card_origin_gallery">คลังภาพ</string>
+    <string name="card_blur_metric">ความคมชัด: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d ไฟล์</string>
+    <string name="scan_results_selected_ratio">เลือก %1$d จาก %2$d</string>
+    <string name="scan_results_tap_preview_hint">แตะรูปเพื่อดูตัวอย่าง • แตะเครื่องหมายถูกเพื่อเลือก</string>
+    <string name="scan_results_delete_all_cta">ลบทั้งหมด %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">ลบ %1$d ที่เลือก (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d คะแนน</string>
+    <string name="cd_include_in_delete">เลือกไว้เพื่อลบ</string>
+    <string name="cd_exclude_from_delete">ไม่รวมในการลบ</string>
+    <string name="cd_toggle_filters">สลับตัวกรอง</string>
+    <string name="bulk_clean_cd">ล้างด่วน</string>
+    <string name="scan_results_summary_all_counts">%1$d ภาพหน้าจอ • %2$d ซ้ำ • %3$d เพิ่มเติม</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">ไฟล์ซ้ำ (%1$s…)</string>
+    <string name="worker_reason_screenshot">ภาพขนาดหน้าจอ (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">สะอาดหมดจด</string>
+    <string name="storage_chart_zero_clutter">ไฟล์ขยะที่พบ</string>
+    <string name="storage_chart_no_clutter_desc">ไม่พบไฟล์ขยะ คลังภาพของคุณสะอาดดี</string>
+    <string name="cleanup_complete_title">การล้างข้อมูลเสร็จสมบูรณ์</string>
+    <string name="cleanup_complete_stats_summary">ล้าง %1$d รายการ • ได้คืน %2$s</string>
+    <string name="cleanup_complete_desc">พื้นที่จัดเก็บของคุณสะอาดและเบาขึ้น</string>
+    <string name="cleanup_complete_cta">เสร็จสิ้น</string>
+    <string name="card_video_tap_play">วิดีโอ • แตะเพื่อเล่น</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">รูปภาพ</string>
+    <string name="default_video_name">วิดีโอ</string>
+    <string name="default_photo_numbered">รูปภาพ %1$d</string>
+</resources>

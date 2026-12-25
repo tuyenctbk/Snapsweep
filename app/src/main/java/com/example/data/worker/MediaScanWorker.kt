@@ -1,19 +1,30 @@
 package com.example.data.worker
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.ContentUris
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.example.MainActivity
+import com.example.R
 import com.example.data.local.AppDatabase
 import com.example.data.local.TaggedMediaEntity
+import com.example.data.local.UserPreferencesRepository
+import com.example.data.scanner.isLikelyScreenshot
+import com.example.data.scanner.resolveMediaDateMillis
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.InputStream
@@ -48,41 +59,56 @@ class MediaScanWorker(
             }
 
             val cleanupDao = AppDatabase.getInstance(appContext).cleanupDao()
+            val prefs = UserPreferencesRepository(appContext).preferencesFlow.first()
             val keptIds = cleanupDao.getAllKeptMediaIds().toSet()
 
             val mediaItems = queryAllImages(appContext, keptIds)
             val taggedList = mutableListOf<TaggedMediaEntity>()
+            val computedHashes = mutableMapOf<Long, String>()
 
-            // 1. File Hashing for Duplicate Detection
-            val hashMap = mutableMapOf<String, MutableList<ScannedImageInfo>>()
-            for (item in mediaItems) {
-                val hash = computeFileHash(appContext, item.uri, item.size)
-                if (hash.isNotEmpty()) {
-                    hashMap.getOrPut(hash) { mutableListOf() }.add(item)
-                }
-            }
+            // 1. Exact Duplicate Detection — bucket by byte size first to avoid hashing unique files
+            val sizeBuckets = mediaItems
+                .filter { it.size > 0L }
+                .groupBy { it.size }
+                .filterValues { it.size >= 2 }
 
             var duplicateCount = 0
-            for ((hash, itemsWithSameHash) in hashMap) {
-                if (itemsWithSameHash.size > 1) {
-                    // Tag items after the first one as duplicates for potential deletion
-                    itemsWithSameHash.drop(1).forEach { dupItem ->
-                        duplicateCount++
-                        taggedList.add(
-                            TaggedMediaEntity(
-                                mediaId = dupItem.id,
-                                uriString = dupItem.uri.toString(),
-                                tagType = "DUPLICATE",
-                                fileHash = hash,
-                                tagReason = "Exact duplicate file hash (MD5: ${hash.take(8)}...)",
-                                taggedAtMillis = System.currentTimeMillis()
+            for ((_, sameSizeItems) in sizeBuckets) {
+                val hashMap = mutableMapOf<String, MutableList<ScannedImageInfo>>()
+                for (item in sameSizeItems) {
+                    val hash = computeFileHash(appContext, item.uri)
+                    if (hash.isNotEmpty()) {
+                        computedHashes[item.id] = hash
+                        hashMap.getOrPut(hash) { mutableListOf() }.add(item)
+                    }
+                }
+                for ((hash, itemsWithSameHash) in hashMap) {
+                    if (itemsWithSameHash.size > 1) {
+                        // Tag items after the first one as duplicates for potential deletion
+                        itemsWithSameHash.drop(1).forEach { dupItem ->
+                            duplicateCount++
+                            taggedList.add(
+                                TaggedMediaEntity(
+                                    mediaId = dupItem.id,
+                                    uriString = dupItem.uri.toString(),
+                                    tagType = "DUPLICATE",
+                                    fileHash = hash,
+                                    tagReason = appContext.getString(R.string.worker_reason_duplicate, hash.take(8)),
+                                    taggedAtMillis = System.currentTimeMillis()
+                                )
                             )
-                        )
+                        }
                     }
                 }
             }
 
-            // 2. Screenshot Detection by Aspect Ratio & Metadata
+            // 2. Screenshot Detection honoring configured minimum screenshot age
+            val screenshotCutoffMillis = if (prefs.screenshotMinAgeDays <= 0) {
+                Long.MAX_VALUE
+            } else {
+                System.currentTimeMillis() - (prefs.screenshotMinAgeDays.toLong() * 24 * 60 * 60 * 1000)
+            }
+
             val displayMetrics = appContext.resources.displayMetrics
             val screenW = displayMetrics.widthPixels.toFloat()
             val screenH = displayMetrics.heightPixels.toFloat()
@@ -98,6 +124,9 @@ class MediaScanWorker(
             var screenshotCount = 0
             for (item in mediaItems) {
                 if (item.width > 0 && item.height > 0) {
+                    val isOldEnough = prefs.screenshotMinAgeDays <= 0 || item.dateTakenMillis < screenshotCutoffMillis
+                    if (!isOldEnough) continue
+
                     val w = item.width.toFloat()
                     val h = item.height.toFloat()
                     val itemRatio = max(w, h) / min(w, h)
@@ -106,21 +135,29 @@ class MediaScanWorker(
                         abs(itemRatio - targetRatio) < 0.04f
                     }
 
-                    val isPngOrScreenshotName = item.mimeType.contains("png", ignoreCase = true) ||
-                            item.displayName.contains("screenshot", ignoreCase = true) ||
-                            item.displayName.contains("screen", ignoreCase = true)
+                    val isScreenshotCandidate = isLikelyScreenshot(
+                        displayName = item.displayName,
+                        relativePath = item.relativePath,
+                        bucketName = item.bucketName
+                    )
 
-                    if (isMatchingScreenRatio && isPngOrScreenshotName) {
-                        // Check if not already tagged as duplicate
+                    if (isMatchingScreenRatio && isScreenshotCandidate) {
                         if (taggedList.none { it.mediaId == item.id }) {
                             screenshotCount++
+                            // Reuse previously computed hash if available instead of re-reading the file
+                            val cachedHash = computedHashes[item.id].orEmpty()
                             taggedList.add(
                                 TaggedMediaEntity(
                                     mediaId = item.id,
                                     uriString = item.uri.toString(),
                                     tagType = "SCREENSHOT",
-                                    fileHash = computeFileHash(appContext, item.uri, item.size),
-                                    tagReason = "Aspect ratio (${item.width}x${item.height}, ${String.format("%.2f", itemRatio)}:1) matching screen metrics",
+                                    fileHash = cachedHash,
+                                    tagReason = appContext.getString(
+                                        R.string.worker_reason_screenshot,
+                                        item.width,
+                                        item.height,
+                                        String.format("%.2f", itemRatio)
+                                    ),
                                     taggedAtMillis = System.currentTimeMillis()
                                 )
                             )
@@ -152,14 +189,21 @@ class MediaScanWorker(
 
     private fun queryAllImages(context: Context, keptIds: Set<Long>): List<ScannedImageInfo> {
         val list = mutableListOf<ScannedImageInfo>()
-        val projection = arrayOf(
+        val projectionList = mutableListOf(
             MediaStore.Images.Media._ID,
             MediaStore.Images.Media.DISPLAY_NAME,
             MediaStore.Images.Media.SIZE,
+            MediaStore.Images.Media.DATE_TAKEN,
+            MediaStore.Images.Media.DATE_MODIFIED,
             MediaStore.Images.Media.MIME_TYPE,
             MediaStore.Images.Media.WIDTH,
-            MediaStore.Images.Media.HEIGHT
+            MediaStore.Images.Media.HEIGHT,
+            MediaStore.Images.Media.BUCKET_DISPLAY_NAME
         )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            projectionList.add(MediaStore.Images.Media.RELATIVE_PATH)
+        }
+        val projection = projectionList.toTypedArray()
 
         try {
             context.contentResolver.query(
@@ -167,24 +211,41 @@ class MediaScanWorker(
                 projection,
                 null,
                 null,
-                "${MediaStore.Images.Media.DATE_TAKEN} DESC"
+                "${MediaStore.Images.Media.DATE_MODIFIED} DESC"
             )?.use { cursor ->
                 val idCol = cursor.getColumnIndex(MediaStore.Images.Media._ID)
                 val nameCol = cursor.getColumnIndex(MediaStore.Images.Media.DISPLAY_NAME)
                 val sizeCol = cursor.getColumnIndex(MediaStore.Images.Media.SIZE)
+                val dateTakenCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_TAKEN)
+                val dateModifiedCol = cursor.getColumnIndex(MediaStore.Images.Media.DATE_MODIFIED)
                 val mimeCol = cursor.getColumnIndex(MediaStore.Images.Media.MIME_TYPE)
                 val widthCol = cursor.getColumnIndex(MediaStore.Images.Media.WIDTH)
                 val heightCol = cursor.getColumnIndex(MediaStore.Images.Media.HEIGHT)
+                val bucketCol = cursor.getColumnIndex(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
+                val relPathCol = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    cursor.getColumnIndex(MediaStore.Images.Media.RELATIVE_PATH)
+                } else {
+                    -1
+                }
 
                 while (cursor.moveToNext()) {
                     val id = if (idCol >= 0) cursor.getLong(idCol) else continue
                     if (keptIds.contains(id)) continue
 
-                    val name = if (nameCol >= 0) cursor.getString(nameCol) ?: "Image" else "Image"
+                    val name = if (nameCol >= 0) {
+                        cursor.getString(nameCol) ?: appContext.getString(R.string.default_photo_name)
+                    } else {
+                        appContext.getString(R.string.default_photo_name)
+                    }
                     val size = if (sizeCol >= 0) cursor.getLong(sizeCol) else 0L
+                    val rawTaken = if (dateTakenCol >= 0) cursor.getLong(dateTakenCol) else 0L
+                    val modifiedMillis = if (dateModifiedCol >= 0) cursor.getLong(dateModifiedCol) * 1000L else 0L
+                    val dateTakenMillis = resolveMediaDateMillis(rawTaken, modifiedMillis)
                     val mime = if (mimeCol >= 0) cursor.getString(mimeCol) ?: "image/jpeg" else "image/jpeg"
                     val width = if (widthCol >= 0) cursor.getInt(widthCol) else 0
                     val height = if (heightCol >= 0) cursor.getInt(heightCol) else 0
+                    val bucketName = if (bucketCol >= 0) cursor.getString(bucketCol) else null
+                    val relativePath = if (relPathCol >= 0) cursor.getString(relPathCol) else null
                     val uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id)
 
                     list.add(
@@ -193,9 +254,12 @@ class MediaScanWorker(
                             uri = uri,
                             displayName = name,
                             size = size,
+                            dateTakenMillis = dateTakenMillis,
                             mimeType = mime,
                             width = width,
-                            height = height
+                            height = height,
+                            bucketName = bucketName,
+                            relativePath = relativePath
                         )
                     )
                 }
@@ -206,73 +270,94 @@ class MediaScanWorker(
         return list
     }
 
-    private fun computeFileHash(context: Context, uri: Uri, size: Long): String {
+    private fun computeFileHash(context: Context, uri: Uri): String {
         return try {
             val digest = MessageDigest.getInstance("MD5")
             val inputStream: InputStream? = context.contentResolver.openInputStream(uri)
+            val maxBytesToHash = 4L * 1024 * 1024
 
             if (inputStream != null) {
                 inputStream.use { stream ->
                     val buffer = ByteArray(8192)
                     var bytesRead: Int
                     var totalRead = 0L
-                    // Read up to first 2MB for fast background hashing
-                    val maxBytesToHash = 2L * 1024 * 1024
 
                     while (stream.read(buffer).also { bytesRead = it } != -1 && totalRead < maxBytesToHash) {
                         digest.update(buffer, 0, bytesRead)
                         totalRead += bytesRead
                     }
                 }
-                // Convert to hex string
                 digest.digest().joinToString("") { "%02x".format(it) }
             } else {
-                // Fallback for file scheme URIs
                 val file = uri.path?.let { File(it) }
                 if (file != null && file.exists()) {
                     file.inputStream().use { stream ->
                         val buffer = ByteArray(8192)
                         var bytesRead: Int
-                        while (stream.read(buffer).also { bytesRead = it } != -1) {
+                        var totalRead = 0L
+                        while (stream.read(buffer).also { bytesRead = it } != -1 && totalRead < maxBytesToHash) {
                             digest.update(buffer, 0, bytesRead)
+                            totalRead += bytesRead
                         }
                     }
                     digest.digest().joinToString("") { "%02x".format(it) }
                 } else {
-                    "${uri.lastPathSegment}_$size"
+                    ""
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            "${uri.lastPathSegment}_$size"
+            ""
         }
     }
 
+    private fun canPostNotifications(): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(
+                appContext,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun createLaunchPendingIntent(): PendingIntent {
+        val launchIntent = Intent(appContext, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        return PendingIntent.getActivity(
+            appContext,
+            1,
+            launchIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
     private fun showNotification(duplicates: Int, screenshots: Int, total: Int) {
+        if (!canPostNotifications()) return
         val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             ?: return
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Media Scan Service",
+                appContext.getString(R.string.media_scan_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Notifications for background gallery duplicate & screenshot analysis"
+                description = appContext.getString(R.string.media_scan_channel_desc)
             }
             manager.createNotificationChannel(channel)
         }
 
         val contentText = if (total > 0) {
-            "Found $duplicates duplicates and $screenshots screenshots ready for review"
+            appContext.getString(R.string.media_scan_notif_found, duplicates, screenshots)
         } else {
-            "Gallery background scan complete. No duplicates found."
+            appContext.getString(R.string.media_scan_notif_clean)
         }
 
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("SnapSweep Background Scan")
+            .setContentTitle(appContext.getString(R.string.media_scan_notif_title))
             .setContentText(contentText)
+            .setContentIntent(createLaunchPendingIntent())
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()
@@ -295,28 +380,32 @@ class MediaScanWorker(
 
         val status: Int = batteryStatus?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
         val isCharging: Boolean = status == android.os.BatteryManager.BATTERY_STATUS_CHARGING ||
-                status == android.os.BatteryManager.BATTERY_STATUS_FULL
+            status == android.os.BatteryManager.BATTERY_STATUS_FULL
 
         return batteryPct < 20f && !isCharging
     }
 
     private fun showPowerSavingNotification() {
+        if (!canPostNotifications()) return
         val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             ?: return
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Media Scan Service",
+                appContext.getString(R.string.media_scan_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT
-            )
+            ).apply {
+                description = appContext.getString(R.string.media_scan_channel_desc)
+            }
             manager.createNotificationChannel(channel)
         }
 
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
-            .setContentTitle("SnapSweep Power Saving")
-            .setContentText("Background scan paused to conserve power (battery < 20%)")
+            .setContentTitle(appContext.getString(R.string.power_saving_notif_title))
+            .setContentText(appContext.getString(R.string.power_saving_notif_body))
+            .setContentIntent(createLaunchPendingIntent())
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()
@@ -334,7 +423,10 @@ private data class ScannedImageInfo(
     val uri: Uri,
     val displayName: String,
     val size: Long,
+    val dateTakenMillis: Long,
     val mimeType: String,
     val width: Int,
-    val height: Int
+    val height: Int,
+    val bucketName: String? = null,
+    val relativePath: String? = null
 )

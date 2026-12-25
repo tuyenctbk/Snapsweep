@@ -35,3 +35,34 @@ data class TaggedMediaEntity(
     val tagReason: String,
     val taggedAtMillis: Long
 )
+
+@Entity(tableName = "pending_trash")
+data class PendingTrashEntity(
+    @PrimaryKey val uniqueKey: String,
+    val mediaId: Long,
+    val uriString: String,
+    val title: String,
+    val sizeBytes: Long,
+    val dateTakenMillis: Long,
+    val categoryName: String,
+    val width: Int,
+    val height: Int,
+    val blurScore: Float,
+    val hash: String,
+    val isVideo: Boolean,
+    val burstGroupId: String?,
+    val isBestInBurst: Boolean,
+    val trashedAtMillis: Long
+)
+
+@Entity(tableName = "media_analysis_cache")
+data class MediaAnalysisCacheEntity(
+    @PrimaryKey val mediaId: Long,
+    val dateModifiedMillis: Long,
+    val blurScore: Float,
+    val perceptualHash: String,
+    val mlCategoryName: String?,
+    val updatedAtMillis: Long
+)
+
+

@@ -23,8 +23,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Gesture
@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -52,9 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.ui.theme.CyanPrimary
-import com.example.ui.theme.EmeraldKeep
-import com.example.ui.theme.RoseTrash
+import com.example.R
 
 @Composable
 fun SwipeGestureGuideOverlay(
@@ -79,7 +78,7 @@ fun SwipeGestureGuideOverlay(
                 border = androidx.compose.foundation.BorderStroke(
                     1.dp,
                     Brush.verticalGradient(
-                        colors = listOf(CyanPrimary, MaterialTheme.colorScheme.outline)
+                        colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.outline)
                     )
                 ),
                 modifier = Modifier
@@ -95,8 +94,8 @@ fun SwipeGestureGuideOverlay(
                     // Header Badge
                     Surface(
                         shape = CircleShape,
-                        color = CyanPrimary.copy(alpha = 0.15f),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, CyanPrimary)
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -105,17 +104,17 @@ fun SwipeGestureGuideOverlay(
                             Icon(
                                 imageVector = Icons.Default.Gesture,
                                 contentDescription = null,
-                                tint = CyanPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "SWIPE CLEANUP GUIDE",
+                                text = stringResource(R.string.swipe_guide_badge),
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.sp
                                 ),
-                                color = CyanPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -123,7 +122,7 @@ fun SwipeGestureGuideOverlay(
                     Spacer(modifier = Modifier.height(20.dp))
 
                     Text(
-                        text = "How to Review & Clean",
+                        text = stringResource(R.string.swipe_guide_title),
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
@@ -132,7 +131,7 @@ fun SwipeGestureGuideOverlay(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Reviewing photos is effortless. Watch the gesture animation below:",
+                        text = stringResource(R.string.swipe_guide_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -149,8 +148,8 @@ fun SwipeGestureGuideOverlay(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = CyanPrimary,
-                            contentColor = Color.Black
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
                         ),
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
@@ -159,7 +158,7 @@ fun SwipeGestureGuideOverlay(
                             .testTag("dismiss_gesture_guide_button")
                     ) {
                         Text(
-                            text = "GOT IT, START SWIPING! 🚀",
+                            text = stringResource(R.string.swipe_guide_cta),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black)
                         )
                     }
@@ -187,6 +186,10 @@ private fun GestureAnimationStage() {
     // Calculate rotation angle matching swipe offset
     val rotationAngle = (swipeOffsetDp / 110f) * 12f
 
+    val trashColor = MaterialTheme.colorScheme.error
+    val keepColor = MaterialTheme.colorScheme.secondary
+    val neutralColor = MaterialTheme.colorScheme.primary
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -202,10 +205,10 @@ private fun GestureAnimationStage() {
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .clip(RoundedCornerShape(12.dp))
-                .background(RoseTrash.copy(alpha = if (swipeOffsetDp < -20f) 0.25f else 0.08f))
+                .background(trashColor.copy(alpha = if (swipeOffsetDp < -20f) 0.25f else 0.08f))
                 .border(
                     1.dp,
-                    RoseTrash.copy(alpha = if (swipeOffsetDp < -20f) 0.8f else 0.2f),
+                    trashColor.copy(alpha = if (swipeOffsetDp < -20f) 0.8f else 0.2f),
                     RoundedCornerShape(12.dp)
                 )
                 .padding(horizontal = 10.dp, vertical = 8.dp)
@@ -213,23 +216,23 @@ private fun GestureAnimationStage() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Discard",
-                    tint = RoseTrash,
+                    contentDescription = stringResource(R.string.swipe_guide_discard),
+                    tint = trashColor,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = null,
-                        tint = RoseTrash,
+                        tint = trashColor,
                         modifier = Modifier.size(12.dp)
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                     Text(
-                        text = "DISCARD",
+                        text = stringResource(R.string.swipe_guide_discard),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black),
-                        color = RoseTrash
+                        color = trashColor
                     )
                 }
             }
@@ -240,10 +243,10 @@ private fun GestureAnimationStage() {
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .clip(RoundedCornerShape(12.dp))
-                .background(EmeraldKeep.copy(alpha = if (swipeOffsetDp > 20f) 0.25f else 0.08f))
+                .background(keepColor.copy(alpha = if (swipeOffsetDp > 20f) 0.25f else 0.08f))
                 .border(
                     1.dp,
-                    EmeraldKeep.copy(alpha = if (swipeOffsetDp > 20f) 0.8f else 0.2f),
+                    keepColor.copy(alpha = if (swipeOffsetDp > 20f) 0.8f else 0.2f),
                     RoundedCornerShape(12.dp)
                 )
                 .padding(horizontal = 10.dp, vertical = 8.dp)
@@ -251,26 +254,37 @@ private fun GestureAnimationStage() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
                     imageVector = Icons.Default.CheckCircle,
-                    contentDescription = "Keep",
-                    tint = EmeraldKeep,
+                    contentDescription = stringResource(R.string.swipe_guide_keep),
+                    tint = keepColor,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "KEEP",
+                        text = stringResource(R.string.swipe_guide_keep),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black),
-                        color = EmeraldKeep
+                        color = keepColor
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                     Icon(
-                        imageVector = Icons.Default.ArrowForward,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
-                        tint = EmeraldKeep,
+                        tint = keepColor,
                         modifier = Modifier.size(12.dp)
                     )
                 }
             }
+        }
+
+        val activeAccent = when {
+            swipeOffsetDp < -30f -> trashColor
+            swipeOffsetDp > 30f -> keepColor
+            else -> neutralColor
+        }
+        val activeOnAccent = when {
+            swipeOffsetDp < -30f -> MaterialTheme.colorScheme.onError
+            swipeOffsetDp > 30f -> MaterialTheme.colorScheme.onSecondary
+            else -> MaterialTheme.colorScheme.onPrimary
         }
 
         // Animated Card in center
@@ -283,24 +297,12 @@ private fun GestureAnimationStage() {
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            when {
-                                swipeOffsetDp < -30f -> RoseTrash.copy(alpha = 0.8f)
-                                swipeOffsetDp > 30f -> EmeraldKeep.copy(alpha = 0.8f)
-                                else -> CyanPrimary.copy(alpha = 0.6f)
-                            },
-                            MaterialTheme.colorScheme.surface
+                            activeAccent.copy(alpha = 0.85f),
+                            activeAccent.copy(alpha = 0.55f)
                         )
                     )
                 )
-                .border(
-                    2.dp,
-                    when {
-                        swipeOffsetDp < -30f -> RoseTrash
-                        swipeOffsetDp > 30f -> EmeraldKeep
-                        else -> CyanPrimary
-                    },
-                    RoundedCornerShape(16.dp)
-                )
+                .border(2.dp, activeAccent, RoundedCornerShape(16.dp))
                 .padding(8.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -308,18 +310,19 @@ private fun GestureAnimationStage() {
                 Icon(
                     imageVector = Icons.Default.Swipe,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = activeOnAccent,
                     modifier = Modifier.size(36.dp)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = when {
-                        swipeOffsetDp < -30f -> "TRASH"
-                        swipeOffsetDp > 30f -> "KEEP"
-                        else -> "SWIPE ME"
+                        swipeOffsetDp < -30f -> stringResource(R.string.swipe_guide_trash_short)
+                        swipeOffsetDp > 30f -> stringResource(R.string.swipe_guide_keep)
+                        else -> stringResource(R.string.swipe_guide_swipe_me)
                     },
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Black),
-                    color = Color.White
+                    color = activeOnAccent,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -330,14 +333,14 @@ private fun GestureAnimationStage() {
                 .offset { IntOffset((swipeOffsetDp + 15).dp.roundToPx(), 45.dp.roundToPx()) }
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.9f))
+                .background(MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.92f))
                 .padding(6.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Default.TouchApp,
                 contentDescription = null,
-                tint = Color.Black,
+                tint = MaterialTheme.colorScheme.inverseOnSurface,
                 modifier = Modifier.size(24.dp)
             )
         }

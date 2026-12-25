@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Depolamayı Temizle</string>
+    <string name="duplicate_photos">Kopya Fotoğraflar</string>
+    <string name="screenshots">Ekran Görüntüleri</string>
+    <string name="blurry_photos">Bulanık Fotoğraflar</string>
+    <string name="large_files">Büyük Dosyalar</string>
+    <string name="similar_photos">Benzer Fotoğraflar</string>
+    <string name="documents">Belgeler</string>
+    <string name="swipe_cleaner">Kaydırarak Temizle</string>
+    <string name="settings">Ayarlar</string>
+    <string name="free_up_space">Yer Aç</string>
+    <string name="storage_used">Kullanılan Depolama</string>
+    <string name="permission_required">İzin Gerekli</string>
+    <string name="grant_permission">Erişime İzin Ver</string>
+
+    <string name="monthly_cleanup_report">Aylık Rapor</string>
+    <string name="cleanup_streak">Temizlik Serisi</string>
+    <string name="auto_purge">Çöpü Otomatik Temizle</string>
+    <string name="auto_purge_desc">Çöpteki öğeleri 30 gün sonra temizle</string>
+    <string name="total_space_freed">Açılan Alan</string>
+    <string name="share_report">Raporu Paylaş</string>
+    <string name="close">Kapat</string>
+    <string name="view">Gör</string>
+    <string name="sort_by">Sırala</string>
+    <string name="highest_clutter">En Çok Karmaşa</string>
+    <string name="largest_first">Önce En Büyük</string>
+    <string name="newest_first">Önce En Yeni</string>
+    <string name="oldest_first">Önce En Eski</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Gizlilik ve Güvenlik</string>
+    <string name="privacy_info_subtitle" formatted="false">%100 Cihaz İçi Tarama</string>
+    <string name="privacy_on_device_title">Buluta Yükleme Yok</string>
+    <string name="privacy_on_device_desc">Tüm tarama ve temizlik telefonunuzda çalışır. Fotoğraflar cihazınızdan çıkmaz.</string>
+    <string name="privacy_files_scanned_title">Yalnızca Yerel Dosyalar</string>
+    <string name="privacy_files_scanned_desc">SnapSweep yalnızca gereksiz öğeleri bulmak için yerel fotoğraf ve videoları denetler.</string>
+    <string name="privacy_permissions_title">Fotoğraf İzni</string>
+    <string name="privacy_permissions_desc">Medya erişimi yalnızca önizleme göstermek ve telefonunuzdaki fazlalıkları bulmak için kullanılır.</string>
+    <string name="privacy_guarantee_title">Takip Yok</string>
+    <string name="privacy_guarantee_desc">Fotoğraflarınız asla toplanmaz, uzaktan analiz edilmez veya paylaşılmaz.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Pil Tasarrufu</string>
+    <string name="power_saving_desc" formatted="false">%20 pil altında arka plan taramalarını duraklat</string>
+    <string name="power_saving_status_active" formatted="false">Duraklatıldı (pil %20 altında)</string>
+    <string name="power_saving_status_normal">Etkin (pil normal)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Hızlıca Yer Açın</string>
+    <string name="onboarding_sub_1">Bulanık çekimleri, eski ekran görüntülerini, kopyaları ve büyük videoları saniyeler içinde bulun.</string>
+    <string name="onboarding_badge_1">HIZLI FOTOĞRAF TEMİZLEYİCİ</string>
+
+    <string name="onboarding_title_2" formatted="false">%100 Gizli ve Çevrimdışı</string>
+    <string name="onboarding_sub_2">Fotoğraflarınız telefonunuzda kalır. Her şey sıfır yüklemeyle yerel çalışır.</string>
+    <string name="onboarding_badge_2">BULUT YÜKLEMESİ YOK</string>
+
+    <string name="onboarding_title_3">Temizlemek İçin Kaydırın</string>
+    <string name="onboarding_sub_3">Çöpe atmak için sola, saklamak için sağa kaydırın. Silmeden önce çöpü inceleyin.</string>
+    <string name="onboarding_badge_3">KOLAY KAYDIRMA İNCELEMESİ</string>
+
+    <string name="onboarding_title_4">Fotoğraf Erişimine İzin Ver</string>
+    <string name="onboarding_sub_4">SnapSweep\'in fotoğraflarınızı çevrimdışı tarayabilmesi için galeri erişimine izin verin.</string>
+    <string name="onboarding_badge_4">DEPOLAMA İZNİ</string>
+
+    <string name="skip">Atla</string>
+    <string name="back">Geri</string>
+    <string name="get_started">Başla</string>
+    <string name="next">İleri</string>
+    <string name="access_approved">Erişim Verildi</string>
+    <string name="grant_storage_access">Fotoğraf Erişimine İzin Ver</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Eski Ekran Görüntüleri</string>
+    <string name="category_old_screenshots_desc">Daha eski ekran yakalamaları</string>
+    <string name="category_blurry_photos_title">Bulanık Fotoğraflar</string>
+    <string name="category_blurry_photos_desc">Net olmayan veya odak dışı kareler</string>
+    <string name="category_similar_bursts_title">Benzer ve Seri Çekimler</string>
+    <string name="category_similar_bursts_desc">Kopyalar ve seri çekimler</string>
+    <string name="category_receipts_docs_title">Fişler ve Belgeler</string>
+    <string name="category_receipts_docs_desc">Faturalar, notlar ve kâğıtlar</string>
+    <string name="category_travel_title">Seyahat ve Geziler</string>
+    <string name="category_travel_desc">Geziler ve manzaralar</string>
+    <string name="category_food_title">Yemek ve İçecek</string>
+    <string name="category_food_desc">Öğünler ve içecekler</string>
+    <string name="category_pets_title">Evcil Hayvanlar</string>
+    <string name="category_pets_desc">Köpekler, kediler ve evcil dostlar</string>
+    <string name="category_heavy_media_title">Büyük Medya</string>
+    <string name="category_heavy_media_desc">Büyük fotoğraf ve videolar</string>
+    <string name="category_on_this_day_title">Bugün Geçmişte</string>
+    <string name="category_on_this_day_desc">Geçmiş yıllardan anılar</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">TOPLU SİLME</string>
+    <string name="local_gallery">YEREL GALERİ</string>
+    <string name="select_multiple">Seç</string>
+    <string name="group_by">Grupla:</string>
+    <string name="photos_selected">%1$d seçildi</string>
+    <string name="to_free">%1$s açılacak</string>
+    <string name="delete_selected">Seçilenleri Sil</string>
+    <string name="delete_selected_title">Seçilen Fotoğraflar Silinsin mi?</string>
+    <string name="delete_selected_confirm">%1$d fotoğraf kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="delete_button">Sil</string>
+    <string name="cancel">İptal</string>
+
+    <string name="all_clean">HEPSİ TEMİZ!</string>
+    <string name="all_reviewed">Buradaki her şey incelendi.</string>
+    <string name="scan_library_again">Tekrar Tara</string>
+    <string name="media_properties">Fotoğraf Ayrıntıları</string>
+    <string name="filename">Ad</string>
+    <string name="path">Klasör</string>
+    <string name="date_taken">Tarih</string>
+    <string name="resolution">Boyut (px)</string>
+    <string name="file_size">Dosya Boyutu</string>
+    <string name="category">Kategori</string>
+    <string name="blur_metric">Netlik</string>
+    <string name="unknown">Bilinmiyor</string>
+    <string name="undo_last_swipe">Kaydırmayı Geri Al</string>
+    <string name="keep">SAKLAYIN</string>
+    <string name="trash">ÇÖP</string>
+    <string name="item_moved_to_trash">Çöpe taşındı • Geri almak için dokunun</string>
+    <string name="item_of_count">%1$d / %2$d</string>
+    <string name="sort_label">SIRALA:</string>
+    <string name="items_pending">%1$d kaldı</string>
+    <string name="swipe_clean_btn">KAYDIR TEMİZLE</string>
+    <string name="clean_status">Temiz!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Tümünü Seç</string>
+    <string name="deselect_all">Temizle</string>
+    <string name="select_filtered">Filtreleneni Seç</string>
+    <string name="select_low_quality">Düşük Çözünürlük Seç</string>
+    <string name="filter_by">Filtrele:</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_low_quality">Düşük Çöz.</string>
+    <string name="filter_screenshots">Ekran Görüntüsü</string>
+    <string name="filter_large_files">Büyük</string>
+    <string name="filter_duplicates">Kopyalar</string>
+    <string name="no_photos_match_filter">Bu filtreyle eşleşen fotoğraf yok.</string>
+    <string name="low_quality_badge">Düşük Çöz.</string>
+    <string name="screenshot_badge">Ekran Görüntüsü</string>
+    <string name="group_date_taken">Tarih</string>
+    <string name="group_app_origin">Kaynak</string>
+    <string name="group_all">Tümü</string>
+    <string name="loading_photos_gallery">Fotoğraflar yükleniyor…</string>
+    <string name="no_photos_gallery_title">Fotoğraf bulunamadı</string>
+    <string name="no_photos_gallery_desc">Fotoğraf erişimine izin verildiğinden emin olun.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Depolama Dağılımı</string>
+    <string name="storage_distribution_subtitle">Kategoriye göre fazlalıklar</string>
+    <string name="storage_chart_screenshots">Ekran Görüntüsü</string>
+    <string name="storage_chart_duplicates">Kopyalar</string>
+    <string name="storage_chart_blurry">Bulanık</string>
+    <string name="storage_chart_heavy">Büyük Medya</string>
+    <string name="storage_chart_other">Diğer</string>
+    <string name="storage_chart_total">Toplam Fazlalık</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Ekran Görüntüsü</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Haftalık Tarama</string>
+    <string name="weekly_scan_desc">Fazlalıkları bulmak için arka planda haftalık tarar.</string>
+    <string name="weekly_scan_notification_title">Haftalık SnapSweep Temizliği</string>
+    <string name="weekly_scan_notification_body">%1$d gereksiz öğe bulundu (%2$d ekran görüntüsü, %3$d bulanık). Temizlemek için dokunun.</string>
+    <string name="auto_scheduled_status">Haftalık Tarama: Her 7 günde bir</string>
+    <string name="run_weekly_scan_now">Şimdi Tara</string>
+    <string name="weekly_scan_completed">Haftalık tarama tamamlandı.</string>
+    <string name="scan_summary_title">Tarama Özeti</string>
+    <string name="smart_cleanup_queues">TEMİZLİK KATEGORİLERİ</string>
+    <string name="offline_ai_badge">Cihazda</string>
+    <string name="local_gallery_preview">GALERİ</string>
+    <string name="content_resolver_badge">Telefon fotoğrafları</string>
+    <string name="one_tap_bulk_clean">HIZLI TEMİZLİK</string>
+    <string name="pending_trash_queue">ÇÖP KUYRUĞU</string>
+    <string name="items_to_free_count">%1$d öğe • %2$s</string>
+    <string name="purge_button">TEMİZLE</string>
+    <string name="bulk_delete_prompt">%1$d Gereksiz Öğeyi Temizle</string>
+    <string name="screenshots_and_blurry_detected">Eski ekran görüntüleri ve bulanık fotoğraflar</string>
+    <string name="clean_now_btn">ŞİMDİ TEMİZLE</string>
+    <string name="total_clutter">Bulunan Fazlalık</string>
+    <string name="found_deletable_files">İncelenmeye hazır %1$d öğe</string>
+    <string name="burst_keep_best_hint">En iyi kare korundu • Saklamak için fotoğrafa dokunun</string>
+    <string name="burst_groups_count">%1$d grup</string>
+    <string name="burst_group_label">Seri #%1$d (%2$d fotoğraf)</string>
+    <string name="burst_reclaim_label">%1$s kazan</string>
+    <string name="best_shot_badge">EN İYİ</string>
+    <string name="delete_badge">SİL</string>
+    <string name="sharpest_hint">En Net</string>
+    <string name="delete_duplicates_cta">%1$d KOPYAYI SİL (%2$s)</string>
+    <string name="scan_clean_empty">Öğe bulunamadı. Galeriniz temiz.</string>
+    <string name="weekly_threshold_label">Fazlalık şuna ulaşınca uyar:</string>
+    <string name="weekly_threshold_value">%1$d+ öğe</string>
+    <string name="notifications_disabled_hint">Haftalık uyarılar için bildirimleri açın.</string>
+    <string name="enable_notifications_btn">AÇ</string>
+    <string name="notifications_enabled_badge">Uyarılar Açık</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Çöp</string>
+    <string name="tab_kept_photos">Saklanan</string>
+    <string name="tab_cleanup_history">Geçmiş</string>
+    <string name="trash_sheet_title">Çöp Kuyruğu</string>
+    <string name="trash_sheet_subtitle">%1$d öğe • %2$s</string>
+    <string name="trash_confirm_banner">%1$s yer açmak için öğeleri kalıcı olarak silin.</string>
+    <string name="trash_empty_message">Çöp kuyruğu boş.</string>
+    <string name="restore_action">Geri Yükle</string>
+    <string name="confirm_delete_all_btn">TÜMÜNÜ SİL (%1$s)</string>
+    <string name="kept_photos_title">Saklanan Fotoğraflar</string>
+    <string name="kept_photos_subtitle">Saklanan %1$d öğe taramalardan gizlenir</string>
+    <string name="kept_empty_message">Henüz saklanan fotoğraf yok. Saklamak için sağa kaydırın.</string>
+    <string name="kept_photo_label">Saklanan Fotoğraf</string>
+    <string name="kept_video_label">Saklanan Video</string>
+    <string name="kept_on_date">%1$s tarihinde saklandı</string>
+    <string name="unkeep_action">İncelemeye döndür</string>
+    <string name="restore_all_kept_btn">Tüm Saklananları Geri Yükle</string>
+    <string name="cleanup_history_title">Geçmiş</string>
+    <string name="cleanup_history_subtitle">Son %1$d temizlik</string>
+    <string name="history_empty_message">Henüz temizlik geçmişi yok.</string>
+    <string name="history_summary_banner">%1$d öğe temizlendi • %2$s açıldı</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Tema</string>
+    <string name="theme_dark_title">Koyu</string>
+    <string name="theme_dark_subtitle">Gözü yormayan koyu renkler</string>
+    <string name="theme_light_title">Açık</string>
+    <string name="theme_light_subtitle">Parlak, yüksek kontrastlı görünüm</string>
+    <string name="theme_system_title">Sistem Varsayılanı</string>
+    <string name="theme_system_subtitle">Cihaz temasını izler</string>
+    <string name="settings_trash_rules">Çöp Kuralları</string>
+    <string name="settings_recurring_scans">Haftalık Arka Plan Taraması</string>
+    <string name="weekly_scan_dynamic_desc">Haftalık kontrol eder ve %1$d+ öğede sizi uyarır.</string>
+    <string name="scan_hashes_btn">ŞİMDİ TARA</string>
+    <string name="test_weekly_btn">HAFTALIK KONTROL</string>
+    <string name="settings_guide_feedback">Yardım ve Geri Bildirim</string>
+    <string name="guide_btn">Kılavuz</string>
+    <string name="reset_btn">Sıfırla</string>
+    <string name="rate_app_btn">Uygulamayı Oyla</string>
+    <string name="privacy_seal_title" formatted="false">%100 Cihaz İçi Tarama</string>
+    <string name="privacy_seal_desc">Fotoğraflar cihazınızda kalır. Ayrıntılar için dokunun.</string>
+    <string name="info_btn">BİLGİ</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Hızlı Temizlik?</string>
+    <string name="bulk_clean_dialog_desc">Eski ekran görüntülerini ve bulanık fotoğrafları Çöpe ekle.</string>
+    <string name="items_count_label">%1$d öğe</string>
+    <string name="total_space_reclaimable">Açılacak Alan</string>
+    <string name="bulk_clean_cta">ÇÖPE EKLE (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">%1$s İlerlemesi</string>
+    <string name="monthly_progress_subtitle">Depolama tasarruf özetiniz</string>
+    <string name="photos_purged_label">Temizlenen Öğeler</string>
+    <string name="streak_days_value">%1$d Gün</string>
+    <string name="active_streak_label">Seri</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">SnapSweep\'i Paylaş</string>
+    <string name="share_app_subtitle">Arkadaşlarının telefonda yer açmasına yardım et</string>
+    <string name="share_button">Paylaş</string>
+    <string name="share_app_message">SnapSweep ile telefonumda yer açtım! Google Play\'den indir: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">SnapSweep\'i şununla paylaş</string>
+    <string name="rate_dialog_title">SnapSweep\'i beğendiniz mi?</string>
+    <string name="rate_dialog_subtitle">Deneyiminizi oylamak için bir yıldıza dokunun.</string>
+    <string name="rate_star_desc">%1$d Yıldız</string>
+    <string name="rate_on_play_store_btn">Google Play\'de Oyla</string>
+    <string name="submit_rating_btn">Oyu Gönder</string>
+    <string name="maybe_later_btn">Belki Sonra</string>
+    <string name="rate_thank_you_title">Teşekkürler!</string>
+    <string name="rate_thank_you_desc">%1$d yıldızlı oyunuz için teşekkürler!</string>
+    <string name="done_btn">Bitti</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">Çöp</string>
+    <string name="keep_action">Sakla</string>
+    <string name="zoom_reset">Yakınlaştırmayı Sıfırla</string>
+    <string name="zoom_level_label">Yakınlaştırma: %1$d%%</string>
+    <string name="video_playback_error">Bu video oynatılamıyor.</string>
+    <string name="exact_dup_group_label">Tam Kopya #%1$d (%2$d dosya)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Fotoğraf Tarama Uyarıları</string>
+    <string name="media_scan_channel_desc">Arka plan fotoğraf taramaları için uyarılar</string>
+    <string name="media_scan_notif_title">SnapSweep Taraması</string>
+    <string name="media_scan_notif_found">%1$d kopya ve %2$d ekran görüntüsü bulundu</string>
+    <string name="media_scan_notif_clean">Tarama tamamlandı. Fazlalık bulunamadı.</string>
+    <string name="power_saving_notif_title">SnapSweep Pil Tasarrufu</string>
+    <string name="power_saving_notif_body" formatted="false">Pil %20 altında olduğu için tarama duraklatıldı</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Taramayı Yenile</string>
+    <string name="on_this_day_badge">BUGÜN GEÇMİŞTE</string>
+    <string name="on_this_day_desc">Geçmiş yıllarda bugünden %1$d fotoğraf.</string>
+    <string name="review_memories_cta">%1$d ANIYI İNCELE</string>
+    <string name="streak_days_short">%1$d Günlük Seri</string>
+    <string name="streak_keep_going">Her gün temizlemeye devam!</string>
+    <string name="streak_start_today">Başlamak için bugün temizle</string>
+    <string name="monthly_report_short">Aylık Rapor</string>
+    <string name="monthly_report_short_desc">Tasarruf ve istatistik</string>
+    <string name="detailed_scan_results_title">Tarama Sonuçları</string>
+    <string name="scan_results_summary_counts">%1$d Ekran Görüntüsü • %2$d Kopya</string>
+    <string name="analyze_btn">GÖR</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">Bu Ay Açılan</string>
+    <string name="all_time_summary_label">Toplam: %1$s açıldı • %2$d öğe</string>
+    <string name="rank_label">Seviye: %1$s</string>
+    <string name="rank_storage_master">Depolama Ustası</string>
+    <string name="rank_storage_hero">Depolama Kahramanı</string>
+    <string name="rank_space_cadet">Alan Kaşifi</string>
+    <string name="rank_storage_starter">Başlangıç</string>
+    <string name="share_report_subject">%1$s SnapSweep Raporum</string>
+    <string name="share_report_body">SnapSweep Raporum (%1$s)\nBu ay: %2$s açıldı (%3$d öğe)\nToplam: %4$s açıldı (%5$d öğe)\nSeri: %6$d gün\nSeviye: %7$s</string>
+    <string name="share_report_chooser">Raporu Paylaş</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Bugün</string>
+    <string name="gallery_group_yesterday">Dün</string>
+    <string name="gallery_group_this_week">Bu Hafta</string>
+    <string name="gallery_group_this_month">Bu Ay</string>
+    <string name="gallery_group_older">Daha Eski</string>
+    <string name="gallery_group_screenshots">Ekran Görüntüleri</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Kamera</string>
+    <string name="gallery_group_downloads">Diğer Klasörler</string>
+    <string name="gallery_group_photos">Fotoğraflar</string>
+    <string name="gallery_filter_empty_hint">Yukarıdan başka bir filtre deneyin.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">ERİŞİM VERİLDİ</string>
+    <string name="perm_card_partial_badge">SEÇİLİ FOTOĞRAFLAR</string>
+    <string name="perm_card_required_badge">İZİN GEREKLİ</string>
+    <string name="perm_card_granted_title">Fotoğraf ve video taramaya hazır</string>
+    <string name="perm_card_partial_title">Seçili fotoğraflar taranıyor</string>
+    <string name="perm_card_required_title">Fotoğraf ve Video Erişimi Ver</string>
+    <string name="perm_card_offline_badge" formatted="false">%100 ÇEVRİMDIŞI</string>
+    <string name="perm_card_granted_desc">Tam yerel fotoğraf erişimi etkin. Her şey telefonunuzda taranır.</string>
+    <string name="perm_card_partial_desc">Seçili fotoğraflarınız taranıyor. Daha fazla eklemek için Fotoğrafları Yönet\'e dokunun.</string>
+    <string name="perm_card_required_desc">Kopyaları, bulanık kareleri ve eski ekran görüntülerini bulmak için fotoğraf erişimi verin. Her şey çevrimdışı çalışır.</string>
+    <string name="perm_badge_images">Görseller</string>
+    <string name="perm_badge_videos">Videolar</string>
+    <string name="perm_partial_tag">Seçili</string>
+    <string name="perm_manage_photos_btn">FOTOĞRAFLARI YÖNET</string>
+    <string name="perm_grant_access_btn">ERİŞİM VER</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Fotoğraf incelemeye döndürüldü</string>
+    <string name="msg_all_kept_restored">Saklanan tüm fotoğraflar incelemeye döndürüldü</string>
+    <string name="msg_bg_scan_initiated">Tarama başlatıldı…</string>
+    <string name="msg_bg_scan_tagged_summary">%1$d kopya ve %2$d ekran görüntüsü bulundu.</string>
+    <string name="msg_bg_scan_complete">Tarama tamamlandı. %1$d öğe incelemeye hazır.</string>
+    <string name="msg_bg_scan_failed">Tarama tamamlanamadı.</string>
+    <string name="msg_bg_scan_running">Fotoğraflar ve ekran görüntüleri taranıyor…</string>
+    <string name="msg_added_to_trash_queue">%1$d öğe Çöpe taşındı.</string>
+    <string name="msg_cleaned_items_simple">%1$d öğe temizlendi</string>
+    <string name="msg_cleaned_items_with_size">%1$d öğe temizlendi • %2$s açıldı</string>
+    <string name="msg_no_items_deleted">Hiçbir öğe silinmedi. Tekrar deneyin.</string>
+    <string name="msg_thank_you_rating">SnapSweep\'i oyladığınız için teşekkürler!</string>
+    <string name="msg_weekly_enqueued">Haftalık kontrol başlatıldı.</string>
+    <string name="msg_weekly_notified">%1$d gereksiz öğe bulundu. Uyarı gönderildi.</string>
+    <string name="msg_weekly_perm_disabled">%1$d öğe bulundu, ancak uyarılar kapalı.</string>
+    <string name="msg_weekly_below_threshold">%1$d öğe bulundu (%2$d uyarı sınırının altında).</string>
+    <string name="msg_weekly_complete">Haftalık kontrol tamamlandı: %1$d öğe bulundu.</string>
+    <string name="msg_expired_trash_confirm">%1$d çöp öğesi 30 günden eski. Silmek için Çöpü açın.</string>
+    <string name="msg_auto_purged_expired">30 günden eski %1$d çöp öğesi temizlendi.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Tarama Kuralları</string>
+    <string name="scan_rule_screenshot_age">Ekran görüntüsü yaşı</string>
+    <string name="scan_rule_age_all">Tümü</string>
+    <string name="scan_rule_age_days">%1$dg+</string>
+    <string name="scan_rule_heavy_media">Büyük dosya boyutu</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">Bulanıklık hassasiyeti</string>
+    <string name="scan_rule_blur_strict">Sıkı</string>
+    <string name="scan_rule_blur_balanced">Dengeli</string>
+    <string name="scan_rule_blur_lenient">Esnek</string>
+    <string name="scan_rule_rescan_hint">Ayarlar kapanınca otomatik yeniden tarar.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Seçili Fotoğraflar Hazır</string>
+    <string name="cd_cleaner">Temizleyici</string>
+    <string name="cd_privacy">Gizlilik</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">HIZLI KILAVUZ</string>
+    <string name="swipe_guide_title">Nasıl Temizlenir</string>
+    <string name="swipe_guide_desc">Çöpe atmak için sola veya saklamak için sağa kaydırın.</string>
+    <string name="swipe_guide_cta">KAYDIRMAYA BAŞLA</string>
+    <string name="swipe_guide_discard">AT</string>
+    <string name="swipe_guide_keep">SAKLA</string>
+    <string name="swipe_guide_trash_short">ÇÖP</string>
+    <string name="swipe_guide_swipe_me">BENİ KAYDIR</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">KAZANILAN ALAN</string>
+    <string name="header_goal_gb">%.0f GB Hedef</string>
+    <string name="header_goal_mb">%.0f MB Hedef</string>
+    <string name="header_reclamation_progress">Hedef (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d Temizlendi • %2$s</string>
+    <string name="header_scanning_mediastore">Fotoğraflarınız taranıyor…</string>
+    <string name="header_analyzing_metadata">Kopyalar ve fazlalıklar denetleniyor</string>
+    <string name="header_privacy_strip" formatted="false">%100 Çevrimdışı • Gizli • Reklamsız</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">HEPSİ TEMİZ!</string>
+    <string name="card_all_clean_desc">Buradaki her şey incelendi.</string>
+    <string name="card_scan_again_btn">Tekrar Tara</string>
+    <string name="card_undo_last_swipe">Kaydırmayı Geri Al</string>
+    <string name="cd_undo">Geri Al</string>
+    <string name="cd_swipe_trash">Çöpe Kaydır</string>
+    <string name="cd_swipe_keep">Saklamak İçin Kaydır</string>
+    <string name="cd_zoom">Yakınlaştır</string>
+    <string name="cd_show_info">Ayrıntılar</string>
+    <string name="card_date_today">Bugün</string>
+    <string name="card_date_yesterday">Dün</string>
+    <string name="card_date_this_week">Bu Hafta</string>
+    <string name="card_date_this_month">Bu Ay</string>
+    <string name="card_date_older">Daha Eski</string>
+    <string name="card_origin_screenshot">Ekran Görüntüsü</string>
+    <string name="card_origin_whatsapp">WhatsApp / Sosyal</string>
+    <string name="card_origin_camera">Kamera</string>
+    <string name="card_origin_video">Video</string>
+    <string name="card_origin_gallery">Galeri</string>
+    <string name="card_blur_metric">Netlik: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d dosya</string>
+    <string name="scan_results_selected_ratio">%2$d öğeden %1$d seçildi</string>
+    <string name="scan_results_tap_preview_hint">Önizlemek için fotoğrafa • Dahil etmek için onaya dokunun</string>
+    <string name="scan_results_delete_all_cta">TÜM %1$s ÖĞEYİ SİL (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">%1$d SEÇİLİYİ SİL (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d puan</string>
+    <string name="cd_include_in_delete">Silmek için seçildi</string>
+    <string name="cd_exclude_from_delete">Silmeden hariç tutuldu</string>
+    <string name="cd_toggle_filters">Filtreleri aç/kapat</string>
+    <string name="bulk_clean_cd">Hızlı Temizlik</string>
+    <string name="scan_results_summary_all_counts">%1$d Ekran Görüntüsü • %2$d Kopya • %3$d Diğer</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Tam kopya (%1$s…)</string>
+    <string name="worker_reason_screenshot">Ekran boyutunda görsel (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Her Şey Temiz</string>
+    <string name="storage_chart_zero_clutter">Bulunan Fazlalık</string>
+    <string name="storage_chart_no_clutter_desc">Fazlalık bulunamadı. Galeriniz temiz görünüyor.</string>
+    <string name="cleanup_complete_title">TEMİZLİK TAMAMLANDI</string>
+    <string name="cleanup_complete_stats_summary">%1$d öğe temizlendi • %2$s açıldı</string>
+    <string name="cleanup_complete_desc">Depolamanız daha temiz ve hafif.</string>
+    <string name="cleanup_complete_cta">BİTTİ</string>
+    <string name="card_video_tap_play">VİDEO • OYNATMAK İÇİN DOKUN</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Fotoğraf</string>
+    <string name="default_video_name">Video</string>
+    <string name="default_photo_numbered">Fotoğraf %1$d</string>
+</resources>

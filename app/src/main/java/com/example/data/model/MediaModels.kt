@@ -89,8 +89,19 @@ data class MediaItem(
     val hash: String = "",
     val isVideo: Boolean = false,
     val isPendingTrash: Boolean = false,
-    val isKept: Boolean = false
+    val isKept: Boolean = false,
+    val burstGroupId: String? = null,
+    val isBestInBurst: Boolean = false,
+    val trashedAtMillis: Long = 0L
 ) {
+    /** Collision-free string key across MediaStore images and videos. */
+    val uniqueKey: String
+        get() = if (isVideo) "v:$id" else "i:$id"
+
+    /** Collision-free Long key for Room tables storing mediaId as Long (videos negative). */
+    val roomMediaId: Long
+        get() = if (isVideo) -id else id
+
     val formattedSize: String
         get() {
             val mb = sizeBytes / (1024f * 1024f)
@@ -103,6 +114,16 @@ data class MediaItem(
                 String.format("%.0f KB", kb)
             }
         }
+}
+
+data class BurstGroup(
+    val groupId: String,
+    val bestItem: MediaItem,
+    val duplicates: List<MediaItem>,
+    val allItems: List<MediaItem>
+) {
+    val reclaimableBytes: Long
+        get() = duplicates.sumOf { it.sizeBytes }
 }
 
 data class CategorySummary(
@@ -137,4 +158,76 @@ data class StorageStats(
                 String.format("%.1f MB", mb)
             }
         }
+}
+
+data class MonthlyCleanupStats(
+    val bytesFreed: Long = 0L,
+    val itemsCleaned: Int = 0
+) {
+    val formattedFreedStorage: String
+        get() {
+            val gb = bytesFreed / (1024f * 1024f * 1024f)
+            return if (gb >= 1.0f) {
+                String.format("%.2f GB", gb)
+            } else {
+                val mb = bytesFreed / (1024f * 1024f)
+                String.format("%.1f MB", mb)
+            }
+        }
+}
+
+internal fun startOfCurrentMonthMillis(nowMillis: Long = System.currentTimeMillis()): Long {
+    val cal = java.util.Calendar.getInstance().apply {
+        timeInMillis = nowMillis
+        set(java.util.Calendar.DAY_OF_MONTH, 1)
+        set(java.util.Calendar.HOUR_OF_DAY, 0)
+        set(java.util.Calendar.MINUTE, 0)
+        set(java.util.Calendar.SECOND, 0)
+        set(java.util.Calendar.MILLISECOND, 0)
+    }
+    return cal.timeInMillis
+}
+
+data class KeptMediaDisplayItem(
+    val roomMediaId: Long,
+    val uri: Uri,
+    val isVideo: Boolean,
+    val keptAtMillis: Long
+)
+
+enum class BlurSensitivity(val scoreThreshold: Float) {
+    STRICT(55f),
+    BALANCED(40f),
+    LENIENT(25f)
+}
+
+data class ScanThresholds(
+    val screenshotMinAgeDays: Int = DEFAULT_SCREENSHOT_MIN_AGE_DAYS,
+    val heavyMediaMinMb: Int = DEFAULT_HEAVY_MEDIA_MIN_MB,
+    val blurSensitivity: BlurSensitivity = BlurSensitivity.BALANCED
+) {
+    companion object {
+        const val DEFAULT_SCREENSHOT_MIN_AGE_DAYS = 30
+        const val DEFAULT_HEAVY_MEDIA_MIN_MB = 50
+        val SCREENSHOT_AGE_OPTIONS = listOf(0, 7, 30)
+        val HEAVY_MEDIA_MB_OPTIONS = listOf(25, 50, 100)
+    }
+}
+
+data class CleanedMediaSummary(
+    val roomMediaId: Long,
+    val sizeBytes: Long,
+    val categoryName: String
+)
+
+internal fun formatStorageBytes(bytes: Long): String {
+    val mb = bytes / (1024f * 1024f)
+    return if (mb >= 1024f) {
+        String.format("%.2f GB", mb / 1024f)
+    } else if (mb >= 1f || bytes == 0L) {
+        String.format("%.1f MB", mb)
+    } else {
+        val kb = bytes / 1024f
+        String.format("%.0f KB", kb)
+    }
 }

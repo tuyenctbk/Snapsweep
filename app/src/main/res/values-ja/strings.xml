@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">容量を整理</string>
+    <string name="duplicate_photos">重複写真</string>
+    <string name="screenshots">スクショ</string>
+    <string name="blurry_photos">ピンボケ写真</string>
+    <string name="large_files">大容量ファイル</string>
+    <string name="similar_photos">似た写真</string>
+    <string name="documents">ドキュメント</string>
+    <string name="swipe_cleaner">スワイプ整理</string>
+    <string name="settings">設定</string>
+    <string name="free_up_space">空き容量を増やす</string>
+    <string name="storage_used">使用容量</string>
+    <string name="permission_required">権限が必要です</string>
+    <string name="grant_permission">許可する</string>
+
+    <string name="monthly_cleanup_report">月間レポート</string>
+    <string name="cleanup_streak">連続記録</string>
+    <string name="auto_purge">ゴミ箱を自動削除</string>
+    <string name="auto_purge_desc">30日後にゴミ箱を自動で空にする</string>
+    <string name="total_space_freed">節約した容量</string>
+    <string name="share_report">レポートを共有</string>
+    <string name="close">閉じる</string>
+    <string name="view">表示</string>
+    <string name="sort_by">並び替え</string>
+    <string name="highest_clutter">不要度順</string>
+    <string name="largest_first">サイズ順</string>
+    <string name="newest_first">新しい順</string>
+    <string name="oldest_first">古い順</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">プライバシー</string>
+    <string name="privacy_info_subtitle">100% 端末内でスキャン</string>
+    <string name="privacy_on_device_title">クラウド送信なし</string>
+    <string name="privacy_on_device_desc">スキャンと整理はすべて端末内で実行。写真が外部に送られることはありません。</string>
+    <string name="privacy_files_scanned_title">端末内ファイルのみ</string>
+    <string name="privacy_files_scanned_desc">整理のためだけに端末内の写真と動画を確認します。</string>
+    <string name="privacy_permissions_title">写真へのアクセス</string>
+    <string name="privacy_permissions_desc">権限はプレビュー表示と不要写真の検出のみに使われます。</string>
+    <string name="privacy_guarantee_title">追跡なし</string>
+    <string name="privacy_guarantee_desc">写真データの収集や第三者共有は一切ありません。</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">省電力モード</string>
+    <string name="power_saving_desc">電池残量20%未満でバックグラウンド処理を停止</string>
+    <string name="power_saving_status_active">一時停止中（電池20%未満）</string>
+    <string name="power_saving_status_normal">有効（電池残量正常）</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">容量をすぐ節約</string>
+    <string name="onboarding_sub_1">ピンボケ写真、古いスクショ、重複画像、大容量動画を数秒で検出。</string>
+    <string name="onboarding_badge_1">高速写真クリーナー</string>
+
+    <string name="onboarding_title_2">100% オフライン保護</string>
+    <string name="onboarding_sub_2">写真は端末から出ません。すべてオフラインで安全に処理されます。</string>
+    <string name="onboarding_badge_2">クラウド送信ゼロ</string>
+
+    <string name="onboarding_title_3">スワイプで簡単整理</string>
+    <string name="onboarding_sub_3">左でゴミ箱、右で保護。削除前にゴミ箱で最終確認できます。</string>
+    <string name="onboarding_badge_3">かんたんスワイプ</string>
+
+    <string name="onboarding_title_4">写真アクセスを許可</string>
+    <string name="onboarding_sub_4">オフラインで写真をスキャンするためアクセスを許可してください。</string>
+    <string name="onboarding_badge_4">写真アクセス権限</string>
+
+    <string name="skip">スキップ</string>
+    <string name="back">戻る</string>
+    <string name="get_started">はじめる</string>
+    <string name="next">次へ</string>
+    <string name="access_approved">許可済み</string>
+    <string name="grant_storage_access">アクセスを許可</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">古いスクショ</string>
+    <string name="category_old_screenshots_desc">昔のスクリーンショット</string>
+    <string name="category_blurry_photos_title">ピンボケ写真</string>
+    <string name="category_blurry_photos_desc">ブレやピントずれの写真</string>
+    <string name="category_similar_bursts_title">類似・連写</string>
+    <string name="category_similar_bursts_desc">重複写真と連写ショット</string>
+    <string name="category_receipts_docs_title">書類・レシート</string>
+    <string name="category_receipts_docs_desc">メモ、領収書、文書</string>
+    <string name="category_travel_title">旅行・風景</string>
+    <string name="category_travel_desc">旅行や風景の写真</string>
+    <string name="category_food_title">料理・グルメ</string>
+    <string name="category_food_desc">食事やドリンクの写真</string>
+    <string name="category_pets_title">ペット</string>
+    <string name="category_pets_desc">犬、猫などのペット</string>
+    <string name="category_heavy_media_title">大容量メディア</string>
+    <string name="category_heavy_media_desc">大きな写真や動画</string>
+    <string name="category_on_this_day_title">過去の今日</string>
+    <string name="category_on_this_day_desc">過去の同じ日の思い出</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">一括削除</string>
+    <string name="local_gallery">端末ギャラリー</string>
+    <string name="select_multiple">選択</string>
+    <string name="group_by">グループ:</string>
+    <string name="photos_selected">%1$d 枚選択</string>
+    <string name="to_free">%1$s 節約</string>
+    <string name="delete_selected">選択を削除</string>
+    <string name="delete_selected_title">写真を削除しますか？</string>
+    <string name="delete_selected_confirm">%1$d 枚の写真を完全に削除しますか？元に戻せません。</string>
+    <string name="delete_button">削除</string>
+    <string name="cancel">キャンセル</string>
+
+    <string name="all_clean">整理完了！</string>
+    <string name="all_reviewed">この項目はすべて確認済みです。</string>
+    <string name="scan_library_again">再スキャン</string>
+    <string name="media_properties">写真の詳細</string>
+    <string name="filename">ファイル名</string>
+    <string name="path">フォルダ</string>
+    <string name="date_taken">日時</string>
+    <string name="resolution">サイズ (px)</string>
+    <string name="file_size">容量</string>
+    <string name="category">カテゴリ</string>
+    <string name="blur_metric">鮮明度</string>
+    <string name="unknown">不明</string>
+    <string name="undo_last_swipe">元に戻す</string>
+    <string name="keep">残す</string>
+    <string name="trash">ゴミ箱</string>
+    <string name="item_moved_to_trash">ゴミ箱へ移動 • タップで取消</string>
+    <string name="item_of_count">%1$d / %2$d</string>
+    <string name="sort_label">並び:</string>
+    <string name="items_pending">残り %1$d 件</string>
+    <string name="swipe_clean_btn">整理する</string>
+    <string name="clean_status">完了！</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">すべて選択</string>
+    <string name="deselect_all">解除</string>
+    <string name="select_filtered">絞込を選択</string>
+    <string name="select_low_quality">低画質を選択</string>
+    <string name="filter_by">絞り込み:</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_low_quality">低画質</string>
+    <string name="filter_screenshots">スクショ</string>
+    <string name="filter_large_files">大容量</string>
+    <string name="filter_duplicates">重複</string>
+    <string name="no_photos_match_filter">該当する写真がありません。</string>
+    <string name="low_quality_badge">低解像度</string>
+    <string name="screenshot_badge">スクショ</string>
+    <string name="group_date_taken">日付</string>
+    <string name="group_app_origin">フォルダ</string>
+    <string name="group_all">すべて</string>
+    <string name="loading_photos_gallery">写真を読み込み中…</string>
+    <string name="no_photos_gallery_title">写真がありません</string>
+    <string name="no_photos_gallery_desc">写真へのアクセス権限を確認してください。</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">容量の内訳</string>
+    <string name="storage_distribution_subtitle">カテゴリ別の不要ファイル</string>
+    <string name="storage_chart_screenshots">スクショ</string>
+    <string name="storage_chart_duplicates">重複</string>
+    <string name="storage_chart_blurry">ピンボケ</string>
+    <string name="storage_chart_heavy">大容量</string>
+    <string name="storage_chart_other">その他</string>
+    <string name="storage_chart_total">不要データ計</string>
+    <string name="storage_chart_screenshots_share">スクショ %1$.1f%%</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">毎週スキャン</string>
+    <string name="weekly_scan_desc">毎週バックグラウンドで不要写真を検出します。</string>
+    <string name="weekly_scan_notification_title">SnapSweep 週次整理</string>
+    <string name="weekly_scan_notification_body">%1$d 件の不要ファイル（スクショ %2$d、ピンボケ %3$d）が見つかりました。</string>
+    <string name="auto_scheduled_status">毎週スキャン：7日ごと</string>
+    <string name="run_weekly_scan_now">今すぐスキャン</string>
+    <string name="weekly_scan_completed">週次スキャンが完了しました。</string>
+    <string name="scan_summary_title">スキャン概要</string>
+    <string name="smart_cleanup_queues">整理カテゴリ</string>
+    <string name="offline_ai_badge">端末内</string>
+    <string name="local_gallery_preview">ギャラリー</string>
+    <string name="content_resolver_badge">端末の写真</string>
+    <string name="one_tap_bulk_clean">クイック整理</string>
+    <string name="pending_trash_queue">ゴミ箱</string>
+    <string name="items_to_free_count">%1$d 件 • %2$s</string>
+    <string name="purge_button">空にする</string>
+    <string name="bulk_delete_prompt">%1$d 件を整理</string>
+    <string name="screenshots_and_blurry_detected">古いスクショとピンボケ写真</string>
+    <string name="clean_now_btn">今すぐ整理</string>
+    <string name="total_clutter">検出された不要品</string>
+    <string name="found_deletable_files">%1$d 件を確認できます</string>
+    <string name="burst_keep_best_hint">ベスト写真を自動選択 • タップで保護</string>
+    <string name="burst_groups_count">%1$d グループ</string>
+    <string name="burst_group_label">連写 #%1$d（%2$d 枚）</string>
+    <string name="burst_reclaim_label">%1$s 節約</string>
+    <string name="best_shot_badge">ベスト</string>
+    <string name="delete_badge">削除</string>
+    <string name="sharpest_hint">最も鮮明</string>
+    <string name="delete_duplicates_cta">%1$d 件の重複を削除 (%2$s)</string>
+    <string name="scan_clean_empty">不要な写真はありません。</string>
+    <string name="weekly_threshold_label">通知する件数:</string>
+    <string name="weekly_threshold_value">%1$d 件以上</string>
+    <string name="notifications_disabled_hint">週次アラートを受け取るには通知をオンにしてください。</string>
+    <string name="enable_notifications_btn">オンにする</string>
+    <string name="notifications_enabled_badge">通知オン</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">ゴミ箱</string>
+    <string name="tab_kept_photos">保護済み</string>
+    <string name="tab_cleanup_history">履歴</string>
+    <string name="trash_sheet_title">ゴミ箱</string>
+    <string name="trash_sheet_subtitle">%1$d 件 • %2$s</string>
+    <string name="trash_confirm_banner">完全に削除して %1$s を空にします。</string>
+    <string name="trash_empty_message">ゴミ箱は空です。</string>
+    <string name="restore_action">戻す</string>
+    <string name="confirm_delete_all_btn">すべて削除 (%1$s)</string>
+    <string name="kept_photos_title">保護した写真</string>
+    <string name="kept_photos_subtitle">%1$d 件をスキャン対象外に保護</string>
+    <string name="kept_empty_message">保護した写真はありません。右スワイプで保護します。</string>
+    <string name="kept_photo_label">保護済み写真</string>
+    <string name="kept_video_label">保護済み動画</string>
+    <string name="kept_on_date">%1$s に保護</string>
+    <string name="unkeep_action">確認リストへ戻す</string>
+    <string name="restore_all_kept_btn">すべて戻す</string>
+    <string name="cleanup_history_title">履歴</string>
+    <string name="cleanup_history_subtitle">最近の整理 %1$d 件</string>
+    <string name="history_empty_message">まだ履歴がありません。</string>
+    <string name="history_summary_banner">%1$d 件整理 • %2$s 解放</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">テーマ</string>
+    <string name="theme_dark_title">ダーク</string>
+    <string name="theme_dark_subtitle">目に優しい暗色</string>
+    <string name="theme_light_title">ライト</string>
+    <string name="theme_light_subtitle">明るく見やすい配色</string>
+    <string name="theme_system_title">システム設定</string>
+    <string name="theme_system_subtitle">端末の設定に合わせる</string>
+    <string name="settings_trash_rules">ゴミ箱ルール</string>
+    <string name="settings_recurring_scans">毎週スキャン</string>
+    <string name="weekly_scan_dynamic_desc">毎週チェックし、%1$d 件以上で通知します。</string>
+    <string name="scan_hashes_btn">今すぐスキャン</string>
+    <string name="test_weekly_btn">週次チェック</string>
+    <string name="settings_guide_feedback">ガイド・評価</string>
+    <string name="guide_btn">ガイド</string>
+    <string name="reset_btn">リセット</string>
+    <string name="rate_app_btn">評価する</string>
+    <string name="privacy_seal_title">100% 端末内スキャン</string>
+    <string name="privacy_seal_desc">写真は外部送信されません。詳細を表示。</string>
+    <string name="info_btn">詳細</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">クイック整理しますか？</string>
+    <string name="bulk_clean_dialog_desc">古いスクショとピンボケ写真をゴミ箱へ移動します。</string>
+    <string name="items_count_label">%1$d 件</string>
+    <string name="total_space_reclaimable">空き予定</string>
+    <string name="bulk_clean_cta">ゴミ箱へ (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">%1$s の記録</string>
+    <string name="monthly_progress_subtitle">節約容量のまとめ</string>
+    <string name="photos_purged_label">整理数</string>
+    <string name="streak_days_value">%1$d 日</string>
+    <string name="active_streak_label">連続記録</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">SnapSweepを共有</string>
+    <string name="share_app_subtitle">友達のスマホ容量もスッキリ</string>
+    <string name="share_button">共有</string>
+    <string name="share_app_message">SnapSweepでスマホの空き容量を増やしました！Google Playでチェック: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">SnapSweepを共有</string>
+    <string name="rate_dialog_title">SnapSweepはいかがですか？</string>
+    <string name="rate_dialog_subtitle">星をタップして評価してください。</string>
+    <string name="rate_star_desc">%1$d つ星</string>
+    <string name="rate_on_play_store_btn">Google Playで評価</string>
+    <string name="submit_rating_btn">送信</string>
+    <string name="maybe_later_btn">あとで</string>
+    <string name="rate_thank_you_title">ありがとうございます！</string>
+    <string name="rate_thank_you_desc">%1$d つ星の評価ありがとうございます！</string>
+    <string name="done_btn">完了</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">ゴミ箱</string>
+    <string name="keep_action">残す</string>
+    <string name="zoom_reset">倍率リセット</string>
+    <string name="zoom_level_label">拡大: %1$d%%</string>
+    <string name="video_playback_error">この動画を再生できません。</string>
+    <string name="exact_dup_group_label">完全一致 #%1$d（%2$d 件）</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">スキャン通知</string>
+    <string name="media_scan_channel_desc">バックグラウンドスキャンの通知</string>
+    <string name="media_scan_notif_title">SnapSweep スキャン</string>
+    <string name="media_scan_notif_found">重複 %1$d 件、スクショ %2$d 件を検出</string>
+    <string name="media_scan_notif_clean">スキャン完了。不要ファイルなし。</string>
+    <string name="power_saving_notif_title">SnapSweep 省電力</string>
+    <string name="power_saving_notif_body">電池20%未満のため一時停止しました</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">再スキャン</string>
+    <string name="on_this_day_badge">過去の今日</string>
+    <string name="on_this_day_desc">過去の今日に撮影した %1$d 枚の写真。</string>
+    <string name="review_memories_cta">%1$d 枚の思い出を見る</string>
+    <string name="streak_days_short">%1$d 日連続</string>
+    <string name="streak_keep_going">毎日続けましょう！</string>
+    <string name="streak_start_today">今日整理してスタート</string>
+    <string name="monthly_report_short">月間レポート</string>
+    <string name="monthly_report_short_desc">節約量と統計</string>
+    <string name="detailed_scan_results_title">スキャン結果</string>
+    <string name="scan_results_summary_counts">スクショ %1$d • 重複 %2$d</string>
+    <string name="analyze_btn">表示</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">今月の節約</string>
+    <string name="all_time_summary_label">累計: %1$s 解放 • %2$d 件</string>
+    <string name="rank_label">ランク: %1$s</string>
+    <string name="rank_storage_master">マスター</string>
+    <string name="rank_storage_hero">ヒーロー</string>
+    <string name="rank_space_cadet">エクスプローラー</string>
+    <string name="rank_storage_starter">ビギナー</string>
+    <string name="share_report_subject">私の SnapSweep レポート (%1$s)</string>
+    <string name="share_report_body">SnapSweep レポート (%1$s)\n今月: %2$s (%3$d 件)\n累計: %4$s (%5$d 件)\n連続: %6$d 日\nランク: %7$s</string>
+    <string name="share_report_chooser">レポートを共有</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">今日</string>
+    <string name="gallery_group_yesterday">昨日</string>
+    <string name="gallery_group_this_week">今週</string>
+    <string name="gallery_group_this_month">今月</string>
+    <string name="gallery_group_older">以前</string>
+    <string name="gallery_group_screenshots">スクショ</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">カメラ</string>
+    <string name="gallery_group_downloads">その他</string>
+    <string name="gallery_group_photos">写真</string>
+    <string name="gallery_filter_empty_hint">上のフィルターを切り替えてみてください。</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">アクセス許可済み</string>
+    <string name="perm_card_partial_badge">選択した写真</string>
+    <string name="perm_card_required_badge">権限が必要です</string>
+    <string name="perm_card_granted_title">スキャンの準備完了</string>
+    <string name="perm_card_partial_title">選択した写真をスキャン</string>
+    <string name="perm_card_required_title">写真・動画へのアクセス</string>
+    <string name="perm_card_offline_badge">100% オフライン</string>
+    <string name="perm_card_granted_desc">すべての写真にアクセス可能。端末内で安全に解析します。</string>
+    <string name="perm_card_partial_desc">選んだ写真のみスキャンします。「写真を管理」から追加できます。</string>
+    <string name="perm_card_required_desc">重複・ピンボケ・古いスクショを見つけるためアクセスを許可してください。</string>
+    <string name="perm_badge_images">写真</string>
+    <string name="perm_badge_videos">動画</string>
+    <string name="perm_partial_tag">選択済み</string>
+    <string name="perm_manage_photos_btn">写真を管理</string>
+    <string name="perm_grant_access_btn">許可する</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">確認リストに戻しました</string>
+    <string name="msg_all_kept_restored">保護写真をすべて戻しました</string>
+    <string name="msg_bg_scan_initiated">スキャン開始…</string>
+    <string name="msg_bg_scan_tagged_summary">重複 %1$d 件・スクショ %2$d 件を検出。</string>
+    <string name="msg_bg_scan_complete">完了。%1$d 件を確認できます。</string>
+    <string name="msg_bg_scan_failed">スキャンを完了できませんでした。</string>
+    <string name="msg_bg_scan_running">写真とスクショをスキャン中…</string>
+    <string name="msg_added_to_trash_queue">%1$d 件をゴミ箱に移動しました。</string>
+    <string name="msg_cleaned_items_simple">%1$d 件整理しました</string>
+    <string name="msg_cleaned_items_with_size">%1$d 件整理 • %2$s 解放</string>
+    <string name="msg_no_items_deleted">削除されませんでした。もう一度お試しください。</string>
+    <string name="msg_thank_you_rating">評価ありがとうございます！</string>
+    <string name="msg_weekly_enqueued">週次チェックを開始しました。</string>
+    <string name="msg_weekly_notified">不要ファイル %1$d 件を検出し通知しました。</string>
+    <string name="msg_weekly_perm_disabled">%1$d 件見つかりましたが通知がオフです。</string>
+    <string name="msg_weekly_below_threshold">%1$d 件（通知しきい値 %2$d 未満）。</string>
+    <string name="msg_weekly_complete">週次チェック完了：%1$d 件検出。</string>
+    <string name="msg_expired_trash_confirm">30日以上前の項目が %1$d 件あります。ゴミ箱で確認してください。</string>
+    <string name="msg_auto_purged_expired">30日超のゴミ箱 %1$d 件を削除しました。</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">スキャン条件</string>
+    <string name="scan_rule_screenshot_age">スクショ経過日数</string>
+    <string name="scan_rule_age_all">すべて</string>
+    <string name="scan_rule_age_days">%1$d日+</string>
+    <string name="scan_rule_heavy_media">大容量の基準</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">ピンボケ検出感度</string>
+    <string name="scan_rule_blur_strict">高</string>
+    <string name="scan_rule_blur_balanced">中</string>
+    <string name="scan_rule_blur_lenient">低</string>
+    <string name="scan_rule_rescan_hint">設定を閉じると自動で再スキャンします。</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">選択完了</string>
+    <string name="cd_cleaner">クリーナー</string>
+    <string name="cd_privacy">プライバシー</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">クイックガイド</string>
+    <string name="swipe_guide_title">整理のしかた</string>
+    <string name="swipe_guide_desc">左にスワイプで削除、右にスワイプで残します。</string>
+    <string name="swipe_guide_cta">はじめる</string>
+    <string name="swipe_guide_discard">削除</string>
+    <string name="swipe_guide_keep">残す</string>
+    <string name="swipe_guide_trash_short">ゴミ箱</string>
+    <string name="swipe_guide_swipe_me">スワイプ</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">節約容量</string>
+    <string name="header_goal_gb">目標 %.0f GB</string>
+    <string name="header_goal_mb">目標 %.0f MB</string>
+    <string name="header_reclamation_progress">目標 (%1$d%%)</string>
+    <string name="header_items_cleaned_target">%1$d 件整理 • %2$s</string>
+    <string name="header_scanning_mediastore">写真をスキャン中…</string>
+    <string name="header_analyzing_metadata">重複と不要ファイルを検索中</string>
+    <string name="header_privacy_strip">100% オフライン • 非送信 • 広告なし</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">整理完了！</string>
+    <string name="card_all_clean_desc">ここはすべて確認しました。</string>
+    <string name="card_scan_again_btn">再スキャン</string>
+    <string name="card_undo_last_swipe">元に戻す</string>
+    <string name="cd_undo">元に戻す</string>
+    <string name="cd_swipe_trash">ゴミ箱へスワイプ</string>
+    <string name="cd_swipe_keep">残すスワイプ</string>
+    <string name="cd_zoom">拡大</string>
+    <string name="cd_show_info">詳細</string>
+    <string name="card_date_today">今日</string>
+    <string name="card_date_yesterday">昨日</string>
+    <string name="card_date_this_week">今週</string>
+    <string name="card_date_this_month">今月</string>
+    <string name="card_date_older">以前</string>
+    <string name="card_origin_screenshot">スクショ</string>
+    <string name="card_origin_whatsapp">WhatsApp / SNS</string>
+    <string name="card_origin_camera">カメラ</string>
+    <string name="card_origin_video">動画</string>
+    <string name="card_origin_gallery">ギャラリー</string>
+    <string name="card_blur_metric">鮮明度: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d 件</string>
+    <string name="scan_results_selected_ratio">%1$d / %2$d 選択</string>
+    <string name="scan_results_tap_preview_hint">タップで拡大 • チェックで削除対象を選択</string>
+    <string name="scan_results_delete_all_cta">%1$s をすべて削除 (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">%1$d 件を削除 (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d pt</string>
+    <string name="cd_include_in_delete">削除対象に含める</string>
+    <string name="cd_exclude_from_delete">対象外</string>
+    <string name="cd_toggle_filters">フィルター切替</string>
+    <string name="bulk_clean_cd">クイック整理</string>
+    <string name="scan_results_summary_all_counts">スクショ %1$d • 重複 %2$d • 他 %3$d</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">完全一致の重複 (%1$s…)</string>
+    <string name="worker_reason_screenshot">画面比率 (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">すっきり</string>
+    <string name="storage_chart_zero_clutter">不要データ</string>
+    <string name="storage_chart_no_clutter_desc">不要ファイルは見つかりませんでした。</string>
+    <string name="cleanup_complete_title">整理が完了しました</string>
+    <string name="cleanup_complete_stats_summary">%1$d 件整理 • %2$s 解放</string>
+    <string name="cleanup_complete_desc">ストレージが軽くきれいになりました。</string>
+    <string name="cleanup_complete_cta">完了</string>
+    <string name="card_video_tap_play">動画 • タップで再生</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">写真</string>
+    <string name="default_video_name">動画</string>
+    <string name="default_photo_numbered">写真 %1$d</string>
+</resources>

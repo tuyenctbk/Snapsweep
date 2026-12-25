@@ -52,4 +52,51 @@ interface CleanupDao {
 
     @Query("DELETE FROM tagged_media")
     suspend fun clearTaggedMedia()
+
+    @Query("SELECT * FROM pending_trash ORDER BY trashedAtMillis DESC")
+    fun getPendingTrashFlow(): Flow<List<PendingTrashEntity>>
+
+    @Query("SELECT * FROM pending_trash ORDER BY trashedAtMillis DESC")
+    suspend fun getPendingTrash(): List<PendingTrashEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPendingTrash(items: List<PendingTrashEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPendingTrashItem(item: PendingTrashEntity)
+
+    @Query("DELETE FROM pending_trash WHERE uniqueKey = :uniqueKey")
+    suspend fun deletePendingTrashByKey(uniqueKey: String)
+
+    @Query("DELETE FROM pending_trash WHERE uniqueKey IN (:keys)")
+    suspend fun deletePendingTrashByKeys(keys: List<String>)
+
+    @Query("DELETE FROM pending_trash")
+    suspend fun clearPendingTrash()
+
+    @Query("SELECT * FROM kept_media ORDER BY keptAtMillis DESC")
+    fun getAllKeptMediaFlow(): Flow<List<KeptMediaEntity>>
+
+    @Query("SELECT * FROM cleanup_records ORDER BY cleanedAtMillis DESC LIMIT 200")
+    fun getRecentCleanupRecordsFlow(): Flow<List<CleanupRecordEntity>>
+
+    @Query("SELECT COALESCE(SUM(sizeBytes), 0) AS bytesFreed, COUNT(*) AS itemsCleaned FROM cleanup_records WHERE cleanedAtMillis >= :sinceMillis")
+    fun getCleanupStatsSinceFlow(sinceMillis: Long): Flow<MonthlyTotalsRow>
+
+    @Query("SELECT * FROM media_analysis_cache")
+    suspend fun getAllAnalysisCache(): List<MediaAnalysisCacheEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAnalysisCache(entries: List<MediaAnalysisCacheEntity>)
+
+    @Query("DELETE FROM media_analysis_cache")
+    suspend fun clearAnalysisCache()
 }
+
+data class MonthlyTotalsRow(
+    val bytesFreed: Long,
+    val itemsCleaned: Int
+)
+
+
+

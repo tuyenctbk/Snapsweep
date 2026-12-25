@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">Очистить память</string>
+    <string name="duplicate_photos">Дубликаты фото</string>
+    <string name="screenshots">Скриншоты</string>
+    <string name="blurry_photos">Размытые фото</string>
+    <string name="large_files">Крупные файлы</string>
+    <string name="similar_photos">Похожие фото</string>
+    <string name="documents">Документы</string>
+    <string name="swipe_cleaner">Очистка свайпом</string>
+    <string name="settings">Настройки</string>
+    <string name="free_up_space">Освободить место</string>
+    <string name="storage_used">Занято памяти</string>
+    <string name="permission_required">Нужно разрешение</string>
+    <string name="grant_permission">Разрешить доступ</string>
+
+    <string name="monthly_cleanup_report">Месячный отчёт</string>
+    <string name="cleanup_streak">Серия очисток</string>
+    <string name="auto_purge">Автоочистка корзины</string>
+    <string name="auto_purge_desc">Очищать корзину через 30 дней</string>
+    <string name="total_space_freed">Освобождено</string>
+    <string name="share_report">Поделиться отчётом</string>
+    <string name="close">Закрыть</string>
+    <string name="view">Открыть</string>
+    <string name="sort_by">Сортировка</string>
+    <string name="highest_clutter">Больше мусора</string>
+    <string name="largest_first">Сначала крупные</string>
+    <string name="newest_first">Сначала новые</string>
+    <string name="oldest_first">Сначала старые</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">Конфиденциальность</string>
+    <string name="privacy_info_subtitle">100% на устройстве</string>
+    <string name="privacy_on_device_title">Без загрузки в облако</string>
+    <string name="privacy_on_device_desc">Поиск и очистка выполняются только на телефоне. Фото не покидают устройство.</string>
+    <string name="privacy_files_scanned_title">Только локальные файлы</string>
+    <string name="privacy_files_scanned_desc">SnapSweep проверяет только местные фото и видео для поиска лишних файлов.</string>
+    <string name="privacy_permissions_title">Доступ к фото</string>
+    <string name="privacy_permissions_desc">Доступ к медиафайлам нужен только для предпросмотра и поиска мусора на телефоне.</string>
+    <string name="privacy_guarantee_title">Без отслеживания</string>
+    <string name="privacy_guarantee_desc">Ваши фото не собираются, не анализируются удалённо и не передаются.</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">Экономия заряда</string>
+    <string name="power_saving_desc">Приостанавливать фоновый поиск при заряде ниже 20%</string>
+    <string name="power_saving_status_active">Приостановлено (заряд ниже 20%)</string>
+    <string name="power_saving_status_normal">Активно (заряд в норме)</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">Быстро освободите место</string>
+    <string name="onboarding_sub_1">Находите размытые кадры, старые скриншоты, дубликаты и большие видео за секунды.</string>
+    <string name="onboarding_badge_1">БЫСТРАЯ ОЧИСТКА ФОТО</string>
+
+    <string name="onboarding_title_2">100% приватно и офлайн</string>
+    <string name="onboarding_sub_2">Ваши фото остаются на телефоне. Всё работает локально без загрузок.</string>
+    <string name="onboarding_badge_2">БЕЗ ОБЛАЧНЫХ ЗАГРУЗОК</string>
+
+    <string name="onboarding_title_3">Свайпайте для очистки</string>
+    <string name="onboarding_sub_3">Влево — в корзину, вправо — оставить. Проверьте корзину перед удалением.</string>
+    <string name="onboarding_badge_3">УДОБНЫЙ ПРОСМОТР СВАЙПОМ</string>
+
+    <string name="onboarding_title_4">Разрешите доступ к фото</string>
+    <string name="onboarding_sub_4">Дайте доступ к галерее, чтобы SnapSweep мог сканировать фото офлайн.</string>
+    <string name="onboarding_badge_4">ДОСТУП К ПАМЯТИ</string>
+
+    <string name="skip">Пропустить</string>
+    <string name="back">Назад</string>
+    <string name="get_started">Начать</string>
+    <string name="next">Далее</string>
+    <string name="access_approved">Доступ разрешён</string>
+    <string name="grant_storage_access">Разрешить доступ к фото</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">Старые скриншоты</string>
+    <string name="category_old_screenshots_desc">Старые снимки экрана</string>
+    <string name="category_blurry_photos_title">Размытые фото</string>
+    <string name="category_blurry_photos_desc">Нечёткие или смазанные кадры</string>
+    <string name="category_similar_bursts_title">Похожие и серии</string>
+    <string name="category_similar_bursts_desc">Дубликаты и серийная съёмка</string>
+    <string name="category_receipts_docs_title">Чеки и документы</string>
+    <string name="category_receipts_docs_desc">Счета, заметки и бумаги</string>
+    <string name="category_travel_title">Путешествия</string>
+    <string name="category_travel_desc">Поездки и пейзажи</string>
+    <string name="category_food_title">Еда и напитки</string>
+    <string name="category_food_desc">Блюда и напитки</string>
+    <string name="category_pets_title">Питомцы</string>
+    <string name="category_pets_desc">Собаки, кошки и животные</string>
+    <string name="category_heavy_media_title">Тяжёлые медиа</string>
+    <string name="category_heavy_media_desc">Крупные фото и видео</string>
+    <string name="category_on_this_day_title">В этот день</string>
+    <string name="category_on_this_day_desc">Воспоминания прошлых лет</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">ПАКЕТНОЕ УДАЛЕНИЕ</string>
+    <string name="local_gallery">МЕСТНАЯ ГАЛЕРЕЯ</string>
+    <string name="select_multiple">Выбрать</string>
+    <string name="group_by">Группа:</string>
+    <string name="photos_selected">Выбрано: %1$d</string>
+    <string name="to_free">Освободит %1$s</string>
+    <string name="delete_selected">Удалить выбранное</string>
+    <string name="delete_selected_title">Удалить выбранные фото?</string>
+    <string name="delete_selected_confirm">Удалить %1$d фото навсегда? Это действие необратимо.</string>
+    <string name="delete_button">Удалить</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="all_clean">ВСЁ ЧИСТО!</string>
+    <string name="all_reviewed">Здесь всё проверено.</string>
+    <string name="scan_library_again">Сканировать снова</string>
+    <string name="media_properties">Свойства фото</string>
+    <string name="filename">Имя</string>
+    <string name="path">Папка</string>
+    <string name="date_taken">Дата</string>
+    <string name="resolution">Размер (px)</string>
+    <string name="file_size">Размер файла</string>
+    <string name="category">Категория</string>
+    <string name="blur_metric">Резкость</string>
+    <string name="unknown">Неизвестно</string>
+    <string name="undo_last_swipe">Отменить свайп</string>
+    <string name="keep">ОСТАВИТЬ</string>
+    <string name="trash">В КОРЗИНУ</string>
+    <string name="item_moved_to_trash">В корзине • Нажмите для отмены</string>
+    <string name="item_of_count">%1$d из %2$d</string>
+    <string name="sort_label">СОРТ.:</string>
+    <string name="items_pending">Осталось %1$d</string>
+    <string name="swipe_clean_btn">ОЧИСТКА СВАЙПОМ</string>
+    <string name="clean_status">Чисто!</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">Выбрать все</string>
+    <string name="deselect_all">Сбросить</string>
+    <string name="select_filtered">Выбрать по фильтру</string>
+    <string name="select_low_quality">Выбрать низкое кач.</string>
+    <string name="filter_by">Фильтр:</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_low_quality">Низкое кач.</string>
+    <string name="filter_screenshots">Скриншоты</string>
+    <string name="filter_large_files">Крупные</string>
+    <string name="filter_duplicates">Дубликаты</string>
+    <string name="no_photos_match_filter">Нет фото по этому фильтру.</string>
+    <string name="low_quality_badge">Низк. разр.</string>
+    <string name="screenshot_badge">Скриншот</string>
+    <string name="group_date_taken">Дата</string>
+    <string name="group_app_origin">Источник</string>
+    <string name="group_all">Все</string>
+    <string name="loading_photos_gallery">Загрузка фото…</string>
+    <string name="no_photos_gallery_title">Фото не найдены</string>
+    <string name="no_photos_gallery_desc">Проверьте, разрешён ли доступ к фото.</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">Структура памяти</string>
+    <string name="storage_distribution_subtitle">Лишние файлы по категориям</string>
+    <string name="storage_chart_screenshots">Скриншоты</string>
+    <string name="storage_chart_duplicates">Дубликаты</string>
+    <string name="storage_chart_blurry">Размытые</string>
+    <string name="storage_chart_heavy">Крупные</string>
+    <string name="storage_chart_other">Прочее</string>
+    <string name="storage_chart_total">Всего мусора</string>
+    <string name="storage_chart_screenshots_share">%1$.1f%% Скриншоты</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">Еженедельный поиск</string>
+    <string name="weekly_scan_desc">Сканирует раз в неделю в фоне для поиска мусора.</string>
+    <string name="weekly_scan_notification_title">Еженедельная очистка SnapSweep</string>
+    <string name="weekly_scan_notification_body">Найдено %1$d лишних файлов (%2$d скриншотов, %3$d размытых). Нажмите для очистки.</string>
+    <string name="auto_scheduled_status">Еженедельный поиск: раз в 7 дней</string>
+    <string name="run_weekly_scan_now">Сканировать</string>
+    <string name="weekly_scan_completed">Еженедельное сканирование завершено.</string>
+    <string name="scan_summary_title">Итоги поиска</string>
+    <string name="smart_cleanup_queues">КАТЕГОРИИ ОЧИСТКИ</string>
+    <string name="offline_ai_badge">На устройстве</string>
+    <string name="local_gallery_preview">ГАЛЕРЕЯ</string>
+    <string name="content_resolver_badge">Фото телефона</string>
+    <string name="one_tap_bulk_clean">БЫСТРАЯ ОЧИСТКА</string>
+    <string name="pending_trash_queue">ОЧЕРЕДЬ КОРЗИНЫ</string>
+    <string name="items_to_free_count">%1$d файлов • %2$s</string>
+    <string name="purge_button">ОЧИСТИТЬ</string>
+    <string name="bulk_delete_prompt">Очистить %1$d лишних файлов</string>
+    <string name="screenshots_and_blurry_detected">Старые скриншоты и размытые фото</string>
+    <string name="clean_now_btn">ОЧИСТИТЬ</string>
+    <string name="total_clutter">Найдено мусора</string>
+    <string name="found_deletable_files">%1$d файлов готово к просмотру</string>
+    <string name="burst_keep_best_hint">Лучший кадр сохранён • Нажмите на фото, чтобы оставить</string>
+    <string name="burst_groups_count">%1$d групп</string>
+    <string name="burst_group_label">Серия #%1$d (%2$d фото)</string>
+    <string name="burst_reclaim_label">Сохранить %1$s</string>
+    <string name="best_shot_badge">ЛУЧШЕЕ</string>
+    <string name="delete_badge">УДАЛИТЬ</string>
+    <string name="sharpest_hint">Самое чёткое</string>
+    <string name="delete_duplicates_cta">УДАЛИТЬ %1$d ДУБЛИКАТОВ (%2$s)</string>
+    <string name="scan_clean_empty">Ничего не найдено. Галерея чиста.</string>
+    <string name="weekly_threshold_label">Уведомлять при достижении:</string>
+    <string name="weekly_threshold_value">%1$d+ файлов</string>
+    <string name="notifications_disabled_hint">Включите уведомления для еженедельных напоминаний.</string>
+    <string name="enable_notifications_btn">ВКЛЮЧИТЬ</string>
+    <string name="notifications_enabled_badge">Уведомления вкл.</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">Корзина</string>
+    <string name="tab_kept_photos">Сохранённые</string>
+    <string name="tab_cleanup_history">История</string>
+    <string name="trash_sheet_title">Очередь корзины</string>
+    <string name="trash_sheet_subtitle">%1$d файлов • %2$s</string>
+    <string name="trash_confirm_banner">Удалите файлы навсегда, чтобы освободить %1$s.</string>
+    <string name="trash_empty_message">Очередь корзины пуста.</string>
+    <string name="restore_action">Восстановить</string>
+    <string name="confirm_delete_all_btn">УДАЛИТЬ ВСЕ (%1$s)</string>
+    <string name="kept_photos_title">Сохранённые фото</string>
+    <string name="kept_photos_subtitle">%1$d сохранённых файлов скрыты от поиска</string>
+    <string name="kept_empty_message">Нет сохранённых фото. Свайпните вправо, чтобы оставить.</string>
+    <string name="kept_photo_label">Сохранённое фото</string>
+    <string name="kept_video_label">Сохранённое видео</string>
+    <string name="kept_on_date">Сохранено %1$s</string>
+    <string name="unkeep_action">Вернуть к проверке</string>
+    <string name="restore_all_kept_btn">Вернуть все сохранённые</string>
+    <string name="cleanup_history_title">История</string>
+    <string name="cleanup_history_subtitle">Недавние очистки: %1$d</string>
+    <string name="history_empty_message">История очисток пока пуста.</string>
+    <string name="history_summary_banner">Очищено %1$d файлов • освобождено %2$s</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">Тема</string>
+    <string name="theme_dark_title">Тёмная</string>
+    <string name="theme_dark_subtitle">Тёмные цвета, комфорт для глаз</string>
+    <string name="theme_light_title">Светлая</string>
+    <string name="theme_light_subtitle">Яркий, контрастный вид</string>
+    <string name="theme_system_title">Системная</string>
+    <string name="theme_system_subtitle">Как на устройстве</string>
+    <string name="settings_trash_rules">Правила корзины</string>
+    <string name="settings_recurring_scans">Еженедельный фоновый поиск</string>
+    <string name="weekly_scan_dynamic_desc">Проверяет раз в неделю и уведомляет при %1$d+ лишних файлах.</string>
+    <string name="scan_hashes_btn">СКАНИРОВАТЬ</string>
+    <string name="test_weekly_btn">ПРОВЕРКА</string>
+    <string name="settings_guide_feedback">Помощь и отзывы</string>
+    <string name="guide_btn">Гид</string>
+    <string name="reset_btn">Сброс</string>
+    <string name="rate_app_btn">Оценить</string>
+    <string name="privacy_seal_title">100% на устройстве</string>
+    <string name="privacy_seal_desc">Фото остаются на устройстве. Нажмите для деталей.</string>
+    <string name="info_btn">ИНФО</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">Быстрая очистка?</string>
+    <string name="bulk_clean_dialog_desc">Добавить старые скриншоты и размытые фото в Корзину.</string>
+    <string name="items_count_label">%1$d файлов</string>
+    <string name="total_space_reclaimable">Будет освобождено</string>
+    <string name="bulk_clean_cta">В КОРЗИНУ (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">Прогресс: %1$s</string>
+    <string name="monthly_progress_subtitle">Сводка экономии памяти</string>
+    <string name="photos_purged_label">Очищено файлов</string>
+    <string name="streak_days_value">%1$d дн.</string>
+    <string name="active_streak_label">Серия</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">Поделиться SnapSweep</string>
+    <string name="share_app_subtitle">Помогите друзьям освободить память</string>
+    <string name="share_button">Поделиться</string>
+    <string name="share_app_message">Я освободил место на телефоне с SnapSweep! Скачать в Google Play: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">Поделиться SnapSweep через</string>
+    <string name="rate_dialog_title">Нравится SnapSweep?</string>
+    <string name="rate_dialog_subtitle">Нажмите на звезду, чтобы оценить приложение.</string>
+    <string name="rate_star_desc">Звёзд: %1$d</string>
+    <string name="rate_on_play_store_btn">Оценить в Google Play</string>
+    <string name="submit_rating_btn">Отправить оценку</string>
+    <string name="maybe_later_btn">Позже</string>
+    <string name="rate_thank_you_title">Спасибо!</string>
+    <string name="rate_thank_you_desc">Спасибо за оценку в %1$d зв.!</string>
+    <string name="done_btn">Готово</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">В корзину</string>
+    <string name="keep_action">Оставить</string>
+    <string name="zoom_reset">Сбросить масштаб</string>
+    <string name="zoom_level_label">Масштаб: %1$d%%</string>
+    <string name="video_playback_error">Не удаётся воспроизвести видео.</string>
+    <string name="exact_dup_group_label">Точная копия #%1$d (%2$d файла)</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">Уведомления сканирования</string>
+    <string name="media_scan_channel_desc">Уведомления о фоновом поиске фото</string>
+    <string name="media_scan_notif_title">Сканирование SnapSweep</string>
+    <string name="media_scan_notif_found">Найдено %1$d дубликатов и %2$d скриншотов</string>
+    <string name="media_scan_notif_clean">Сканирование завершено. Мусора не найдено.</string>
+    <string name="power_saving_notif_title">Экономия заряда SnapSweep</string>
+    <string name="power_saving_notif_body">Поиск приостановлен при заряде ниже 20%</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">Обновить поиск</string>
+    <string name="on_this_day_badge">В ЭТОТ ДЕНЬ</string>
+    <string name="on_this_day_desc">%1$d фото за этот день в прошлые годы.</string>
+    <string name="review_memories_cta">СМОТРЕТЬ (%1$d)</string>
+    <string name="streak_days_short">Серия: %1$d дн.</string>
+    <string name="streak_keep_going">Очищайте каждый день!</string>
+    <string name="streak_start_today">Очистите сегодня для старта</string>
+    <string name="monthly_report_short">Отчёт за месяц</string>
+    <string name="monthly_report_short_desc">Экономия и статистика</string>
+    <string name="detailed_scan_results_title">Итоги сканирования</string>
+    <string name="scan_results_summary_counts">%1$d скриншотов • %2$d дубликатов</string>
+    <string name="analyze_btn">ОТКРЫТЬ</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">За этот месяц</string>
+    <string name="all_time_summary_label">За всё время: %1$s • %2$d файлов</string>
+    <string name="rank_label">Уровень: %1$s</string>
+    <string name="rank_storage_master">Мастер памяти</string>
+    <string name="rank_storage_hero">Герой памяти</string>
+    <string name="rank_space_cadet">Исследователь</string>
+    <string name="rank_storage_starter">Новичок</string>
+    <string name="share_report_subject">Мой отчёт SnapSweep за %1$s</string>
+    <string name="share_report_body">Мой отчёт SnapSweep (%1$s)\nЗа месяц: %2$s освобождено (%3$d файлов)\nВсего: %4$s освобождено (%5$d файлов)\nСерия: %6$d дн.\nУровень: %7$s</string>
+    <string name="share_report_chooser">Поделиться отчётом</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">Сегодня</string>
+    <string name="gallery_group_yesterday">Вчера</string>
+    <string name="gallery_group_this_week">На этой неделе</string>
+    <string name="gallery_group_this_month">В этом месяце</string>
+    <string name="gallery_group_older">Старые</string>
+    <string name="gallery_group_screenshots">Скриншоты</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">Камера</string>
+    <string name="gallery_group_downloads">Другие папки</string>
+    <string name="gallery_group_photos">Фото</string>
+    <string name="gallery_filter_empty_hint">Попробуйте другой фильтр выше.</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">ДОСТУП РАЗРЕШЁН</string>
+    <string name="perm_card_partial_badge">ВЫБРАННЫЕ ФОТО</string>
+    <string name="perm_card_required_badge">НУЖНО РАЗРЕШЕНИЕ</string>
+    <string name="perm_card_granted_title">Готово к сканированию фото и видео</string>
+    <string name="perm_card_partial_title">Сканирование выбранных фото</string>
+    <string name="perm_card_required_title">Разрешите доступ к фото и видео</string>
+    <string name="perm_card_offline_badge">100% ОФЛАЙН</string>
+    <string name="perm_card_granted_desc">Полный доступ к местным фото включён. Всё сканируется на телефоне.</string>
+    <string name="perm_card_partial_desc">Сканируются выбранные фото. Нажмите «Управлять», чтобы добавить ещё.</string>
+    <string name="perm_card_required_desc">Разрешите доступ к фото для поиска дубликатов, размытых кадров и старых скриншотов. Всё работает офлайн.</string>
+    <string name="perm_badge_images">Фото</string>
+    <string name="perm_badge_videos">Видео</string>
+    <string name="perm_partial_tag">Выбранные</string>
+    <string name="perm_manage_photos_btn">УПРАВЛЯТЬ ФОТО</string>
+    <string name="perm_grant_access_btn">РАЗРЕШИТЬ ДОСТУП</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">Фото возвращено на проверку</string>
+    <string name="msg_all_kept_restored">Все сохранённые фото возвращены на проверку</string>
+    <string name="msg_bg_scan_initiated">Сканирование начато…</string>
+    <string name="msg_bg_scan_tagged_summary">Найдено %1$d дубликатов и %2$d скриншотов.</string>
+    <string name="msg_bg_scan_complete">Готово. На проверку: %1$d файлов.</string>
+    <string name="msg_bg_scan_failed">Не удалось завершить поиск.</string>
+    <string name="msg_bg_scan_running">Сканирование фото и скриншотов…</string>
+    <string name="msg_added_to_trash_queue">%1$d файлов перемещено в Корзину.</string>
+    <string name="msg_cleaned_items_simple">Очищено %1$d файлов</string>
+    <string name="msg_cleaned_items_with_size">Очищено %1$d файлов • %2$s свободно</string>
+    <string name="msg_no_items_deleted">Файлы не удалены. Попробуйте снова.</string>
+    <string name="msg_thank_you_rating">Спасибо за оценку SnapSweep!</string>
+    <string name="msg_weekly_enqueued">Еженедельная проверка запущена.</string>
+    <string name="msg_weekly_notified">Найдено %1$d лишних файлов. Уведомление отправлено.</string>
+    <string name="msg_weekly_perm_disabled">Найдено %1$d файлов, но уведомления выключены.</string>
+    <string name="msg_weekly_below_threshold">Найдено %1$d файлов (меньше порога %2$d).</string>
+    <string name="msg_weekly_complete">Проверка завершена: найдено %1$d файлов.</string>
+    <string name="msg_expired_trash_confirm">%1$d файлов в корзине старше 30 дней. Откройте Корзину для удаления.</string>
+    <string name="msg_auto_purged_expired">Удалено %1$d файлов из корзины старше 30 дней.</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">Правила поиска</string>
+    <string name="scan_rule_screenshot_age">Возраст скриншотов</string>
+    <string name="scan_rule_age_all">Все</string>
+    <string name="scan_rule_age_days">%1$dд+</string>
+    <string name="scan_rule_heavy_media">Размер крупных файлов</string>
+    <string name="scan_rule_size_mb">%1$d МБ</string>
+    <string name="scan_rule_blur_sensitivity">Чувствительность размытия</string>
+    <string name="scan_rule_blur_strict">Строгая</string>
+    <string name="scan_rule_blur_balanced">Средняя</string>
+    <string name="scan_rule_blur_lenient">Мягкая</string>
+    <string name="scan_rule_rescan_hint">Пересканирует автоматически при закрытии Настроек.</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">Выбранные фото готовы</string>
+    <string name="cd_cleaner">Очиститель</string>
+    <string name="cd_privacy">Приватность</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">ГИД</string>
+    <string name="swipe_guide_title">Как очищать</string>
+    <string name="swipe_guide_desc">Свайп влево — в корзину, вправо — оставить.</string>
+    <string name="swipe_guide_cta">НАЧАТЬ</string>
+    <string name="swipe_guide_discard">УДАЛИТЬ</string>
+    <string name="swipe_guide_keep">ОСТАВИТЬ</string>
+    <string name="swipe_guide_trash_short">КОРЗИНА</string>
+    <string name="swipe_guide_swipe_me">СВАЙПНИ</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">СЭКОНОМЛЕНО</string>
+    <string name="header_goal_gb">Цель %.0f ГБ</string>
+    <string name="header_goal_mb">Цель %.0f МБ</string>
+    <string name="header_reclamation_progress">Цель (%1$d%%)</string>
+    <string name="header_items_cleaned_target">Очищено: %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">Сканируем ваши фото…</string>
+    <string name="header_analyzing_metadata">Поиск дубликатов и мусора</string>
+    <string name="header_privacy_strip">100% Офлайн • Приватно • Без рекламы</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">ВСЁ ЧИСТО!</string>
+    <string name="card_all_clean_desc">Здесь всё проверено.</string>
+    <string name="card_scan_again_btn">Сканировать снова</string>
+    <string name="card_undo_last_swipe">Отменить свайп</string>
+    <string name="cd_undo">Отменить</string>
+    <string name="cd_swipe_trash">В корзину</string>
+    <string name="cd_swipe_keep">Оставить</string>
+    <string name="cd_zoom">Масштаб</string>
+    <string name="cd_show_info">Детали</string>
+    <string name="card_date_today">Сегодня</string>
+    <string name="card_date_yesterday">Вчера</string>
+    <string name="card_date_this_week">На этой неделе</string>
+    <string name="card_date_this_month">В этом месяце</string>
+    <string name="card_date_older">Старые</string>
+    <string name="card_origin_screenshot">Скриншот</string>
+    <string name="card_origin_whatsapp">WhatsApp / Соцсети</string>
+    <string name="card_origin_camera">Камера</string>
+    <string name="card_origin_video">Видео</string>
+    <string name="card_origin_gallery">Галерея</string>
+    <string name="card_blur_metric">Резкость: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d файлов</string>
+    <string name="scan_results_selected_ratio">Выбрано %1$d из %2$d</string>
+    <string name="scan_results_tap_preview_hint">Нажмите фото для просмотра • Нажмите галочку для выбора</string>
+    <string name="scan_results_delete_all_cta">УДАЛИТЬ ВСЕ %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">УДАЛИТЬ %1$d ВЫБРАННЫХ (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d б.</string>
+    <string name="cd_include_in_delete">Выбрано для удаления</string>
+    <string name="cd_exclude_from_delete">Исключено из удаления</string>
+    <string name="cd_toggle_filters">Показать фильтры</string>
+    <string name="bulk_clean_cd">Быстрая очистка</string>
+    <string name="scan_results_summary_all_counts">%1$d скриншотов • %2$d дубликатов • ещё %3$d</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">Точный дубликат (%1$s…)</string>
+    <string name="worker_reason_screenshot">Снимок экрана (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">Всё чисто</string>
+    <string name="storage_chart_zero_clutter">Найдено мусора</string>
+    <string name="storage_chart_no_clutter_desc">Мусора не найдено. Галерея чистая.</string>
+    <string name="cleanup_complete_title">ОЧИСТКА ЗАВЕРШЕНА</string>
+    <string name="cleanup_complete_stats_summary">Очищено %1$d файлов • %2$s освобождено</string>
+    <string name="cleanup_complete_desc">Память телефона стала чище и свободнее.</string>
+    <string name="cleanup_complete_cta">ГОТОВО</string>
+    <string name="card_video_tap_play">ВИДЕО • НАЖМИТЕ ДЛЯ ПРОСМОТРА</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">Фото</string>
+    <string name="default_video_name">Видео</string>
+    <string name="default_photo_numbered">Фото %1$d</string>
+</resources>

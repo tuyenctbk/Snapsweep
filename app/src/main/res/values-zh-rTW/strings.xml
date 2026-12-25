@@ -1,0 +1,459 @@
+<resources>
+    <string name="app_name">SnapSweep</string>
+    <string name="clean_storage">清理空間</string>
+    <string name="duplicate_photos">重複照片</string>
+    <string name="screenshots">螢幕截圖</string>
+    <string name="blurry_photos">模糊照片</string>
+    <string name="large_files">大型檔案</string>
+    <string name="similar_photos">相似照片</string>
+    <string name="documents">文件票據</string>
+    <string name="swipe_cleaner">滑動清理</string>
+    <string name="settings">設定</string>
+    <string name="free_up_space">釋放空間</string>
+    <string name="storage_used">已用空間</string>
+    <string name="permission_required">需要權限</string>
+    <string name="grant_permission">允許存取</string>
+
+    <string name="monthly_cleanup_report">每月報告</string>
+    <string name="cleanup_streak">連續清理</string>
+    <string name="auto_purge">自動清空垃圾桶</string>
+    <string name="auto_purge_desc">30天後自動清理垃圾桶項目</string>
+    <string name="total_space_freed">已釋放空間</string>
+    <string name="share_report">分享報告</string>
+    <string name="close">關閉</string>
+    <string name="view">檢視</string>
+    <string name="sort_by">排序</string>
+    <string name="highest_clutter">雜項最多</string>
+    <string name="largest_first">最大優先</string>
+    <string name="newest_first">最新優先</string>
+    <string name="oldest_first">最舊優先</string>
+
+    <!-- Privacy Info -->
+    <string name="privacy_info_title">隱私與安全</string>
+    <string name="privacy_info_subtitle">100% 本機掃描</string>
+    <string name="privacy_on_device_title">零雲端上傳</string>
+    <string name="privacy_on_device_desc">所有掃描與清理皆在手機本機執行，照片絕不會離開裝置。</string>
+    <string name="privacy_files_scanned_title">僅限本機檔案</string>
+    <string name="privacy_files_scanned_desc">僅檢查本機照片與影片，專用於協助您整理相簿。</string>
+    <string name="privacy_permissions_title">相簿權限</string>
+    <string name="privacy_permissions_desc">權限僅用於顯示縮圖與找出手機上的多餘檔案。</string>
+    <string name="privacy_guarantee_title">無資料追蹤</string>
+    <string name="privacy_guarantee_desc">您的照片絕不會被收集、上傳或分享給第三方。</string>
+
+    <!-- Power Saving Mode -->
+    <string name="power_saving_title">省電保護</string>
+    <string name="power_saving_desc">電量低於 20% 時暫停背景掃描</string>
+    <string name="power_saving_status_active">已暫停（電量低於 20%）</string>
+    <string name="power_saving_status_normal">運作中（電量正常）</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_title_1">快速釋放空間</string>
+    <string name="onboarding_sub_1">數秒內找出模糊照片、舊截圖、重複連拍和大影片。</string>
+    <string name="onboarding_badge_1">極速相簿清理</string>
+
+    <string name="onboarding_title_2">100% 私密離線</string>
+    <string name="onboarding_sub_2">照片始終留在手機內，所有功能完全離線運作。</string>
+    <string name="onboarding_badge_2">零雲端上傳</string>
+
+    <string name="onboarding_title_3">滑動即可清理</string>
+    <string name="onboarding_sub_3">左滑移入垃圾桶，右滑保留。永久刪除前可再確認。</string>
+    <string name="onboarding_badge_3">輕鬆滑動整理</string>
+
+    <string name="onboarding_title_4">允許存取相簿</string>
+    <string name="onboarding_sub_4">授予相簿權限，讓您能在離線狀態下掃描照片。</string>
+    <string name="onboarding_badge_4">儲存空間權限</string>
+
+    <string name="skip">略過</string>
+    <string name="back">返回</string>
+    <string name="get_started">開始使用</string>
+    <string name="next">下一步</string>
+    <string name="access_approved">已授權</string>
+    <string name="grant_storage_access">允許存取照片</string>
+
+    <!-- Media Categories -->
+    <string name="category_old_screenshots_title">舊螢幕截圖</string>
+    <string name="category_old_screenshots_desc">較早儲存的截圖</string>
+    <string name="category_blurry_photos_title">模糊照片</string>
+    <string name="category_blurry_photos_desc">晃動或失焦的照片</string>
+    <string name="category_similar_bursts_title">相似與連拍</string>
+    <string name="category_similar_bursts_desc">重複與連續拍攝</string>
+    <string name="category_receipts_docs_title">票據與文件</string>
+    <string name="category_receipts_docs_desc">帳單、筆記與紙本資料</string>
+    <string name="category_travel_title">旅遊風景</string>
+    <string name="category_travel_desc">旅行與戶外風景</string>
+    <string name="category_food_title">美食紀錄</string>
+    <string name="category_food_desc">餐點與飲品</string>
+    <string name="category_pets_title">毛孩寵物</string>
+    <string name="category_pets_desc">貓狗與寵物照片</string>
+    <string name="category_heavy_media_title">大型媒體</string>
+    <string name="category_heavy_media_desc">大型照片與影片</string>
+    <string name="category_on_this_day_title">那年今日</string>
+    <string name="category_on_this_day_desc">往年今日的回憶</string>
+
+    <!-- Additional UI Components -->
+    <string name="batch_delete_mode">批次刪除</string>
+    <string name="local_gallery">本機相簿</string>
+    <string name="select_multiple">選取</string>
+    <string name="group_by">分組:</string>
+    <string name="photos_selected">已選 %1$d 張</string>
+    <string name="to_free">可釋放 %1$s</string>
+    <string name="delete_selected">刪除所選</string>
+    <string name="delete_selected_title">刪除所選照片？</string>
+    <string name="delete_selected_confirm">永久刪除這 %1$d 張照片？此操作無法復原。</string>
+    <string name="delete_button">刪除</string>
+    <string name="cancel">取消</string>
+
+    <string name="all_clean">全部清理完成！</string>
+    <string name="all_reviewed">此分類內容已全部檢視。</string>
+    <string name="scan_library_again">重新掃描</string>
+    <string name="media_properties">照片詳情</string>
+    <string name="filename">名稱</string>
+    <string name="path">資料夾</string>
+    <string name="date_taken">日期</string>
+    <string name="resolution">尺寸 (px)</string>
+    <string name="file_size">檔案大小</string>
+    <string name="category">分類</string>
+    <string name="blur_metric">清晰度</string>
+    <string name="unknown">未知</string>
+    <string name="undo_last_swipe">復原</string>
+    <string name="keep">保留</string>
+    <string name="trash">刪除</string>
+    <string name="item_moved_to_trash">已移至垃圾桶 • 點擊復原</string>
+    <string name="item_of_count">%1$d / %2$d</string>
+    <string name="sort_label">排序:</string>
+    <string name="items_pending">剩餘 %1$d</string>
+    <string name="swipe_clean_btn">滑動清理</string>
+    <string name="clean_status">乾淨！</string>
+
+    <!-- Selection & Filter Strings -->
+    <string name="select_all">全選</string>
+    <string name="deselect_all">清除</string>
+    <string name="select_filtered">選篩選結果</string>
+    <string name="select_low_quality">選低畫質</string>
+    <string name="filter_by">篩選:</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_low_quality">低解析度</string>
+    <string name="filter_screenshots">截圖</string>
+    <string name="filter_large_files">大檔案</string>
+    <string name="filter_duplicates">重複</string>
+    <string name="no_photos_match_filter">沒有符合條件的照片。</string>
+    <string name="low_quality_badge">低清</string>
+    <string name="screenshot_badge">截圖</string>
+    <string name="group_date_taken">日期</string>
+    <string name="group_app_origin">來源</string>
+    <string name="group_all">全部</string>
+    <string name="loading_photos_gallery">正在載入照片…</string>
+    <string name="no_photos_gallery_title">找不到照片</string>
+    <string name="no_photos_gallery_desc">請確認已允許存取相簿權限。</string>
+    <string name="dimensions_label">%1$d × %2$d px</string>
+    <string name="size_label">%1$s</string>
+
+    <!-- Storage Distribution Circular Chart -->
+    <string name="storage_distribution_title">空間分佈</string>
+    <string name="storage_distribution_subtitle">各類多餘檔案佔比</string>
+    <string name="storage_chart_screenshots">截圖</string>
+    <string name="storage_chart_duplicates">重複</string>
+    <string name="storage_chart_blurry">模糊</string>
+    <string name="storage_chart_heavy">大檔案</string>
+    <string name="storage_chart_other">其他</string>
+    <string name="storage_chart_total">多餘總計</string>
+    <string name="storage_chart_screenshots_share">截圖 %1$.1f%%</string>
+
+    <!-- Weekly Background Worker Scan -->
+    <string name="weekly_scan_title">每週掃描</string>
+    <string name="weekly_scan_desc">每週於背景掃描並找出多餘照片。</string>
+    <string name="weekly_scan_notification_title">SnapSweep 每週清理</string>
+    <string name="weekly_scan_notification_body">發現 %1$d 項多餘檔案（%2$d 截圖，%3$d 模糊）。點擊清理。</string>
+    <string name="auto_scheduled_status">每週掃描：每 7 天</string>
+    <string name="run_weekly_scan_now">立即掃描</string>
+    <string name="weekly_scan_completed">每週掃描已完成。</string>
+    <string name="scan_summary_title">掃描摘要</string>
+    <string name="smart_cleanup_queues">清理分類</string>
+    <string name="offline_ai_badge">本機執行</string>
+    <string name="local_gallery_preview">相簿</string>
+    <string name="content_resolver_badge">手機照片</string>
+    <string name="one_tap_bulk_clean">快速清理</string>
+    <string name="pending_trash_queue">垃圾桶</string>
+    <string name="items_to_free_count">%1$d 項 • %2$s</string>
+    <string name="purge_button">清空</string>
+    <string name="bulk_delete_prompt">清理 %1$d 項多餘檔案</string>
+    <string name="screenshots_and_blurry_detected">舊截圖與模糊照片</string>
+    <string name="clean_now_btn">立即清理</string>
+    <string name="total_clutter">發現多餘檔案</string>
+    <string name="found_deletable_files">%1$d 項等待檢視</string>
+    <string name="burst_keep_best_hint">已自動保留最佳 • 點擊可切換</string>
+    <string name="burst_groups_count">%1$d 組</string>
+    <string name="burst_group_label">連拍 #%1$d（%2$d 張）</string>
+    <string name="burst_reclaim_label">省下 %1$s</string>
+    <string name="best_shot_badge">最佳</string>
+    <string name="delete_badge">刪除</string>
+    <string name="sharpest_hint">最清晰</string>
+    <string name="delete_duplicates_cta">刪除 %1$d 張重複 (%2$s)</string>
+    <string name="scan_clean_empty">未發現多餘檔案，相簿非常整潔。</string>
+    <string name="weekly_threshold_label">達以下數量時提醒:</string>
+    <string name="weekly_threshold_value">%1$d+ 項</string>
+    <string name="notifications_disabled_hint">開啟通知以接收每週清理提醒。</string>
+    <string name="enable_notifications_btn">開啟</string>
+    <string name="notifications_enabled_badge">提醒已開啟</string>
+
+    <!-- Pending Trash Sheet Tabs (Queue / Kept / History) -->
+    <string name="tab_trash_queue">垃圾桶</string>
+    <string name="tab_kept_photos">已保留</string>
+    <string name="tab_cleanup_history">紀錄</string>
+    <string name="trash_sheet_title">垃圾桶</string>
+    <string name="trash_sheet_subtitle">%1$d 項 • %2$s</string>
+    <string name="trash_confirm_banner">永久刪除可釋放 %1$s。</string>
+    <string name="trash_empty_message">垃圾桶是空的。</string>
+    <string name="restore_action">復原</string>
+    <string name="confirm_delete_all_btn">全部刪除 (%1$s)</string>
+    <string name="kept_photos_title">已保留照片</string>
+    <string name="kept_photos_subtitle">%1$d 項受保護並略過掃描</string>
+    <string name="kept_empty_message">尚無保留照片。右滑即可保護。</string>
+    <string name="kept_photo_label">保留的照片</string>
+    <string name="kept_video_label">保留的影片</string>
+    <string name="kept_on_date">保留於 %1$s</string>
+    <string name="unkeep_action">放回審核佇列</string>
+    <string name="restore_all_kept_btn">全部放回</string>
+    <string name="cleanup_history_title">清理紀錄</string>
+    <string name="cleanup_history_subtitle">%1$d 筆近期清理</string>
+    <string name="history_empty_message">尚無清理紀錄。</string>
+    <string name="history_summary_banner">已清理 %1$d 項 • 釋放 %2$s</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_appearance">外觀主題</string>
+    <string name="theme_dark_title">深色</string>
+    <string name="theme_dark_subtitle">護眼深色風格</string>
+    <string name="theme_light_title">淺色</string>
+    <string name="theme_light_subtitle">明亮清晰介面</string>
+    <string name="theme_system_title">跟隨系統</string>
+    <string name="theme_system_subtitle">配合系統主題設定</string>
+    <string name="settings_trash_rules">垃圾桶規則</string>
+    <string name="settings_recurring_scans">每週背景掃描</string>
+    <string name="weekly_scan_dynamic_desc">每週檢查一次，超過 %1$d 項時提醒。</string>
+    <string name="scan_hashes_btn">立即掃描</string>
+    <string name="test_weekly_btn">每週檢查</string>
+    <string name="settings_guide_feedback">說明與意見</string>
+    <string name="guide_btn">指南</string>
+    <string name="reset_btn">重設</string>
+    <string name="rate_app_btn">評分</string>
+    <string name="privacy_seal_title">100% 本機掃描</string>
+    <string name="privacy_seal_desc">照片不離開裝置。點擊查看詳情。</string>
+    <string name="info_btn">詳情</string>
+
+    <!-- Bulk Clean Dialog -->
+    <string name="bulk_clean_dialog_title">快速清理？</string>
+    <string name="bulk_clean_dialog_desc">將舊截圖和模糊照片移入垃圾桶。</string>
+    <string name="items_count_label">%1$d 項</string>
+    <string name="total_space_reclaimable">可釋放空間</string>
+    <string name="bulk_clean_cta">移入垃圾桶 (%1$d)</string>
+
+    <!-- Monthly Report Dialog -->
+    <string name="monthly_progress_heading">%1$s 進度</string>
+    <string name="monthly_progress_subtitle">空間節省摘要</string>
+    <string name="photos_purged_label">已清理</string>
+    <string name="streak_days_value">%1$d 天</string>
+    <string name="active_streak_label">連續</string>
+
+    <!-- Share & Rate Dialogs -->
+    <string name="share_app_title">分享 SnapSweep</string>
+    <string name="share_app_subtitle">幫朋友一起清出手機空間</string>
+    <string name="share_button">分享</string>
+    <string name="share_app_message">我用 SnapSweep 清出了手機空間！Google Play 下載：https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_chooser_title">分享 SnapSweep</string>
+    <string name="rate_dialog_title">喜歡 SnapSweep 嗎？</string>
+    <string name="rate_dialog_subtitle">點擊星星為應用程式評分。</string>
+    <string name="rate_star_desc">%1$d 顆星</string>
+    <string name="rate_on_play_store_btn">前往 Google Play 評分</string>
+    <string name="submit_rating_btn">送出評分</string>
+    <string name="maybe_later_btn">稍後再說</string>
+    <string name="rate_thank_you_title">謝謝支持！</string>
+    <string name="rate_thank_you_desc">感謝您的 %1$d 顆星好評！</string>
+    <string name="done_btn">完成</string>
+
+    <!-- Fullscreen Viewer & Exact Duplicates -->
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="trash_action">刪除</string>
+    <string name="keep_action">保留</string>
+    <string name="zoom_reset">重設縮放</string>
+    <string name="zoom_level_label">縮放: %1$d%%</string>
+    <string name="video_playback_error">無法播放此影片。</string>
+    <string name="exact_dup_group_label">完全重複 #%1$d（%2$d 個檔案）</string>
+
+    <!-- Background Media Scan Notifications -->
+    <string name="media_scan_channel_name">掃描通知</string>
+    <string name="media_scan_channel_desc">背景相簿掃描提醒</string>
+    <string name="media_scan_notif_title">SnapSweep 掃描</string>
+    <string name="media_scan_notif_found">發現 %1$d 張重複與 %2$d 張截圖</string>
+    <string name="media_scan_notif_clean">掃描完成，未發現多餘檔案。</string>
+    <string name="power_saving_notif_title">SnapSweep 省電模式</string>
+    <string name="power_saving_notif_body">電量低於 20%，掃描已暫停</string>
+
+    <!-- Dashboard Compact Cards & Scan Summary -->
+    <string name="refresh_scan_desc">重新掃描</string>
+    <string name="on_this_day_badge">那年今日</string>
+    <string name="on_this_day_desc">往年今日拍攝了 %1$d 張照片。</string>
+    <string name="review_memories_cta">檢視 %1$d 張回憶</string>
+    <string name="streak_days_short">連續 %1$d 天</string>
+    <string name="streak_keep_going">每天堅持清理！</string>
+    <string name="streak_start_today">今天開始清理吧</string>
+    <string name="monthly_report_short">每月報告</string>
+    <string name="monthly_report_short_desc">節省與統計</string>
+    <string name="detailed_scan_results_title">掃描結果</string>
+    <string name="scan_results_summary_counts">%1$d 截圖 • %2$d 重複</string>
+    <string name="analyze_btn">檢視</string>
+
+    <!-- Monthly Report Totals & Ranks -->
+    <string name="this_month_freed_label">本月釋放</string>
+    <string name="all_time_summary_label">累計: 釋放 %1$s • %2$d 項</string>
+    <string name="rank_label">等級: %1$s</string>
+    <string name="rank_storage_master">空間大師</string>
+    <string name="rank_storage_hero">清理英雄</string>
+    <string name="rank_space_cadet">空間探索者</string>
+    <string name="rank_storage_starter">新手</string>
+    <string name="share_report_subject">我的 %1$s SnapSweep 報告</string>
+    <string name="share_report_body">SnapSweep 報告 (%1$s)\n本月: %2$s (%3$d 項)\n累計: %4$s (%5$d 項)\n連續: %6$d 天\n等級: %7$s</string>
+    <string name="share_report_chooser">分享報告</string>
+
+    <!-- Photo Gallery Groups -->
+    <string name="gallery_group_today">今天</string>
+    <string name="gallery_group_yesterday">昨天</string>
+    <string name="gallery_group_this_week">本週</string>
+    <string name="gallery_group_this_month">本月</string>
+    <string name="gallery_group_older">更早</string>
+    <string name="gallery_group_screenshots">截圖</string>
+    <string name="gallery_group_whatsapp">WhatsApp</string>
+    <string name="gallery_group_camera">相機</string>
+    <string name="gallery_group_downloads">其他資料夾</string>
+    <string name="gallery_group_photos">照片</string>
+    <string name="gallery_filter_empty_hint">請嘗試上方其他篩選條件。</string>
+
+    <!-- Gallery Permission Card (incl. Android 14+ Partial Access) -->
+    <string name="perm_card_granted_badge">已授權</string>
+    <string name="perm_card_partial_badge">部分照片</string>
+    <string name="perm_card_required_badge">需要權限</string>
+    <string name="perm_card_granted_title">已準備掃描照片與影片</string>
+    <string name="perm_card_partial_title">正在掃描已選照片</string>
+    <string name="perm_card_required_title">允許存取照片與影片</string>
+    <string name="perm_card_offline_badge">100% 離線</string>
+    <string name="perm_card_granted_desc">已開啟完整存取權限，全部檢測於本機執行。</string>
+    <string name="perm_card_partial_desc">正在掃描已選照片。點擊「管理照片」可新增更多。</string>
+    <string name="perm_card_required_desc">允許存取即可找出重複、模糊照片與舊截圖，全程離線。</string>
+    <string name="perm_badge_images">照片</string>
+    <string name="perm_badge_videos">影片</string>
+    <string name="perm_partial_tag">已選</string>
+    <string name="perm_manage_photos_btn">管理照片</string>
+    <string name="perm_grant_access_btn">允許存取</string>
+
+    <!-- Localized ViewModel Status & Notification Messages -->
+    <string name="msg_photo_restored_to_queue">照片已放回審核</string>
+    <string name="msg_all_kept_restored">所有保留照片已放回審核</string>
+    <string name="msg_bg_scan_initiated">正在開始掃描…</string>
+    <string name="msg_bg_scan_tagged_summary">發現 %1$d 張重複與 %2$d 張截圖。</string>
+    <string name="msg_bg_scan_complete">掃描完成，%1$d 項待檢視。</string>
+    <string name="msg_bg_scan_failed">掃描未能完成。</string>
+    <string name="msg_bg_scan_running">正在掃描照片與截圖…</string>
+    <string name="msg_added_to_trash_queue">已將 %1$d 項移入垃圾桶。</string>
+    <string name="msg_cleaned_items_simple">已清理 %1$d 項</string>
+    <string name="msg_cleaned_items_with_size">已清理 %1$d 項 • 釋放 %2$s</string>
+    <string name="msg_no_items_deleted">未刪除任何項目，請重試。</string>
+    <string name="msg_thank_you_rating">感謝您評價 SnapSweep！</string>
+    <string name="msg_weekly_enqueued">每週檢查已啟動。</string>
+    <string name="msg_weekly_notified">發現 %1$d 項多餘檔案，已發送提醒。</string>
+    <string name="msg_weekly_perm_disabled">發現 %1$d 項，但通知權限未開啟。</string>
+    <string name="msg_weekly_below_threshold">發現 %1$d 項（低於提醒門檻 %2$d）。</string>
+    <string name="msg_weekly_complete">每週檢查完成：發現 %1$d 項。</string>
+    <string name="msg_expired_trash_confirm">%1$d 項已在垃圾桶超過 30 天，請開啟確認刪除。</string>
+    <string name="msg_auto_purged_expired">已清理 %1$d 項超過 30 天的垃圾桶檔案。</string>
+
+    <!-- Configurable Scan Rules -->
+    <string name="settings_scan_rules">掃描規則</string>
+    <string name="scan_rule_screenshot_age">截圖保留天數</string>
+    <string name="scan_rule_age_all">全部</string>
+    <string name="scan_rule_age_days">%1$d天+</string>
+    <string name="scan_rule_heavy_media">大檔案門檻</string>
+    <string name="scan_rule_size_mb">%1$d MB</string>
+    <string name="scan_rule_blur_sensitivity">模糊偵測靈敏度</string>
+    <string name="scan_rule_blur_strict">高</string>
+    <string name="scan_rule_blur_balanced">中</string>
+    <string name="scan_rule_blur_lenient">低</string>
+    <string name="scan_rule_rescan_hint">關閉設定後將自動重新掃描。</string>
+
+    <!-- Onboarding & Content Descriptions -->
+    <string name="onboarding_selected_photos_approved">已選照片就緒</string>
+    <string name="cd_cleaner">清理</string>
+    <string name="cd_privacy">隱私</string>
+
+    <!-- Swipe Gesture Guide -->
+    <string name="swipe_guide_badge">快速指南</string>
+    <string name="swipe_guide_title">如何清理</string>
+    <string name="swipe_guide_desc">左滑刪除，右滑保留。</string>
+    <string name="swipe_guide_cta">開始滑動</string>
+    <string name="swipe_guide_discard">刪除</string>
+    <string name="swipe_guide_keep">保留</string>
+    <string name="swipe_guide_trash_short">垃圾桶</string>
+    <string name="swipe_guide_swipe_me">滑動卡片</string>
+
+    <!-- Storage Header -->
+    <string name="header_space_saved_dashboard">已節省空間</string>
+    <string name="header_goal_gb">目標 %.0f GB</string>
+    <string name="header_goal_mb">目標 %.0f MB</string>
+    <string name="header_reclamation_progress">目標 (%1$d%%)</string>
+    <string name="header_items_cleaned_target">已清理 %1$d • %2$s</string>
+    <string name="header_scanning_mediastore">正在掃描照片…</string>
+    <string name="header_analyzing_metadata">正在檢查重複與雜項</string>
+    <string name="header_privacy_strip">100% 離線 • 私密 • 無廣告</string>
+
+    <!-- Swipe Card Stack -->
+    <string name="card_all_clean_title">全部清理完成！</string>
+    <string name="card_all_clean_desc">這裡的內容已全部檢視完畢。</string>
+    <string name="card_scan_again_btn">重新掃描</string>
+    <string name="card_undo_last_swipe">復原</string>
+    <string name="cd_undo">復原</string>
+    <string name="cd_swipe_trash">左滑刪除</string>
+    <string name="cd_swipe_keep">右滑保留</string>
+    <string name="cd_zoom">縮放</string>
+    <string name="cd_show_info">詳情</string>
+    <string name="card_date_today">今天</string>
+    <string name="card_date_yesterday">昨天</string>
+    <string name="card_date_this_week">本週</string>
+    <string name="card_date_this_month">本月</string>
+    <string name="card_date_older">更早</string>
+    <string name="card_origin_screenshot">截圖</string>
+    <string name="card_origin_whatsapp">WhatsApp / 社群</string>
+    <string name="card_origin_camera">相機</string>
+    <string name="card_origin_video">影片</string>
+    <string name="card_origin_gallery">相簿</string>
+    <string name="card_blur_metric">清晰度: %1$s</string>
+
+    <!-- Scan Results Screen -->
+    <string name="scan_results_files_count">%1$d 個檔案</string>
+    <string name="scan_results_selected_ratio">已選 %1$d / %2$d</string>
+    <string name="scan_results_tap_preview_hint">點擊預覽大圖 • 勾選納入刪除</string>
+    <string name="scan_results_delete_all_cta">全部刪除 %1$s (%2$s)</string>
+    <string name="scan_results_delete_selected_cta">刪除 %1$d 項 (%2$s)</string>
+    <string name="scan_results_burst_metric">%1$s • %2$d 分</string>
+    <string name="cd_include_in_delete">已選為刪除</string>
+    <string name="cd_exclude_from_delete">已排除</string>
+    <string name="cd_toggle_filters">切換篩選</string>
+    <string name="bulk_clean_cd">快速清理</string>
+    <string name="scan_results_summary_all_counts">%1$d 截圖 • %2$d 重複 • %3$d 其他</string>
+
+    <!-- Background Worker Tag Reasons -->
+    <string name="worker_reason_duplicate">完全重複 (%1$s…)</string>
+    <string name="worker_reason_screenshot">螢幕比例 (%1$dx%2$d, %3$s:1)</string>
+
+    <!-- Storage Chart Empty State, Cleanup Complete & Video Badge -->
+    <string name="storage_chart_clean_badge">非常整潔</string>
+    <string name="storage_chart_zero_clutter">多餘檔案</string>
+    <string name="storage_chart_no_clutter_desc">未發現多餘檔案，您的相簿非常整潔。</string>
+    <string name="cleanup_complete_title">清理完成</string>
+    <string name="cleanup_complete_stats_summary">已清理 %1$d 項 • 釋放 %2$s</string>
+    <string name="cleanup_complete_desc">手機空間更輕盈整潔了。</string>
+    <string name="cleanup_complete_cta">完成</string>
+    <string name="card_video_tap_play">影片 • 點擊播放</string>
+
+    <!-- Media Fallback Names -->
+    <string name="default_photo_name">照片</string>
+    <string name="default_video_name">影片</string>
+    <string name="default_photo_numbered">照片 %1$d</string>
+</resources>
