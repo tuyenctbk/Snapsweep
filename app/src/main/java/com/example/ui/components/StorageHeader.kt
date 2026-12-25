@@ -70,13 +70,7 @@ fun StorageHeader(
         stringResource(R.string.header_goal_mb, targetBytes / (1024f * 1024f))
     }
 
-    val rankTitleRes = when {
-        stats.totalBytesFreed < 50 * 1024 * 1024L -> R.string.rank_storage_starter
-        stats.totalBytesFreed < 200 * 1024 * 1024L -> R.string.rank_space_cadet
-        stats.totalBytesFreed < 1000 * 1024 * 1024L -> R.string.rank_storage_hero
-        else -> R.string.rank_storage_master
-    }
-    val rankTitle = stringResource(rankTitleRes)
+    val rankTitle = stringResource(stats.rankTitleResId)
 
     Column(
         modifier = modifier

@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Privacy &amp; Veiligheid</string>
-    <string name="privacy_info_subtitle">100% op het apparaat scannen</string>
+    <string name="privacy_info_subtitle" formatted="false">100% op het apparaat scannen</string>
     <string name="privacy_on_device_title">Geen clouduploads</string>
     <string name="privacy_on_device_desc">Alle scans en opschoningen gebeuren op uw telefoon. Foto\'s verlaten het apparaat nooit.</string>
     <string name="privacy_files_scanned_title">Alleen lokale bestanden</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Batterijbesparing</string>
-    <string name="power_saving_desc">Pauzeer achtergrondscans onder 20% batterij</string>
-    <string name="power_saving_status_active">Gepauzeerd (batterij onder 20%)</string>
+    <string name="power_saving_desc" formatted="false">Pauzeer achtergrondscans onder 20% batterij</string>
+    <string name="power_saving_status_active" formatted="false">Gepauzeerd (batterij onder 20%)</string>
     <string name="power_saving_status_normal">Actief (batterij normaal)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Vind wazige foto\'s, oude screenshots, duplicaten en grote video\'s in seconden.</string>
     <string name="onboarding_badge_1">SNELLE FOTO-OPRUIMER</string>
 
-    <string name="onboarding_title_2">100% Privé &amp; Offline</string>
+    <string name="onboarding_title_2" formatted="false">100% Privé &amp; Offline</string>
     <string name="onboarding_sub_2">Uw foto\'s blijven op uw telefoon. Alles werkt lokaal zonder uploads.</string>
     <string name="onboarding_badge_2">GEEN CLOUDUPLOADS</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Gids</string>
     <string name="reset_btn">Resetten</string>
     <string name="rate_app_btn">App beoordelen</string>
-    <string name="privacy_seal_title">100% op het apparaat scannen</string>
+    <string name="privacy_seal_title" formatted="false">100% op het apparaat scannen</string>
     <string name="privacy_seal_desc">Foto\'s blijven op uw apparaat. Tik voor details.</string>
     <string name="info_btn">INFO</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">%1$d duplicaten en %2$d screenshots gevonden</string>
     <string name="media_scan_notif_clean">Scan voltooid. Geen rommel gevonden.</string>
     <string name="power_saving_notif_title">SnapSweep Batterijbesparing</string>
-    <string name="power_saving_notif_body">Scan gepauzeerd onder 20% batterij</string>
+    <string name="power_saving_notif_body" formatted="false">Scan gepauzeerd onder 20% batterij</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Scan vernieuwen</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Klaar om foto\'s &amp; video\'s te scannen</string>
     <string name="perm_card_partial_title">Geselecteerde foto\'s scannen</string>
     <string name="perm_card_required_title">Toegang tot foto\'s &amp; video\'s toestaan</string>
-    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_offline_badge" formatted="false">100% OFFLINE</string>
     <string name="perm_card_granted_desc">Volledige lokale fototoegang is actief. Alles wordt op uw telefoon gescand.</string>
     <string name="perm_card_partial_desc">Uw geselecteerde foto\'s worden gescand. Tik op Foto\'s beheren om meer toe te voegen.</string>
     <string name="perm_card_required_desc">Geef fototoegang om duplicaten, wazige foto\'s en oude screenshots te vinden. Alles werkt offline.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d Opgeruimd • %2$s</string>
     <string name="header_scanning_mediastore">Uw foto\'s scannen…</string>
     <string name="header_analyzing_metadata">Controleren op duplicaten &amp; rommel</string>
-    <string name="header_privacy_strip">100% Offline • Privé • Geen reclame</string>
+    <string name="header_privacy_strip" formatted="false">100% Offline • Privé • Geen reclame</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">ALLES SCHOON!</string>

@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">गोपनीयता और सुरक्षा</string>
-    <string name="privacy_info_subtitle">100% ऑन-डिवाइस स्कैनिंग</string>
+    <string name="privacy_info_subtitle" formatted="false">100% ऑन-डिवाइस स्कैनिंग</string>
     <string name="privacy_on_device_title">क्लाउड अपलोड नहीं</string>
     <string name="privacy_on_device_desc">सारी स्कैनिंग और सफ़ाई आपके फ़ोन पर होती है। फ़ोटो कभी बाहर नहीं जाते।</string>
     <string name="privacy_files_scanned_title">केवल स्थानीय फ़ाइलें</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">बैटरी सेवर</string>
-    <string name="power_saving_desc">20% से कम बैटरी पर बैकग्राउंड स्कैन रोकें</string>
-    <string name="power_saving_status_active">रुका हुआ (बैटरी 20% से कम)</string>
+    <string name="power_saving_desc" formatted="false">20% से कम बैटरी पर बैकग्राउंड स्कैन रोकें</string>
+    <string name="power_saving_status_active" formatted="false">रुका हुआ (बैटरी 20% से कम)</string>
     <string name="power_saving_status_normal">सक्रिय (बैटरी सामान्य)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">कुछ सेकंड में धुंधली फ़ोटो, पुराने स्क्रीनशॉट, डुप्लिकेट और बड़े वीडियो खोजें।</string>
     <string name="onboarding_badge_1">तेज़ फ़ोटो क्लीनर</string>
 
-    <string name="onboarding_title_2">100% निजी और ऑफ़लाइन</string>
+    <string name="onboarding_title_2" formatted="false">100% निजी और ऑफ़लाइन</string>
     <string name="onboarding_sub_2">आपकी फ़ोटो फ़ोन में ही रहती हैं। बिना किसी अपलोड के सब कुछ स्थानीय चलता है।</string>
     <string name="onboarding_badge_2">कोई क्लाउड अपलोड नहीं</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">गाइड</string>
     <string name="reset_btn">रीसेट</string>
     <string name="rate_app_btn">ऐप रेट करें</string>
-    <string name="privacy_seal_title">100% ऑन-डिवाइस स्कैनिंग</string>
+    <string name="privacy_seal_title" formatted="false">100% ऑन-डिवाइस स्कैनिंग</string>
     <string name="privacy_seal_desc">फ़ोटो आपके डिवाइस पर ही रहते हैं। विवरण के लिए टैप करें।</string>
     <string name="info_btn">जानकारी</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">%1$d डुप्लिकेट और %2$d स्क्रीनशॉट मिले</string>
     <string name="media_scan_notif_clean">स्कैन पूरा हुआ। कोई कचरा नहीं मिला।</string>
     <string name="power_saving_notif_title">SnapSweep बैटरी सेवर</string>
-    <string name="power_saving_notif_body">20% से कम बैटरी पर स्कैन रुका</string>
+    <string name="power_saving_notif_body" formatted="false">20% से कम बैटरी पर स्कैन रुका</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">स्कैन रीफ़्रेश करें</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">फ़ोटो और वीडियो स्कैन के लिए तैयार</string>
     <string name="perm_card_partial_title">चयनित फ़ोटो स्कैन हो रही हैं</string>
     <string name="perm_card_required_title">फ़ोटो और वीडियो एक्सेस दें</string>
-    <string name="perm_card_offline_badge">100% ऑफ़लाइन</string>
+    <string name="perm_card_offline_badge" formatted="false">100% ऑफ़लाइन</string>
     <string name="perm_card_granted_desc">पूर्ण स्थानीय फ़ोटो एक्सेस सक्रिय है। सब कुछ आपके फ़ोन पर स्कैन होता है।</string>
     <string name="perm_card_partial_desc">आपकी चयनित फ़ोटो स्कैन हो रही हैं। अधिक जोड़ने के लिए फ़ोटो प्रबंधित करें टैप करें।</string>
     <string name="perm_card_required_desc">डुप्लिकेट, धुंधली फ़ोटो और पुराने स्क्रीनशॉट खोजने के लिए फ़ोटो एक्सेस दें। सब कुछ ऑफ़लाइन चलता है।</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d साफ़ • %2$s</string>
     <string name="header_scanning_mediastore">आपकी फ़ोटो स्कैन हो रही हैं…</string>
     <string name="header_analyzing_metadata">डुप्लिकेट और कचरा जांच रहे हैं</string>
-    <string name="header_privacy_strip">100% ऑफ़लाइन • निजी • विज्ञापन मुक्त</string>
+    <string name="header_privacy_strip" formatted="false">100% ऑफ़लाइन • निजी • विज्ञापन मुक्त</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">सब साफ़ है!</string>

@@ -52,6 +52,7 @@ import com.example.R
 import com.example.data.model.CategorySummary
 import com.example.data.model.MediaCategory
 import com.example.data.model.formatStorageBytes
+import java.util.Locale
 
 internal data class StorageChartSliceSpec(
     val id: String,
@@ -397,7 +398,7 @@ fun StorageDistributionChart(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "${formatStorageBytes(slice.bytes)} • ${String.format("%.0f%%", percentage)}",
+                                        text = "${formatStorageBytes(slice.bytes)} • ${String.format(Locale.getDefault(), "%.0f%%", percentage)}",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontSize = 10.sp,
                                             color = if (slice.isScreenshot) {

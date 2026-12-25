@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Privacy &amp; Safety</string>
-    <string name="privacy_info_subtitle">100% On-Device Scanning</string>
+    <string name="privacy_info_subtitle" formatted="false">100% On-Device Scanning</string>
     <string name="privacy_on_device_title">Zero Cloud Uploads</string>
     <string name="privacy_on_device_desc">All scanning and cleanup run on your phone. Photos never leave your device.</string>
     <string name="privacy_files_scanned_title">Local Files Only</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Battery Saver</string>
-    <string name="power_saving_desc">Pause background scans below 20% battery</string>
-    <string name="power_saving_status_active">Paused (battery under 20%)</string>
+    <string name="power_saving_desc" formatted="false">Pause background scans below 20% battery</string>
+    <string name="power_saving_status_active" formatted="false">Paused (battery under 20%)</string>
     <string name="power_saving_status_normal">Active (battery normal)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Find blurry shots, old screenshots, duplicates, and large videos in seconds.</string>
     <string name="onboarding_badge_1">FAST PHOTO CLEANER</string>
 
-    <string name="onboarding_title_2">100% Private &amp; Offline</string>
+    <string name="onboarding_title_2" formatted="false">100% Private &amp; Offline</string>
     <string name="onboarding_sub_2">Your photos stay on your phone. Everything works locally with zero uploads.</string>
     <string name="onboarding_badge_2">ZERO CLOUD UPLOADS</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Guide</string>
     <string name="reset_btn">Reset</string>
     <string name="rate_app_btn">Rate App</string>
-    <string name="privacy_seal_title">100% On-Device Scanning</string>
+    <string name="privacy_seal_title" formatted="false">100% On-Device Scanning</string>
     <string name="privacy_seal_desc">Photos stay on your device. Tap for details.</string>
     <string name="info_btn">INFO</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">Found %1$d duplicates and %2$d screenshots</string>
     <string name="media_scan_notif_clean">Scan complete. No clutter found.</string>
     <string name="power_saving_notif_title">SnapSweep Battery Saver</string>
-    <string name="power_saving_notif_body">Scan paused below 20% battery</string>
+    <string name="power_saving_notif_body" formatted="false">Scan paused below 20% battery</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Refresh Scan</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Ready to scan photos &amp; videos</string>
     <string name="perm_card_partial_title">Scanning selected photos</string>
     <string name="perm_card_required_title">Allow Photo &amp; Video Access</string>
-    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_offline_badge" formatted="false">100% OFFLINE</string>
     <string name="perm_card_granted_desc">Full local photo access is active. Everything scans on your phone.</string>
     <string name="perm_card_partial_desc">Scanning your selected photos. Tap Manage Photos to add more.</string>
     <string name="perm_card_required_desc">Allow photo access to find duplicates, blurry shots, and old screenshots. Everything runs offline.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d Cleaned • %2$s</string>
     <string name="header_scanning_mediastore">Scanning your photos…</string>
     <string name="header_analyzing_metadata">Checking for duplicates &amp; clutter</string>
-    <string name="header_privacy_strip">100% Offline • Private • No Ads</string>
+    <string name="header_privacy_strip" formatted="false">100% Offline • Private • No Ads</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">ALL CLEAN!</string>

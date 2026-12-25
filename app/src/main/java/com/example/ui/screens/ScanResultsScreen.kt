@@ -75,6 +75,7 @@ import com.example.data.model.BurstGroup
 import com.example.data.model.CategorySummary
 import com.example.data.model.MediaCategory
 import com.example.data.model.MediaItem
+import com.example.data.model.formatStorageBytes
 import com.example.ui.components.FullscreenViewer
 import com.example.ui.components.StorageDistributionChart
 import java.text.SimpleDateFormat
@@ -121,7 +122,7 @@ fun ScanResultsScreen(
         } else {
             val grouped = rawItems.groupBy { it.burstGroupId ?: "burst_single_${it.dateTakenMillis / 15_000L}" }
             grouped.entries.mapNotNull { (groupId, items) ->
-                if (items.isEmpty()) return@mapNotNull null
+                if (items.size < 2) return@mapNotNull null
                 val ranked = items.sortedWith(
                     compareByDescending<MediaItem> { it.isBestInBurst }
                         .thenByDescending { it.blurScore }
@@ -146,21 +147,24 @@ fun ScanResultsScreen(
         }
     }
 
-    val selectedDuplicateItems = remember(burstGroups, chosenBestByGroup.toMap()) {
+    val excludedSnapshot = excludedKeys.toMap()
+    val chosenBestSnapshot = chosenBestByGroup.toMap()
+
+    val selectedDuplicateItems = remember(burstGroups, chosenBestSnapshot) {
         burstGroups.flatMap { group ->
-            val keepKey = chosenBestByGroup[group.groupId] ?: group.bestItem.uniqueKey
+            val keepKey = chosenBestSnapshot[group.groupId] ?: group.bestItem.uniqueKey
             group.allItems.filter { it.uniqueKey != keepKey }
         }
     }
 
-    val selectedScreenshots = remember(screenshotSummary, excludedKeys.toMap()) {
-        (screenshotSummary?.items ?: emptyList()).filter { excludedKeys[it.uniqueKey] != true }
+    val selectedScreenshots = remember(screenshotSummary, excludedSnapshot) {
+        (screenshotSummary?.items ?: emptyList()).filter { excludedSnapshot[it.uniqueKey] != true }
     }
-    val selectedBlurry = remember(blurrySummary, excludedKeys.toMap()) {
-        (blurrySummary?.items ?: emptyList()).filter { excludedKeys[it.uniqueKey] != true }
+    val selectedBlurry = remember(blurrySummary, excludedSnapshot) {
+        (blurrySummary?.items ?: emptyList()).filter { excludedSnapshot[it.uniqueKey] != true }
     }
-    val selectedHeavy = remember(heavySummary, excludedKeys.toMap()) {
-        (heavySummary?.items ?: emptyList()).filter { excludedKeys[it.uniqueKey] != true }
+    val selectedHeavy = remember(heavySummary, excludedSnapshot) {
+        (heavySummary?.items ?: emptyList()).filter { excludedSnapshot[it.uniqueKey] != true }
     }
 
     val screenshotBytes = selectedScreenshots.sumOf { it.sizeBytes }
@@ -278,7 +282,7 @@ fun ScanResultsScreen(
                     icon = Icons.Default.PhonelinkSetup,
                     badgeColor = MaterialTheme.colorScheme.primary,
                     summary = screenshotSummary,
-                    excludedKeys = excludedKeys,
+                    excludedKeys = excludedSnapshot,
                     onToggleInclude = { key ->
                         excludedKeys[key] = excludedKeys[key] != true
                     },
@@ -294,7 +298,7 @@ fun ScanResultsScreen(
             item {
                 GroupedBurstsCard(
                     burstGroups = burstGroups,
-                    chosenBestByGroup = chosenBestByGroup,
+                    chosenBestByGroup = chosenBestSnapshot,
                     onChooseBest = { groupId, keepKey ->
                         chosenBestByGroup[groupId] = keepKey
                     },
@@ -315,7 +319,7 @@ fun ScanResultsScreen(
                     icon = Icons.Default.BlurOn,
                     badgeColor = MaterialTheme.colorScheme.tertiary,
                     summary = blurrySummary,
-                    excludedKeys = excludedKeys,
+                    excludedKeys = excludedSnapshot,
                     onToggleInclude = { key ->
                         excludedKeys[key] = excludedKeys[key] != true
                     },
@@ -335,7 +339,7 @@ fun ScanResultsScreen(
                     icon = Icons.Default.Videocam,
                     badgeColor = MaterialTheme.colorScheme.error,
                     summary = heavySummary,
-                    excludedKeys = excludedKeys,
+                    excludedKeys = excludedSnapshot,
                     onToggleInclude = { key ->
                         excludedKeys[key] = excludedKeys[key] != true
                     },
@@ -1002,11 +1006,4 @@ private fun ScanThumbnailItem(
     }
 }
 
-private fun formatSize(bytes: Long): String {
-    val mb = bytes / (1024f * 1024f)
-    return if (mb >= 1024) {
-        String.format("%.2f GB", mb / 1024f)
-    } else {
-        String.format("%.1f MB", mb)
-    }
-}
+private fun formatSize(bytes: Long): String = formatStorageBytes(bytes)

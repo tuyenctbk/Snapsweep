@@ -1,5 +1,7 @@
 package com.example
 
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import com.example.data.analyzer.ImageAnalyzer
 import com.example.data.model.BlurSensitivity
@@ -9,6 +11,7 @@ import com.example.data.model.MediaItem
 import com.example.data.model.MonthlyCleanupStats
 import com.example.data.model.ScanThresholds
 import com.example.data.model.StorageStats
+import com.example.data.model.calculateUpdatedStreak
 import com.example.data.model.formatStorageBytes
 import com.example.data.model.startOfCurrentMonthMillis
 import com.example.data.scanner.isLikelyScreenshot
@@ -192,5 +195,62 @@ class ScannerAndStatsHelpersTest {
         } finally {
             Locale.setDefault(prev)
         }
+    }
+
+    @Test
+    fun imageAnalyzer_handlesSmallBitmapsWithoutCrashing() {
+        val sizes = listOf(1 to 1, 16 to 16, 48 to 48)
+        for ((w, h) in sizes) {
+            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            bmp.eraseColor(Color.WHITE)
+            try {
+                ImageAnalyzer.classifySmartCategory(bmp, "IMG_001.jpg")
+                val hash = ImageAnalyzer.computePerceptualHash(bmp)
+                assertEquals(64, hash.length)
+                val blur = ImageAnalyzer.calculateBlurScore(bmp)
+                assertTrue(blur >= 0f)
+            } finally {
+                if (!bmp.isRecycled) bmp.recycle()
+            }
+        }
+    }
+
+    @Test
+    fun calculateUpdatedStreak_handlesCalendarDayTransitions() {
+        val day1Morning = Calendar.getInstance().apply {
+            set(2026, Calendar.DECEMBER, 10, 8, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val day1Night = Calendar.getInstance().apply {
+            set(2026, Calendar.DECEMBER, 10, 23, 30, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val day2Morning = Calendar.getInstance().apply {
+            set(2026, Calendar.DECEMBER, 11, 8, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val day4Morning = Calendar.getInstance().apply {
+            set(2026, Calendar.DECEMBER, 13, 8, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        // First cleanup
+        assertEquals(1, calculateUpdatedStreak(0, 0L, day1Morning))
+        // Same calendar day keeps current streak (at least 1)
+        assertEquals(3, calculateUpdatedStreak(3, day1Morning, day1Night))
+        assertEquals(1, calculateUpdatedStreak(0, day1Morning, day1Night))
+        // Next calendar day even < 24h apart (23:30 -> 08:00) increments streak
+        assertEquals(4, calculateUpdatedStreak(3, day1Night, day2Morning))
+        // Gap of 2+ calendar days resets streak to 1
+        assertEquals(1, calculateUpdatedStreak(5, day2Morning, day4Morning))
+    }
+
+    @Test
+    fun storageStats_rankTitleResId_matchesUnifiedThresholds() {
+        val mb = 1024L * 1024L
+        assertEquals(R.string.rank_storage_starter, StorageStats(totalBytesFreed = 0L).rankTitleResId)
+        assertEquals(R.string.rank_space_cadet, StorageStats(totalBytesFreed = 50L * mb).rankTitleResId)
+        assertEquals(R.string.rank_storage_hero, StorageStats(totalBytesFreed = 250L * mb).rankTitleResId)
+        assertEquals(R.string.rank_storage_master, StorageStats(totalBytesFreed = 1024L * mb).rankTitleResId)
     }
 }

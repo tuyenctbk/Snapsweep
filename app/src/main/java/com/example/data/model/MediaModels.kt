@@ -13,6 +13,8 @@ import androidx.compose.material.icons.filled.PhonelinkSetup
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.ui.graphics.vector.ImageVector
+import java.util.Calendar
+import java.util.Locale
 
 enum class MediaCategory(
     val titleResId: Int,
@@ -103,17 +105,7 @@ data class MediaItem(
         get() = if (isVideo) -id else id
 
     val formattedSize: String
-        get() {
-            val mb = sizeBytes / (1024f * 1024f)
-            return if (mb >= 1024) {
-                String.format("%.2f GB", mb / 1024f)
-            } else if (mb >= 1) {
-                String.format("%.1f MB", mb)
-            } else {
-                val kb = sizeBytes / 1024f
-                String.format("%.0f KB", kb)
-            }
-        }
+        get() = formatStorageBytes(sizeBytes)
 }
 
 data class BurstGroup(
@@ -136,9 +128,9 @@ data class CategorySummary(
         get() {
             val mb = totalSizeBytes / (1024f * 1024f)
             return if (mb >= 1024) {
-                String.format("%.2f GB", mb / 1024f)
+                String.format(Locale.getDefault(), "%.2f GB", mb / 1024f)
             } else {
-                String.format("%.1f MB", mb)
+                String.format(Locale.getDefault(), "%.1f MB", mb)
             }
         }
 }
@@ -148,14 +140,22 @@ data class StorageStats(
     val totalItemsCleaned: Int = 0,
     val lastCleanupMillis: Long = 0L
 ) {
+    val rankTitleResId: Int
+        get() = when {
+            totalBytesFreed < 50L * 1024 * 1024 -> com.example.R.string.rank_storage_starter
+            totalBytesFreed < 250L * 1024 * 1024 -> com.example.R.string.rank_space_cadet
+            totalBytesFreed < 1024L * 1024 * 1024 -> com.example.R.string.rank_storage_hero
+            else -> com.example.R.string.rank_storage_master
+        }
+
     val formattedFreedStorage: String
         get() {
             val gb = totalBytesFreed / (1024f * 1024f * 1024f)
             return if (gb >= 1.0f) {
-                String.format("%.2f GB", gb)
+                String.format(Locale.getDefault(), "%.2f GB", gb)
             } else {
                 val mb = totalBytesFreed / (1024f * 1024f)
-                String.format("%.1f MB", mb)
+                String.format(Locale.getDefault(), "%.1f MB", mb)
             }
         }
 }
@@ -168,22 +168,49 @@ data class MonthlyCleanupStats(
         get() {
             val gb = bytesFreed / (1024f * 1024f * 1024f)
             return if (gb >= 1.0f) {
-                String.format("%.2f GB", gb)
+                String.format(Locale.getDefault(), "%.2f GB", gb)
             } else {
                 val mb = bytesFreed / (1024f * 1024f)
-                String.format("%.1f MB", mb)
+                String.format(Locale.getDefault(), "%.1f MB", mb)
             }
         }
 }
 
+internal fun startOfDayMillis(timestampMillis: Long): Long {
+    val cal = Calendar.getInstance().apply {
+        timeInMillis = timestampMillis
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+    return cal.timeInMillis
+}
+
+internal fun calculateUpdatedStreak(
+    currentStreak: Int,
+    lastCleanupMillis: Long,
+    nowMillis: Long = System.currentTimeMillis()
+): Int {
+    if (lastCleanupMillis <= 0L) return 1
+    val lastDayStart = startOfDayMillis(lastCleanupMillis)
+    val nowDayStart = startOfDayMillis(nowMillis)
+    val diffDays = Math.round((nowDayStart - lastDayStart).toDouble() / (24.0 * 60 * 60 * 1000))
+    return when {
+        diffDays <= 0L -> currentStreak.coerceAtLeast(1)
+        diffDays == 1L -> currentStreak.coerceAtLeast(0) + 1
+        else -> 1
+    }
+}
+
 internal fun startOfCurrentMonthMillis(nowMillis: Long = System.currentTimeMillis()): Long {
-    val cal = java.util.Calendar.getInstance().apply {
+    val cal = Calendar.getInstance().apply {
         timeInMillis = nowMillis
-        set(java.util.Calendar.DAY_OF_MONTH, 1)
-        set(java.util.Calendar.HOUR_OF_DAY, 0)
-        set(java.util.Calendar.MINUTE, 0)
-        set(java.util.Calendar.SECOND, 0)
-        set(java.util.Calendar.MILLISECOND, 0)
+        set(Calendar.DAY_OF_MONTH, 1)
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
     }
     return cal.timeInMillis
 }
@@ -223,11 +250,11 @@ data class CleanedMediaSummary(
 internal fun formatStorageBytes(bytes: Long): String {
     val mb = bytes / (1024f * 1024f)
     return if (mb >= 1024f) {
-        String.format("%.2f GB", mb / 1024f)
+        String.format(Locale.getDefault(), "%.2f GB", mb / 1024f)
     } else if (mb >= 1f || bytes == 0L) {
-        String.format("%.1f MB", mb)
+        String.format(Locale.getDefault(), "%.1f MB", mb)
     } else {
         val kb = bytes / 1024f
-        String.format("%.0f KB", kb)
+        String.format(Locale.getDefault(), "%.0f KB", kb)
     }
 }

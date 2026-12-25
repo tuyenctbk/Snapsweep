@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Privasi &amp; Keamanan</string>
-    <string name="privacy_info_subtitle">Pemindaian 100% Di Perangkat</string>
+    <string name="privacy_info_subtitle" formatted="false">Pemindaian 100% Di Perangkat</string>
     <string name="privacy_on_device_title">Tanpa Unggah Cloud</string>
     <string name="privacy_on_device_desc">Semua pemindaian dan pembersihan berjalan di ponsel Anda. Foto tidak pernah keluar dari perangkat.</string>
     <string name="privacy_files_scanned_title">Hanya File Lokal</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Penghemat Baterai</string>
-    <string name="power_saving_desc">Jeda pemindaian latar di bawah baterai 20%</string>
-    <string name="power_saving_status_active">Dijeda (baterai di bawah 20%)</string>
+    <string name="power_saving_desc" formatted="false">Jeda pemindaian latar di bawah baterai 20%</string>
+    <string name="power_saving_status_active" formatted="false">Dijeda (baterai di bawah 20%)</string>
     <string name="power_saving_status_normal">Aktif (baterai normal)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Temukan foto buram, tangkapan layar lama, duplikat, dan video besar dalam hitungan detik.</string>
     <string name="onboarding_badge_1">PEMBERSIH FOTO CEPAT</string>
 
-    <string name="onboarding_title_2">100% Pribadi &amp; Offline</string>
+    <string name="onboarding_title_2" formatted="false">100% Pribadi &amp; Offline</string>
     <string name="onboarding_sub_2">Foto Anda tetap di ponsel. Semuanya berjalan lokal tanpa unggahan.</string>
     <string name="onboarding_badge_2">TANPA UNGGAH CLOUD</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Panduan</string>
     <string name="reset_btn">Atur Ulang</string>
     <string name="rate_app_btn">Nilai Aplikasi</string>
-    <string name="privacy_seal_title">Pemindaian 100% Di Perangkat</string>
+    <string name="privacy_seal_title" formatted="false">Pemindaian 100% Di Perangkat</string>
     <string name="privacy_seal_desc">Foto tetap berada di perangkat Anda. Ketuk untuk detail.</string>
     <string name="info_btn">INFO</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">Ditemukan %1$d duplikat dan %2$d tangkapan layar</string>
     <string name="media_scan_notif_clean">Pemindaian selesai. Tidak ada sampah ditemukan.</string>
     <string name="power_saving_notif_title">Penghemat Baterai SnapSweep</string>
-    <string name="power_saving_notif_body">Pemindaian dijeda di bawah baterai 20%</string>
+    <string name="power_saving_notif_body" formatted="false">Pemindaian dijeda di bawah baterai 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Segarkan Pemindaian</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Siap memindai foto &amp; video</string>
     <string name="perm_card_partial_title">Memindai foto terpilih</string>
     <string name="perm_card_required_title">Izinkan Akses Foto &amp; Video</string>
-    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_offline_badge" formatted="false">100% OFFLINE</string>
     <string name="perm_card_granted_desc">Akses foto lokal penuh aktif. Semua pemindaian berjalan di ponsel Anda.</string>
     <string name="perm_card_partial_desc">Memindai foto pilihan Anda. Ketuk Kelola Foto untuk menambah lagi.</string>
     <string name="perm_card_required_desc">Izinkan akses foto untuk menemukan duplikat, foto buram, dan tangkapan layar lama. Semua berjalan offline.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d Dibersihkan • %2$s</string>
     <string name="header_scanning_mediastore">Memindai foto Anda…</string>
     <string name="header_analyzing_metadata">Memeriksa duplikat &amp; sampah</string>
-    <string name="header_privacy_strip">100% Offline • Pribadi • Tanpa Iklan</string>
+    <string name="header_privacy_strip" formatted="false">100% Offline • Pribadi • Tanpa Iklan</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">SEMUA BERSIH!</string>

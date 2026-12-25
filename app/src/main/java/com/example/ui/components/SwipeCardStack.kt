@@ -100,6 +100,7 @@ fun SwipeCardStack(
     onZoom: (MediaItem) -> Unit,
     canUndo: Boolean,
     modifier: Modifier = Modifier,
+    lastSwipeWasTrash: Boolean = true,
     onScanAgain: (() -> Unit)? = null
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -236,6 +237,7 @@ fun SwipeCardStack(
 
         val offsetX = remember(currentIndex) { Animatable(0f) }
         val offsetY = remember(currentIndex) { Animatable(0f) }
+        var isAnimatingOut by remember(currentIndex) { mutableStateOf(false) }
 
         val rotation = (offsetX.value / 20f).coerceIn(-25f, 25f)
         val swipeThreshold = 300f
@@ -282,8 +284,10 @@ fun SwipeCardStack(
                     .pointerInput(currentIndex) {
                         detectDragGestures(
                             onDragEnd = {
+                                if (isAnimatingOut) return@detectDragGestures
                                 if (offsetX.value > swipeThreshold) {
                                     // Swipe Right (Keep)
+                                    isAnimatingOut = true
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     coroutineScope.launch {
                                         offsetX.animateTo(1000f, tween(200))
@@ -291,6 +295,7 @@ fun SwipeCardStack(
                                     }
                                 } else if (offsetX.value < -swipeThreshold) {
                                     // Swipe Left (Trash)
+                                    isAnimatingOut = true
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     coroutineScope.launch {
                                         offsetX.animateTo(-1000f, tween(200))
@@ -404,7 +409,7 @@ fun SwipeCardStack(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = stringResource(R.string.item_moved_to_trash),
+                        text = stringResource(if (lastSwipeWasTrash) R.string.item_moved_to_trash else R.string.undo_last_swipe),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -453,6 +458,8 @@ fun SwipeCardStack(
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.error)
                     .clickable {
+                        if (isAnimatingOut) return@clickable
+                        isAnimatingOut = true
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         coroutineScope.launch {
                             offsetX.animateTo(-1000f, tween(200))
@@ -499,6 +506,8 @@ fun SwipeCardStack(
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.secondary)
                     .clickable {
+                        if (isAnimatingOut) return@clickable
+                        isAnimatingOut = true
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         coroutineScope.launch {
                             offsetX.animateTo(1000f, tween(200))
@@ -746,7 +755,7 @@ fun MediaCardView(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = stringResource(R.string.card_blur_metric, String.format("%.1f", item.blurScore)),
+                                text = stringResource(R.string.card_blur_metric, String.format(Locale.getDefault(), "%.1f", item.blurScore)),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.error
                             )
@@ -814,7 +823,7 @@ fun MediaCardView(
                         MetadataItemRow(label = stringResource(R.string.category), value = stringResource(item.category.titleResId))
                         
                         if (item.blurScore > 0f) {
-                            MetadataItemRow(label = stringResource(R.string.blur_metric), value = String.format("%.2f", item.blurScore))
+                            MetadataItemRow(label = stringResource(R.string.blur_metric), value = String.format(Locale.getDefault(), "%.2f", item.blurScore))
                         }
                     }
                 }

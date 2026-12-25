@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
@@ -44,6 +45,7 @@ import com.example.ui.screens.ScanResultsScreen
 import com.example.ui.screens.SwipeCleanerScreen
 import com.example.ui.theme.SnapSweepTheme
 import com.example.ui.viewmodel.MainViewModel
+import com.example.ui.viewmodel.SwipeAction
 
 private const val ROUTE_ONBOARDING = "onboarding"
 private const val ROUTE_DASHBOARD = "dashboard"
@@ -80,9 +82,9 @@ class MainActivity : ComponentActivity() {
 
                 val navController = rememberNavController()
 
-                // Refresh permissions when user returns from system Settings
+                // Refresh permissions & power state when user returns from system Settings
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-                    viewModel.checkPermissions(context)
+                    viewModel.onAppResumed(context)
                 }
 
                 val permissionLauncher = rememberLauncherForActivityResult(
@@ -142,6 +144,13 @@ class MainActivity : ComponentActivity() {
                         ) {
                             permissionsNeeded.add(Manifest.permission.READ_EXTERNAL_STORAGE)
                         }
+                        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q &&
+                            ContextCompat.checkSelfPermission(
+                                context, Manifest.permission.WRITE_EXTERNAL_STORAGE
+                            ) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            permissionsNeeded.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        }
                     }
 
                     if (permissionsNeeded.isNotEmpty()) {
@@ -190,6 +199,7 @@ class MainActivity : ComponentActivity() {
 
                 LaunchedEffect(uiState.pendingDeleteIntentSender) {
                     uiState.pendingDeleteIntentSender?.let { sender ->
+                        viewModel.consumePendingDeleteIntentSender()
                         try {
                             deleteRequestLauncher.launch(
                                 IntentSenderRequest.Builder(sender).build()
@@ -202,7 +212,9 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-                val startDestination = if (uiState.showOnboarding) ROUTE_ONBOARDING else ROUTE_DASHBOARD
+                val startDestination = remember {
+                    if (uiState.showOnboarding) ROUTE_ONBOARDING else ROUTE_DASHBOARD
+                }
 
                 NavHost(
                     navController = navController,
@@ -239,6 +251,7 @@ class MainActivity : ComponentActivity() {
                             bgWorkerMessage = uiState.bgWorkerMessage,
                             showBulkCleanDialog = uiState.showBulkCleanDialog,
                             cleanupStreakDays = uiState.cleanupStreakDays,
+                            galleryRefreshKey = uiState.galleryRefreshKey,
                             onRunBackgroundWorker = { viewModel.triggerBackgroundScan(context) },
                             onRequestPermission = { requestGalleryPermissions() },
                             onRefreshScan = { viewModel.scan(context) },
@@ -271,6 +284,7 @@ class MainActivity : ComponentActivity() {
                                 currentIndex = uiState.activeIndex,
                                 pendingTrashCount = uiState.pendingTrash.size,
                                 canUndo = uiState.swipeHistory.isNotEmpty(),
+                                lastSwipeWasTrash = uiState.swipeHistory.lastOrNull() is SwipeAction.Trashed,
                                 onBack = {
                                     viewModel.closeCategoryCleaner()
                                     navController.popBackStack()

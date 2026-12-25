@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Приватність і безпека</string>
-    <string name="privacy_info_subtitle">100% на пристрої</string>
+    <string name="privacy_info_subtitle" formatted="false">100% на пристрої</string>
     <string name="privacy_on_device_title">Без завантаження у хмару</string>
     <string name="privacy_on_device_desc">Сканування й очищення відбуваються лише на телефоні. Фото не залишають пристрій.</string>
     <string name="privacy_files_scanned_title">Лише локальні файли</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Економія заряду</string>
-    <string name="power_saving_desc">Призупиняти фоновий пошук за заряду нижче 20%</string>
-    <string name="power_saving_status_active">Призупинено (заряд нижче 20%)</string>
+    <string name="power_saving_desc" formatted="false">Призупиняти фоновий пошук за заряду нижче 20%</string>
+    <string name="power_saving_status_active" formatted="false">Призупинено (заряд нижче 20%)</string>
     <string name="power_saving_status_normal">Активно (заряд у нормі)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Знаходьте розмиті кадри, старі скриншоти, дублікати й великі відео за секунди.</string>
     <string name="onboarding_badge_1">ШВИДКЕ ОЧИЩЕННЯ ФОТО</string>
 
-    <string name="onboarding_title_2">100% приватно й офлайн</string>
+    <string name="onboarding_title_2" formatted="false">100% приватно й офлайн</string>
     <string name="onboarding_sub_2">Ваші фото залишаються на телефоні. Усе працює локально без завантажень.</string>
     <string name="onboarding_badge_2">БЕЗ ХМАРНИХ ЗАВАНТАЖЕНЬ</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Посібник</string>
     <string name="reset_btn">Скинути</string>
     <string name="rate_app_btn">Оцінити додаток</string>
-    <string name="privacy_seal_title">100% на пристрої</string>
+    <string name="privacy_seal_title" formatted="false">100% на пристрої</string>
     <string name="privacy_seal_desc">Фото залишаються на пристрої. Торкніться для деталей.</string>
     <string name="info_btn">ІНФО</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">Знайдено %1$d дублікатів і %2$d скриншотів</string>
     <string name="media_scan_notif_clean">Сканування завершено. Зайвого не знайдено.</string>
     <string name="power_saving_notif_title">Економія заряду SnapSweep</string>
-    <string name="power_saving_notif_body">Пошук призупинено при заряді нижче 20%</string>
+    <string name="power_saving_notif_body" formatted="false">Пошук призупинено при заряді нижче 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Оновити пошук</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Готово до сканування фото й відео</string>
     <string name="perm_card_partial_title">Сканування вибраних фото</string>
     <string name="perm_card_required_title">Надайте доступ до фото й відео</string>
-    <string name="perm_card_offline_badge">100% ОФЛАЙН</string>
+    <string name="perm_card_offline_badge" formatted="false">100% ОФЛАЙН</string>
     <string name="perm_card_granted_desc">Повний локальний доступ увімкнено. Усе сканується на телефоні.</string>
     <string name="perm_card_partial_desc">Скануються вибрані фото. Торкніться «Керувати фото», щоб додати ще.</string>
     <string name="perm_card_required_desc">Надайте доступ до фото для пошуку дублікатів, розмитих кадрів і старих скриншотів. Усе працює офлайн.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">Очищено: %1$d • %2$s</string>
     <string name="header_scanning_mediastore">Скануємо ваші фото…</string>
     <string name="header_analyzing_metadata">Пошук дублікатів і зайвого</string>
-    <string name="header_privacy_strip">100% Офлайн • Приватно • Без реклами</string>
+    <string name="header_privacy_strip" formatted="false">100% Офлайн • Приватно • Без реклами</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">УСЕ ЧИСТО!</string>

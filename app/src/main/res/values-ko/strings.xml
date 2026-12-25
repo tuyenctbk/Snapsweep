@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">개인정보 보호</string>
-    <string name="privacy_info_subtitle">100% 기기 내 스캔</string>
+    <string name="privacy_info_subtitle" formatted="false">100% 기기 내 스캔</string>
     <string name="privacy_on_device_title">클라우드 업로드 없음</string>
     <string name="privacy_on_device_desc">모든 스캔과 정리는 휴대폰에서 실행됩니다. 사진이 외부로 전송되지 않습니다.</string>
     <string name="privacy_files_scanned_title">로컬 파일만 확인</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">배터리 절약</string>
-    <string name="power_saving_desc">배터리 20% 미만 시 백그라운드 스캔 일시중지</string>
-    <string name="power_saving_status_active">일시중지됨 (배터리 20% 미만)</string>
+    <string name="power_saving_desc" formatted="false">배터리 20% 미만 시 백그라운드 스캔 일시중지</string>
+    <string name="power_saving_status_active" formatted="false">일시중지됨 (배터리 20% 미만)</string>
     <string name="power_saving_status_normal">활성 (배터리 정상)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">흐린 사진, 오래된 스크린샷, 중복 사진, 대용량 영상을 몇 초 만에 찾으세요.</string>
     <string name="onboarding_badge_1">빠른 사진 정리</string>
 
-    <string name="onboarding_title_2">100% 오프라인 보호</string>
+    <string name="onboarding_title_2" formatted="false">100% 오프라인 보호</string>
     <string name="onboarding_sub_2">사진은 기기에만 안전하게 남습니다. 모든 작업이 오프라인으로 작동합니다.</string>
     <string name="onboarding_badge_2">서버 전송 없음</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">가이드</string>
     <string name="reset_btn">초기화</string>
     <string name="rate_app_btn">앱 평가</string>
-    <string name="privacy_seal_title">100% 기기 내 스캔</string>
+    <string name="privacy_seal_title" formatted="false">100% 기기 내 스캔</string>
     <string name="privacy_seal_desc">사진이 외부로 나가지 않습니다. 탭하여 확인.</string>
     <string name="info_btn">정보</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">중복 %1$d개, 스크린샷 %2$d개 발견</string>
     <string name="media_scan_notif_clean">스캔 완료. 정리할 항목 없음.</string>
     <string name="power_saving_notif_title">SnapSweep 배터리 절약</string>
-    <string name="power_saving_notif_body">배터리 20% 미만으로 일시중지됨</string>
+    <string name="power_saving_notif_body" formatted="false">배터리 20% 미만으로 일시중지됨</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">새로고침</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">사진 및 동영상 스캔 준비 완료</string>
     <string name="perm_card_partial_title">선택한 사진 스캔 중</string>
     <string name="perm_card_required_title">사진 및 동영상 접근 허용</string>
-    <string name="perm_card_offline_badge">100% 오프라인</string>
+    <string name="perm_card_offline_badge" formatted="false">100% 오프라인</string>
     <string name="perm_card_granted_desc">전체 사진 접근이 켜졌습니다. 모든 스캔은 기기에서 실행됩니다.</string>
     <string name="perm_card_partial_desc">선택한 사진을 스캔 중입니다. 사진 관리를 눌러 더 추가할 수 있습니다.</string>
     <string name="perm_card_required_desc">중복, 흐린 사진, 오래된 스크린샷을 찾으려면 접근을 허용하세요. 100% 오프라인으로 작동합니다.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d개 정리 • %2$s</string>
     <string name="header_scanning_mediastore">사진 스캔 중…</string>
     <string name="header_analyzing_metadata">중복 및 불필요 파일 확인 중</string>
-    <string name="header_privacy_strip">100% 오프라인 • 개인정보 보호 • 광고 없음</string>
+    <string name="header_privacy_strip" formatted="false">100% 오프라인 • 개인정보 보호 • 광고 없음</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">정리 완료!</string>

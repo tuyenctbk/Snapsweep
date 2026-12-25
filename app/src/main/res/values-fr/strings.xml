@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Confidentialité</string>
-    <string name="privacy_info_subtitle">Analyse 100 % locale</string>
+    <string name="privacy_info_subtitle" formatted="false">Analyse 100 % locale</string>
     <string name="privacy_on_device_title">Zéro envoi cloud</string>
     <string name="privacy_on_device_desc">L\'analyse et le tri restent sur votre téléphone. Aucune photo n\'est envoyée.</string>
     <string name="privacy_files_scanned_title">Fichiers locaux</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Économie d\'énergie</string>
-    <string name="power_saving_desc">Mettre en pause sous 20 % de batterie</string>
-    <string name="power_saving_status_active">En pause (batterie &lt; 20 %)</string>
+    <string name="power_saving_desc" formatted="false">Mettre en pause sous 20 % de batterie</string>
+    <string name="power_saving_status_active" formatted="false">En pause (batterie &lt; 20 %)</string>
     <string name="power_saving_status_normal">Actif (batterie normale)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Repérez photos floues, vieilles captures, doublons et grosses vidéos en secondes.</string>
     <string name="onboarding_badge_1">NETTOYEUR RAPIDE</string>
 
-    <string name="onboarding_title_2">100 % privé et hors ligne</string>
+    <string name="onboarding_title_2" formatted="false">100 % privé et hors ligne</string>
     <string name="onboarding_sub_2">Vos photos restent sur votre appareil. Tout fonctionne sans internet.</string>
     <string name="onboarding_badge_2">ZÉRO CLOUD</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Guide</string>
     <string name="reset_btn">Réinitialiser</string>
     <string name="rate_app_btn">Noter</string>
-    <string name="privacy_seal_title">Analyse 100 % locale</string>
+    <string name="privacy_seal_title" formatted="false">Analyse 100 % locale</string>
     <string name="privacy_seal_desc">Vos photos restent sur l\'appareil. Appuyez pour voir.</string>
     <string name="info_btn">INFO</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">%1$d doublons et %2$d captures trouvés</string>
     <string name="media_scan_notif_clean">Analyse terminée. Aucun encombrement.</string>
     <string name="power_saving_notif_title">Économie d\'énergie</string>
-    <string name="power_saving_notif_body">Analyse en pause sous 20 % de batterie</string>
+    <string name="power_saving_notif_body" formatted="false">Analyse en pause sous 20 % de batterie</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Actualiser</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Prêt à analyser</string>
     <string name="perm_card_partial_title">Analyse des photos choisies</string>
     <string name="perm_card_required_title">Autoriser photos et vidéos</string>
-    <string name="perm_card_offline_badge">100 % HORS LIGNE</string>
+    <string name="perm_card_offline_badge" formatted="false">100 % HORS LIGNE</string>
     <string name="perm_card_granted_desc">Accès complet actif. Tout s\'analyse sur votre téléphone.</string>
     <string name="perm_card_partial_desc">Analyse des photos choisies. Appuyez sur Gérer pour en ajouter.</string>
     <string name="perm_card_required_desc">Autorisez l\'accès pour trouver doublons, photos floues et captures. Tout est hors ligne.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d triés • %2$s</string>
     <string name="header_scanning_mediastore">Analyse de vos photos…</string>
     <string name="header_analyzing_metadata">Recherche de doublons et flous</string>
-    <string name="header_privacy_strip">100 % hors ligne • Privé • Sans pub</string>
+    <string name="header_privacy_strip" formatted="false">100 % hors ligne • Privé • Sans pub</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">TOUT EST PROPRE !</string>

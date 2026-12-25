@@ -78,6 +78,7 @@ fun SwipeCleanerScreen(
     currentIndex: Int,
     pendingTrashCount: Int,
     canUndo: Boolean,
+    lastSwipeWasTrash: Boolean = true,
     onBack: () -> Unit,
     onSelectCategory: (MediaCategory) -> Unit = {},
     onSelectSortOption: (SmartSortOption) -> Unit = {},
@@ -348,6 +349,7 @@ fun SwipeCleanerScreen(
                     onUndo = onUndo,
                     onZoom = onZoom,
                     canUndo = canUndo,
+                    lastSwipeWasTrash = lastSwipeWasTrash,
                     onScanAgain = onScanAgain
                 )
             }

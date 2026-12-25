@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">プライバシー</string>
-    <string name="privacy_info_subtitle">100% 端末内でスキャン</string>
+    <string name="privacy_info_subtitle" formatted="false">100% 端末内でスキャン</string>
     <string name="privacy_on_device_title">クラウド送信なし</string>
     <string name="privacy_on_device_desc">スキャンと整理はすべて端末内で実行。写真が外部に送られることはありません。</string>
     <string name="privacy_files_scanned_title">端末内ファイルのみ</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">省電力モード</string>
-    <string name="power_saving_desc">電池残量20%未満でバックグラウンド処理を停止</string>
-    <string name="power_saving_status_active">一時停止中（電池20%未満）</string>
+    <string name="power_saving_desc" formatted="false">電池残量20%未満でバックグラウンド処理を停止</string>
+    <string name="power_saving_status_active" formatted="false">一時停止中（電池20%未満）</string>
     <string name="power_saving_status_normal">有効（電池残量正常）</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">ピンボケ写真、古いスクショ、重複画像、大容量動画を数秒で検出。</string>
     <string name="onboarding_badge_1">高速写真クリーナー</string>
 
-    <string name="onboarding_title_2">100% オフライン保護</string>
+    <string name="onboarding_title_2" formatted="false">100% オフライン保護</string>
     <string name="onboarding_sub_2">写真は端末から出ません。すべてオフラインで安全に処理されます。</string>
     <string name="onboarding_badge_2">クラウド送信ゼロ</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">ガイド</string>
     <string name="reset_btn">リセット</string>
     <string name="rate_app_btn">評価する</string>
-    <string name="privacy_seal_title">100% 端末内スキャン</string>
+    <string name="privacy_seal_title" formatted="false">100% 端末内スキャン</string>
     <string name="privacy_seal_desc">写真は外部送信されません。詳細を表示。</string>
     <string name="info_btn">詳細</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">重複 %1$d 件、スクショ %2$d 件を検出</string>
     <string name="media_scan_notif_clean">スキャン完了。不要ファイルなし。</string>
     <string name="power_saving_notif_title">SnapSweep 省電力</string>
-    <string name="power_saving_notif_body">電池20%未満のため一時停止しました</string>
+    <string name="power_saving_notif_body" formatted="false">電池20%未満のため一時停止しました</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">再スキャン</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">スキャンの準備完了</string>
     <string name="perm_card_partial_title">選択した写真をスキャン</string>
     <string name="perm_card_required_title">写真・動画へのアクセス</string>
-    <string name="perm_card_offline_badge">100% オフライン</string>
+    <string name="perm_card_offline_badge" formatted="false">100% オフライン</string>
     <string name="perm_card_granted_desc">すべての写真にアクセス可能。端末内で安全に解析します。</string>
     <string name="perm_card_partial_desc">選んだ写真のみスキャンします。「写真を管理」から追加できます。</string>
     <string name="perm_card_required_desc">重複・ピンボケ・古いスクショを見つけるためアクセスを許可してください。</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d 件整理 • %2$s</string>
     <string name="header_scanning_mediastore">写真をスキャン中…</string>
     <string name="header_analyzing_metadata">重複と不要ファイルを検索中</string>
-    <string name="header_privacy_strip">100% オフライン • 非送信 • 広告なし</string>
+    <string name="header_privacy_strip" formatted="false">100% オフライン • 非送信 • 広告なし</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">整理完了！</string>

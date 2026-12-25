@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">الخصوصية والأمان</string>
-    <string name="privacy_info_subtitle">فحص 100% على الجهاز</string>
+    <string name="privacy_info_subtitle" formatted="false">فحص 100% على الجهاز</string>
     <string name="privacy_on_device_title">بلا رفع للسحابة</string>
     <string name="privacy_on_device_desc">يتم الفحص والتنظيف على هاتفك فقط. صورك لا تغادر جهازك أبداً.</string>
     <string name="privacy_files_scanned_title">ملفات محلية فقط</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">موفر البطارية</string>
-    <string name="power_saving_desc">إيقاف الفحص في الخلفية عند انخفاض البطارية عن 20%</string>
-    <string name="power_saving_status_active">متوقف مؤقتاً (البطارية أقل من 20%)</string>
+    <string name="power_saving_desc" formatted="false">إيقاف الفحص في الخلفية عند انخفاض البطارية عن 20%</string>
+    <string name="power_saving_status_active" formatted="false">متوقف مؤقتاً (البطارية أقل من 20%)</string>
     <string name="power_saving_status_normal">نشط (البطارية طبيعية)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">اعثر على الصور الضبابية ولقطات الشاشة القديمة والمكررة والفيديوهات الكبيرة في ثوانٍ.</string>
     <string name="onboarding_badge_1">منظف صور سريع</string>
 
-    <string name="onboarding_title_2">خاص 100% ودون إنترنت</string>
+    <string name="onboarding_title_2" formatted="false">خاص 100% ودون إنترنت</string>
     <string name="onboarding_sub_2">صورك تبقى على هاتفك. يعمل كل شيء محلياً دون أي رفع.</string>
     <string name="onboarding_badge_2">بلا رفع للسحابة</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">الدليل</string>
     <string name="reset_btn">إعادة ضبط</string>
     <string name="rate_app_btn">تقييم التطبيق</string>
-    <string name="privacy_seal_title">فحص 100% على الجهاز</string>
+    <string name="privacy_seal_title" formatted="false">فحص 100% على الجهاز</string>
     <string name="privacy_seal_desc">تبقى الصور على جهازك. انقر للتفاصيل.</string>
     <string name="info_btn">معلومات</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">تم العثور على %1$d مكررة و%2$d لقطة شاشة</string>
     <string name="media_scan_notif_clean">اكتمل الفحص. لا توجد ملفات زائدة.</string>
     <string name="power_saving_notif_title">موفر البطارية SnapSweep</string>
-    <string name="power_saving_notif_body">توقف الفحص لانخفاض البطارية دون 20%</string>
+    <string name="power_saving_notif_body" formatted="false">توقف الفحص لانخفاض البطارية دون 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">تحديث الفحص</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">جاهز لفحص الصور والفيديو</string>
     <string name="perm_card_partial_title">جارٍ فحص الصور المحددة</string>
     <string name="perm_card_required_title">اسمح بالوصول للصور والفيديو</string>
-    <string name="perm_card_offline_badge">100% دون إنترنت</string>
+    <string name="perm_card_offline_badge" formatted="false">100% دون إنترنت</string>
     <string name="perm_card_granted_desc">الوصول الكامل للصور المحلية نشط. يتم الفحص على هاتفك.</string>
     <string name="perm_card_partial_desc">جارٍ فحص صورك المحددة. انقر على إدارة الصور لإضافة المزيد.</string>
     <string name="perm_card_required_desc">اسمح بالوصول للصور للعثور على المكررة والضبابية ولقطات الشاشة القديمة. كل شيء يعمل دون إنترنت.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">نظّف %1$d • %2$s</string>
     <string name="header_scanning_mediastore">جارٍ فحص صورك…</string>
     <string name="header_analyzing_metadata">البحث عن المكررات والفوضى</string>
-    <string name="header_privacy_strip">100% دون إنترنت • خاص • بلا إعلانات</string>
+    <string name="header_privacy_strip" formatted="false">100% دون إنترنت • خاص • بلا إعلانات</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">كل شيء نظيف!</string>

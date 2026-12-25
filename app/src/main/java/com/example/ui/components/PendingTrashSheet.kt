@@ -66,6 +66,7 @@ import com.example.data.local.CleanupRecordEntity
 import com.example.data.model.KeptMediaDisplayItem
 import com.example.data.model.MediaCategory
 import com.example.data.model.MediaItem
+import com.example.data.model.formatStorageBytes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -645,11 +646,6 @@ private fun EmptyTabMessage(text: String) {
 @Composable
 private fun rememberFormattedSize(bytes: Long): String {
     return remember(bytes) {
-        val mb = bytes / (1024f * 1024f)
-        if (mb >= 1024) {
-            String.format("%.2f GB", mb / 1024f)
-        } else {
-            String.format("%.1f MB", mb)
-        }
+        formatStorageBytes(bytes)
     }
 }

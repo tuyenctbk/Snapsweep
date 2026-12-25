@@ -106,17 +106,7 @@ data class LocalPhotoItem(
     val isScreenshot: Boolean = false
 ) {
     val formattedSize: String
-        get() {
-            val mb = sizeBytes / (1024f * 1024f)
-            return if (mb >= 1024) {
-                String.format("%.2f GB", mb / 1024f)
-            } else if (mb >= 1) {
-                String.format("%.1f MB", mb)
-            } else {
-                val kb = sizeBytes / 1024f
-                String.format("%.0f KB", kb)
-            }
-        }
+        get() = formatStorageBytes(sizeBytes)
 }
 
 enum class GalleryGroupMode {
@@ -359,6 +349,7 @@ fun PhotoGallery(
                     .minimumInteractiveComponentSize()
                     .clickable {
                         isSelectionMode = true
+                        filterMode = GalleryFilterMode.LOW_QUALITY
                         val lowQualityPhotos = photos.filter { it.isLowQuality }
                         selectedPhotos.clear()
                         selectedPhotos.addAll(lowQualityPhotos)
@@ -695,6 +686,7 @@ fun PhotoGallery(
                             onClick = {
                                 showDeleteConfirmation = false
                                 val uris = selectedPhotos.map { it.uri }
+                                if (uris.isEmpty()) return@TextButton
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                     try {
                                         val pendingIntent = MediaStore.createDeleteRequest(context.contentResolver, uris)

@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">ความเป็นส่วนตัวและความปลอดภัย</string>
-    <string name="privacy_info_subtitle">สแกนบนอุปกรณ์ 100%</string>
+    <string name="privacy_info_subtitle" formatted="false">สแกนบนอุปกรณ์ 100%</string>
     <string name="privacy_on_device_title">ไม่อัปโหลดขึ้นคลาวด์</string>
     <string name="privacy_on_device_desc">การสแกนและการล้างข้อมูลทั้งหมดทำงานบนโทรศัพท์ รูปภาพจะไม่ออกจากอุปกรณ์ของคุณ</string>
     <string name="privacy_files_scanned_title">ไฟล์ในเครื่องเท่านั้น</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">ประหยัดแบตเตอรี่</string>
-    <string name="power_saving_desc">หยุดสแกนเบื้องหลังชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
-    <string name="power_saving_status_active">หยุดชั่วคราว (แบตเตอรี่ต่ำกว่า 20%)</string>
+    <string name="power_saving_desc" formatted="false">หยุดสแกนเบื้องหลังชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
+    <string name="power_saving_status_active" formatted="false">หยุดชั่วคราว (แบตเตอรี่ต่ำกว่า 20%)</string>
     <string name="power_saving_status_normal">ทำงานอยู่ (แบตเตอรี่ปกติ)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">ค้นหารูปเบลอ ภาพหน้าจอเก่า รูปซ้ำ และวิดีโอขนาดใหญ่ได้ในไม่กี่วินาที</string>
     <string name="onboarding_badge_1">ตัวล้างรูปภาพรวดเร็ว</string>
 
-    <string name="onboarding_title_2">ส่วนตัว 100% และออฟไลน์</string>
+    <string name="onboarding_title_2" formatted="false">ส่วนตัว 100% และออฟไลน์</string>
     <string name="onboarding_sub_2">รูปภาพของคุณอยู่บนโทรศัพท์ ทำงานในเครื่องทั้งหมดโดยไม่อัปโหลด</string>
     <string name="onboarding_badge_2">ไม่อัปโหลดขึ้นคลาวด์</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">คู่มือ</string>
     <string name="reset_btn">รีเซ็ต</string>
     <string name="rate_app_btn">ให้คะแนนแอป</string>
-    <string name="privacy_seal_title">สแกนบนอุปกรณ์ 100%</string>
+    <string name="privacy_seal_title" formatted="false">สแกนบนอุปกรณ์ 100%</string>
     <string name="privacy_seal_desc">รูปภาพอยู่บนอุปกรณ์ของคุณ แตะเพื่อดูรายละเอียด</string>
     <string name="info_btn">ข้อมูล</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">พบไฟล์ซ้ำ %1$d และภาพหน้าจอ %2$d</string>
     <string name="media_scan_notif_clean">สแกนเสร็จสิ้น ไม่พบไฟล์ขยะ</string>
     <string name="power_saving_notif_title">ประหยัดแบตเตอรี่ SnapSweep</string>
-    <string name="power_saving_notif_body">หยุดสแกนชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
+    <string name="power_saving_notif_body" formatted="false">หยุดสแกนชั่วคราวเมื่อแบตเตอรี่ต่ำกว่า 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">รีเฟรชการสแกน</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">พร้อมสแกนรูปภาพและวิดีโอ</string>
     <string name="perm_card_partial_title">กำลังสแกนรูปภาพที่เลือก</string>
     <string name="perm_card_required_title">อนุญาตการเข้าถึงรูปและวิดีโอ</string>
-    <string name="perm_card_offline_badge">ออฟไลน์ 100%</string>
+    <string name="perm_card_offline_badge" formatted="false">ออฟไลน์ 100%</string>
     <string name="perm_card_granted_desc">สิทธิ์เข้าถึงรูปในเครื่องทั้งหมดทำงานอยู่ ทุกอย่างสแกนบนโทรศัพท์ของคุณ</string>
     <string name="perm_card_partial_desc">กำลังสแกนรูปที่คุณเลือก แตะจัดการรูปภาพเพื่อเพิ่ม</string>
     <string name="perm_card_required_desc">อนุญาตการเข้าถึงรูปภาพเพื่อค้นหารูปซ้ำ รูปเบลอ และภาพหน้าจอเก่า ทุกอย่างทำงานออฟไลน์</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">ล้างแล้ว %1$d • %2$s</string>
     <string name="header_scanning_mediastore">กำลังสแกนรูปภาพของคุณ…</string>
     <string name="header_analyzing_metadata">กำลังตรวจหารูปซ้ำและขยะ</string>
-    <string name="header_privacy_strip">ออฟไลน์ 100% • ส่วนตัว • ไร้โฆษณา</string>
+    <string name="header_privacy_strip" formatted="false">ออฟไลน์ 100% • ส่วนตัว • ไร้โฆษณา</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">สะอาดหมดจด!</string>

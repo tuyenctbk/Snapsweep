@@ -29,6 +29,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -156,7 +157,7 @@ class MediaScanWorker(
                                         R.string.worker_reason_screenshot,
                                         item.width,
                                         item.height,
-                                        String.format("%.2f", itemRatio)
+                                        String.format(Locale.getDefault(), "%.2f", itemRatio)
                                     ),
                                     taggedAtMillis = System.currentTimeMillis()
                                 )
@@ -166,7 +167,8 @@ class MediaScanWorker(
                 }
             }
 
-            // Store tagged entities in Room database
+            // Replace tagged entities atomically so deleted/cleaned items do not remain stale
+            cleanupDao.clearTaggedMedia()
             if (taggedList.isNotEmpty()) {
                 cleanupDao.insertTaggedMedia(taggedList)
             }

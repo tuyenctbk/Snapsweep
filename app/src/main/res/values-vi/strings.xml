@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Quyền riêng tư</string>
-    <string name="privacy_info_subtitle">Quét 100% trên máy</string>
+    <string name="privacy_info_subtitle" formatted="false">Quét 100% trên máy</string>
     <string name="privacy_on_device_title">Không tải lên mạng</string>
     <string name="privacy_on_device_desc">Mọi thao tác quét và dọn chạy ngay trên điện thoại. Ảnh không rời khỏi máy.</string>
     <string name="privacy_files_scanned_title">Chỉ quét tệp trên máy</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Tiết kiệm pin</string>
-    <string name="power_saving_desc">Tạm dừng quét nền khi pin dưới 20%</string>
-    <string name="power_saving_status_active">Đang tạm dừng (pin dưới 20%)</string>
+    <string name="power_saving_desc" formatted="false">Tạm dừng quét nền khi pin dưới 20%</string>
+    <string name="power_saving_status_active" formatted="false">Đang tạm dừng (pin dưới 20%)</string>
     <string name="power_saving_status_normal">Đang bật (pin ổn định)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Tìm ảnh mờ, ảnh chụp màn hình cũ, ảnh trùng và video lớn trong vài giây.</string>
     <string name="onboarding_badge_1">DỌN ẢNH NHANH</string>
 
-    <string name="onboarding_title_2">100% riêng tư &amp; ngoại tuyến</string>
+    <string name="onboarding_title_2" formatted="false">100% riêng tư &amp; ngoại tuyến</string>
     <string name="onboarding_sub_2">Ảnh luôn ở trên máy bạn. Mọi thứ hoạt động ngoại tuyến.</string>
     <string name="onboarding_badge_2">KHÔNG TẢI LÊN MẠNG</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Hướng dẫn</string>
     <string name="reset_btn">Đặt lại</string>
     <string name="rate_app_btn">Đánh giá</string>
-    <string name="privacy_seal_title">Quét 100% trên máy</string>
+    <string name="privacy_seal_title" formatted="false">Quét 100% trên máy</string>
     <string name="privacy_seal_desc">Ảnh luôn ở trên máy. Chạm để xem.</string>
     <string name="info_btn">CHI TIẾT</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">Tìm thấy %1$d ảnh trùng và %2$d ảnh chụp</string>
     <string name="media_scan_notif_clean">Quét xong. Không có ảnh rác.</string>
     <string name="power_saving_notif_title">Tiết kiệm pin SnapSweep</string>
-    <string name="power_saving_notif_body">Tạm dừng quét khi pin dưới 20%</string>
+    <string name="power_saving_notif_body" formatted="false">Tạm dừng quét khi pin dưới 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Quét lại</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Sẵn sàng quét ảnh &amp; video</string>
     <string name="perm_card_partial_title">Đang quét ảnh đã chọn</string>
     <string name="perm_card_required_title">Cho phép truy cập ảnh</string>
-    <string name="perm_card_offline_badge">100% NGOẠI TUYẾN</string>
+    <string name="perm_card_offline_badge" formatted="false">100% NGOẠI TUYẾN</string>
     <string name="perm_card_granted_desc">Đã bật quyền đọc ảnh. Mọi thứ quét ngay trên máy.</string>
     <string name="perm_card_partial_desc">Đang quét ảnh bạn đã chọn. Chạm Quản lý để thêm ảnh.</string>
     <string name="perm_card_required_desc">Cho phép xem ảnh để tìm ảnh trùng, ảnh mờ và ảnh chụp cũ. Hoàn toàn ngoại tuyến.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">Đã dọn %1$d • %2$s</string>
     <string name="header_scanning_mediastore">Đang quét ảnh…</string>
     <string name="header_analyzing_metadata">Đang tìm ảnh trùng &amp; ảnh rác</string>
-    <string name="header_privacy_strip">100% Ngoại tuyến • Riêng tư • Không quảng cáo</string>
+    <string name="header_privacy_strip" formatted="false">100% Ngoại tuyến • Riêng tư • Không quảng cáo</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">SẠCH SẼ!</string>

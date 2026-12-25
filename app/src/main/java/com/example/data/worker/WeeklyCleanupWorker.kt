@@ -99,7 +99,7 @@ class WeeklyCleanupWorker(
 
             var didNotify = false
             if (totalClutterCount >= threshold) {
-                didNotify = showWeeklyNotification(totalClutterCount, screenshotCount + duplicateCount, blurryCount)
+                didNotify = showWeeklyNotification(totalClutterCount, screenshotCount, blurryCount)
             }
 
             Result.success(

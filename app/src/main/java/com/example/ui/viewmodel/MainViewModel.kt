@@ -30,6 +30,7 @@ import com.example.data.model.MediaItem
 import com.example.data.model.MonthlyCleanupStats
 import com.example.data.model.ScanThresholds
 import com.example.data.model.StorageStats
+import com.example.data.model.calculateUpdatedStreak
 import com.example.data.model.formatStorageBytes
 import com.example.data.model.startOfCurrentMonthMillis
 import com.example.data.scanner.MediaScannerRepository
@@ -38,6 +39,8 @@ import com.example.data.worker.WeeklyCleanupWorker
 import com.example.ui.screens.SmartSortOption
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -101,7 +104,8 @@ data class MainUiState(
     val monthlyStats: MonthlyCleanupStats = MonthlyCleanupStats(),
     val screenshotMinAgeDays: Int = ScanThresholds.DEFAULT_SCREENSHOT_MIN_AGE_DAYS,
     val heavyMediaMinMb: Int = ScanThresholds.DEFAULT_HEAVY_MEDIA_MIN_MB,
-    val blurSensitivity: BlurSensitivity = BlurSensitivity.BALANCED
+    val blurSensitivity: BlurSensitivity = BlurSensitivity.BALANCED,
+    val galleryRefreshKey: Int = 0
 )
 
 class MainViewModel(
@@ -115,6 +119,8 @@ class MainViewModel(
     private val cleanupDao = database.cleanupDao()
     private var pendingDeleteCallback: (() -> Unit)? = null
     private var scanRulesDirty = false
+    private var bgScanObserverJob: Job? = null
+    private var weeklyObserverJob: Job? = null
 
     init {
         observePreferences()
@@ -152,18 +158,20 @@ class MainViewModel(
     }
 
     fun unkeepMedia(context: Context, roomMediaId: Long) {
+        val appContext = context.applicationContext
         viewModelScope.launch {
             cleanupDao.deleteKeptMedia(roomMediaId)
-            _uiState.update { it.copy(userNotification = context.getString(R.string.msg_photo_restored_to_queue)) }
-            scan(context)
+            _uiState.update { it.copy(userNotification = appContext.getString(R.string.msg_photo_restored_to_queue)) }
+            scan(appContext)
         }
     }
 
     fun clearAllKeptMedia(context: Context) {
+        val appContext = context.applicationContext
         viewModelScope.launch {
             cleanupDao.clearKeptMedia()
-            _uiState.update { it.copy(userNotification = context.getString(R.string.msg_all_kept_restored)) }
-            scan(context)
+            _uiState.update { it.copy(userNotification = appContext.getString(R.string.msg_all_kept_restored)) }
+            scan(appContext)
         }
     }
 
@@ -267,25 +275,48 @@ class MainViewModel(
         onComplete: () -> Unit = {}
     ) {
         if (itemsToDelete.isEmpty()) return
+        val appContext = context.applicationContext
 
         viewModelScope.launch {
+            val (existingItems, missingItems) = withContext(Dispatchers.IO) {
+                itemsToDelete.partition { uriStillExists(appContext, it.uri) }
+            }
+
+            if (missingItems.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    cleanupDao.deletePendingTrashByKeys(missingItems.map { it.uniqueKey })
+                }
+            }
+
+            if (existingItems.isEmpty()) {
+                _uiState.update { state ->
+                    state.copy(
+                        showTrashSheet = false,
+                        userNotification = appContext.getString(R.string.msg_no_items_deleted)
+                    )
+                }
+                scan(appContext)
+                onComplete()
+                return@launch
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 try {
-                    val uris = itemsToDelete.map { it.uri }
-                    val pendingIntent = MediaStore.createDeleteRequest(context.contentResolver, uris)
+                    val uris = existingItems.map { it.uri }
+                    val pendingIntent = MediaStore.createDeleteRequest(appContext.contentResolver, uris)
                     pendingDeleteCallback = onComplete
                     _uiState.update { state ->
                         state.copy(
                             pendingDeleteIntentSender = pendingIntent.intentSender,
-                            pendingDeleteItems = itemsToDelete
+                            pendingDeleteItems = existingItems
                         )
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
-                    performDirectDeletion(context, itemsToDelete, onComplete)
+                    performDirectDeletion(appContext, existingItems, onComplete)
                 }
             } else {
-                performDirectDeletion(context, itemsToDelete, onComplete)
+                performDirectDeletion(appContext, existingItems, onComplete)
             }
         }
     }
@@ -341,87 +372,146 @@ class MainViewModel(
         return hasImages || hasVideos || hasPartial
     }
 
+    fun onAppResumed(context: Context) {
+        val appContext = context.applicationContext
+        val prev = _uiState.value
+        val prevAccess = Triple(prev.hasImagesPermission, prev.hasVideosPermission, prev.hasPartialMediaAccess)
+        val hasAnyAccess = checkPermissions(appContext)
+        val next = _uiState.value
+        val nextAccess = Triple(next.hasImagesPermission, next.hasVideosPermission, next.hasPartialMediaAccess)
+        checkPowerSavingMode(appContext)
+        if (prevAccess != nextAccess) {
+            _uiState.update { it.copy(galleryRefreshKey = it.galleryRefreshKey + 1) }
+            if (hasAnyAccess) {
+                scan(appContext)
+            }
+        }
+    }
+
     fun scan(context: Context) {
         if (_uiState.value.isScanning) return
+        val appContext = context.applicationContext
         viewModelScope.launch {
             _uiState.update { it.copy(isScanning = true, scanProgress = 0.05f) }
-            val repository = MediaScannerRepository(context, cleanupDao)
-            val stateSnapshot = _uiState.value
-            val thresholds = ScanThresholds(
-                screenshotMinAgeDays = stateSnapshot.screenshotMinAgeDays,
-                heavyMediaMinMb = stateSnapshot.heavyMediaMinMb,
-                blurSensitivity = stateSnapshot.blurSensitivity
-            )
-
-            val summaries = repository.scanMedia(thresholds = thresholds) { progress ->
-                _uiState.update { it.copy(scanProgress = progress) }
-            }
-
-            val taggedCount = cleanupDao.getAllTaggedMedia().size
-
-            _uiState.update {
-                it.copy(
-                    isScanning = false,
-                    scanProgress = 1.0f,
-                    categories = summaries,
-                    taggedMediaCount = taggedCount
+            try {
+                val repository = MediaScannerRepository(appContext, cleanupDao)
+                val stateSnapshot = _uiState.value
+                val thresholds = ScanThresholds(
+                    screenshotMinAgeDays = stateSnapshot.screenshotMinAgeDays,
+                    heavyMediaMinMb = stateSnapshot.heavyMediaMinMb,
+                    blurSensitivity = stateSnapshot.blurSensitivity
                 )
+
+                val summaries = repository.scanMedia(thresholds = thresholds) { progress ->
+                    _uiState.update { it.copy(scanProgress = progress) }
+                }
+
+                val taggedCount = cleanupDao.getAllTaggedMedia().size
+
+                _uiState.update { state ->
+                    val shouldRefreshActiveQueue = state.activeCategory != null && state.activeIndex >= state.activeQueue.size
+                    val updatedQueue = if (shouldRefreshActiveQueue) {
+                        val pendingKeys = state.pendingTrash.map { it.uniqueKey }.toSet()
+                        val rawItems = summaries.firstOrNull { it.category == state.activeCategory }
+                            ?.items
+                            ?.filter { !pendingKeys.contains(it.uniqueKey) }
+                            ?: emptyList()
+                        sortQueue(rawItems, state.activeSortOption)
+                    } else {
+                        state.activeQueue
+                    }
+                    state.copy(
+                        isScanning = false,
+                        scanProgress = 1.0f,
+                        categories = summaries,
+                        taggedMediaCount = taggedCount,
+                        galleryRefreshKey = state.galleryRefreshKey + 1,
+                        activeQueue = updatedQueue,
+                        activeIndex = if (shouldRefreshActiveQueue) 0 else state.activeIndex,
+                        swipeHistory = if (shouldRefreshActiveQueue) emptyList() else state.swipeHistory
+                    )
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            } finally {
+                _uiState.update { it.copy(isScanning = false) }
             }
         }
     }
 
     fun triggerBackgroundScan(context: Context) {
+        val appContext = context.applicationContext
         _uiState.update {
             it.copy(
                 isBackgroundWorkerRunning = true,
-                bgWorkerMessage = context.getString(R.string.msg_bg_scan_initiated)
+                bgWorkerMessage = appContext.getString(R.string.msg_bg_scan_initiated)
             )
         }
 
         val workRequest = androidx.work.OneTimeWorkRequestBuilder<MediaScanWorker>().build()
-        val workManager = androidx.work.WorkManager.getInstance(context)
+        val workManager = androidx.work.WorkManager.getInstance(appContext)
         workManager.enqueueUniqueWork(
             MediaScanWorker.WORK_NAME,
             androidx.work.ExistingWorkPolicy.REPLACE,
             workRequest
         )
 
-        viewModelScope.launch {
+        bgScanObserverJob?.cancel()
+        bgScanObserverJob = viewModelScope.launch {
             workManager.getWorkInfoByIdFlow(workRequest.id).collect { workInfo ->
                 if (workInfo != null) {
                     when (workInfo.state) {
                         androidx.work.WorkInfo.State.SUCCEEDED -> {
-                            val dups = workInfo.outputData.getInt(MediaScanWorker.KEY_DUPLICATES_COUNT, 0)
-                            val screenshots = workInfo.outputData.getInt(MediaScanWorker.KEY_SCREENSHOTS_COUNT, 0)
-                            val total = workInfo.outputData.getInt(MediaScanWorker.KEY_TOTAL_TAGGED, 0)
-                            val taggedCount = cleanupDao.getAllTaggedMedia().size
-                            _uiState.update {
-                                it.copy(
-                                    isBackgroundWorkerRunning = false,
-                                    taggedMediaCount = taggedCount,
-                                    bgWorkerMessage = context.getString(R.string.msg_bg_scan_tagged_summary, dups, screenshots),
-                                    userNotification = context.getString(R.string.msg_bg_scan_complete, total)
-                                )
+                            val paused = workInfo.outputData.getBoolean("power_saving_paused", false)
+                            if (paused) {
+                                val pausedMsg = appContext.getString(R.string.power_saving_notif_body)
+                                _uiState.update {
+                                    it.copy(
+                                        isBackgroundWorkerRunning = false,
+                                        isPowerSavingMode = true,
+                                        bgWorkerMessage = pausedMsg,
+                                        userNotification = pausedMsg
+                                    )
+                                }
+                            } else {
+                                val dups = workInfo.outputData.getInt(MediaScanWorker.KEY_DUPLICATES_COUNT, 0)
+                                val screenshots = workInfo.outputData.getInt(MediaScanWorker.KEY_SCREENSHOTS_COUNT, 0)
+                                val total = workInfo.outputData.getInt(MediaScanWorker.KEY_TOTAL_TAGGED, 0)
+                                val taggedCount = cleanupDao.getAllTaggedMedia().size
+                                _uiState.update {
+                                    it.copy(
+                                        isBackgroundWorkerRunning = false,
+                                        taggedMediaCount = taggedCount,
+                                        bgWorkerMessage = appContext.getString(R.string.msg_bg_scan_tagged_summary, dups, screenshots),
+                                        userNotification = appContext.getString(R.string.msg_bg_scan_complete, total)
+                                    )
+                                }
+                                scan(appContext)
                             }
-                            scan(context)
                         }
                         androidx.work.WorkInfo.State.FAILED -> {
                             _uiState.update {
                                 it.copy(
                                     isBackgroundWorkerRunning = false,
-                                    bgWorkerMessage = context.getString(R.string.msg_bg_scan_failed)
+                                    bgWorkerMessage = appContext.getString(R.string.msg_bg_scan_failed)
                                 )
                             }
+                        }
+                        androidx.work.WorkInfo.State.CANCELLED -> {
+                            _uiState.update { it.copy(isBackgroundWorkerRunning = false) }
                         }
                         androidx.work.WorkInfo.State.RUNNING -> {
                             _uiState.update {
                                 it.copy(
                                     isBackgroundWorkerRunning = true,
-                                    bgWorkerMessage = context.getString(R.string.msg_bg_scan_running)
+                                    bgWorkerMessage = appContext.getString(R.string.msg_bg_scan_running)
                                 )
                             }
                         }
                         else -> {}
+                    }
+                    if (workInfo.state.isFinished) {
+                        cancel()
                     }
                 }
             }
@@ -444,11 +534,13 @@ class MainViewModel(
             preferencesRepository.setActiveSortOption(sortOption)
         }
         _uiState.update { state ->
-            val sorted = sortQueue(state.activeQueue, sortOption)
+            val remaining = state.activeQueue.drop(state.activeIndex)
+            val sorted = sortQueue(remaining, sortOption)
             state.copy(
                 activeSortOption = sortOption,
                 activeQueue = sorted,
-                activeIndex = 0
+                activeIndex = 0,
+                swipeHistory = emptyList()
             )
         }
     }
@@ -461,18 +553,7 @@ class MainViewModel(
         val now = System.currentTimeMillis()
         val lastClean = _uiState.value.lastCleanupDateMillis
         val currentStreak = _uiState.value.cleanupStreakDays
-
-        val newStreak: Int
-        if (lastClean == 0L) {
-            newStreak = 1
-        } else {
-            val diffHours = (now - lastClean) / (1000 * 60 * 60)
-            newStreak = when {
-                diffHours < 24 -> currentStreak.coerceAtLeast(1)
-                diffHours < 48 -> currentStreak + 1
-                else -> 1
-            }
-        }
+        val newStreak = calculateUpdatedStreak(currentStreak, lastClean, now)
 
         _uiState.update { it.copy(cleanupStreakDays = newStreak, lastCleanupDateMillis = now) }
         viewModelScope.launch {
@@ -521,18 +602,25 @@ class MainViewModel(
     }
 
     fun swipeLeft(item: MediaItem) {
+        var didAdvance = false
         val trashedItem = item.copy(trashedAtMillis = System.currentTimeMillis(), isPendingTrash = true)
-        viewModelScope.launch {
-            cleanupDao.upsertPendingTrashItem(trashedItem.toPendingTrashEntity())
-        }
-        val history = _uiState.value.swipeHistory + SwipeAction.Trashed(trashedItem)
 
         _uiState.update { state ->
+            val current = state.activeQueue.getOrNull(state.activeIndex)
+            if (current == null || current.uniqueKey != item.uniqueKey) {
+                return@update state
+            }
+            didAdvance = true
             state.copy(
                 activeIndex = state.activeIndex + 1,
-                swipeHistory = history,
+                swipeHistory = state.swipeHistory + SwipeAction.Trashed(trashedItem),
                 lastTrashedItem = trashedItem
             )
+        }
+        if (didAdvance) {
+            viewModelScope.launch {
+                cleanupDao.upsertPendingTrashItem(trashedItem.toPendingTrashEntity())
+            }
         }
     }
 
@@ -548,6 +636,7 @@ class MainViewModel(
         context: Context,
         targetCategories: List<MediaCategory> = listOf(MediaCategory.OLD_SCREENSHOTS, MediaCategory.BLURRY_PHOTOS)
     ) {
+        val appContext = context.applicationContext
         val now = System.currentTimeMillis()
         val existingKeys = _uiState.value.pendingTrash.map { it.uniqueKey }.toSet()
         val newItems = _uiState.value.categories
@@ -567,23 +656,30 @@ class MainViewModel(
                 state.copy(
                     showBulkCleanDialog = false,
                     showTrashSheet = true,
-                    userNotification = context.getString(R.string.msg_added_to_trash_queue, newItems.size)
+                    userNotification = appContext.getString(R.string.msg_added_to_trash_queue, newItems.size)
                 )
             }
         }
     }
 
     fun swipeRight(item: MediaItem) {
-        viewModelScope.launch {
-            cleanupDao.insertKeptMedia(KeptMediaEntity(item.roomMediaId, System.currentTimeMillis()))
-        }
-        val history = _uiState.value.swipeHistory + SwipeAction.Kept(item)
+        var didAdvance = false
 
         _uiState.update { state ->
+            val current = state.activeQueue.getOrNull(state.activeIndex)
+            if (current == null || current.uniqueKey != item.uniqueKey) {
+                return@update state
+            }
+            didAdvance = true
             state.copy(
                 activeIndex = state.activeIndex + 1,
-                swipeHistory = history
+                swipeHistory = state.swipeHistory + SwipeAction.Kept(item)
             )
+        }
+        if (didAdvance) {
+            viewModelScope.launch {
+                cleanupDao.insertKeptMedia(KeptMediaEntity(item.roomMediaId, System.currentTimeMillis()))
+            }
         }
     }
 
@@ -626,14 +722,16 @@ class MainViewModel(
         items: List<MediaItem>,
         onComplete: () -> Unit = {}
     ) {
+        val appContext = context.applicationContext
         var freedBytes = 0L
         val records = mutableListOf<CleanupRecordEntity>()
         val deletedKeys = mutableListOf<String>()
+        var updatedTotalItemsCleaned = _uiState.value.stats.totalItemsCleaned
 
         withContext(Dispatchers.IO) {
             for (item in items) {
                 try {
-                    val deleted = context.contentResolver.delete(item.uri, null, null)
+                    val deleted = appContext.contentResolver.delete(item.uri, null, null)
                     if (deleted > 0) {
                         freedBytes += item.sizeBytes
                         deletedKeys.add(item.uniqueKey)
@@ -653,10 +751,11 @@ class MainViewModel(
 
             if (records.isNotEmpty()) {
                 val currentStats = cleanupDao.getUserStats() ?: UserStatsEntity()
+                updatedTotalItemsCleaned = currentStats.totalItemsCleaned + records.size
                 val newStats = UserStatsEntity(
                     id = 1,
                     totalBytesFreed = currentStats.totalBytesFreed + freedBytes,
-                    totalItemsCleaned = currentStats.totalItemsCleaned + records.size,
+                    totalItemsCleaned = updatedTotalItemsCleaned,
                     lastCleanupMillis = System.currentTimeMillis()
                 )
                 cleanupDao.insertCleanupRecords(records)
@@ -669,9 +768,9 @@ class MainViewModel(
             state.copy(
                 showTrashSheet = false,
                 userNotification = if (records.isNotEmpty()) {
-                    context.getString(R.string.msg_cleaned_items_simple, records.size)
+                    appContext.getString(R.string.msg_cleaned_items_simple, records.size)
                 } else {
-                    context.getString(R.string.msg_no_items_deleted)
+                    appContext.getString(R.string.msg_no_items_deleted)
                 },
                 activeCategory = if (records.isNotEmpty()) null else state.activeCategory,
                 activeQueue = if (records.isNotEmpty()) emptyList() else state.activeQueue,
@@ -682,19 +781,28 @@ class MainViewModel(
         }
         if (records.isNotEmpty()) {
             updateStreak()
-            checkForRatingMilestone()
+            checkForRatingMilestone(updatedTotalItemsCleaned)
         }
-        scan(context)
+        scan(appContext)
         onComplete()
     }
 
-    fun onDeleteRequestCompleted(context: Context, requestedItems: List<MediaItem>) {
+    fun consumePendingDeleteIntentSender() {
+        _uiState.update { it.copy(pendingDeleteIntentSender = null) }
+    }
+
+    fun onDeleteRequestCompleted(
+        context: Context,
+        requestedItems: List<MediaItem> = _uiState.value.pendingDeleteItems
+    ) {
+        val appContext = context.applicationContext
+        val itemsToCheck = requestedItems.ifEmpty { _uiState.value.pendingDeleteItems }
         val callback = pendingDeleteCallback
         pendingDeleteCallback = null
 
         viewModelScope.launch {
             val actuallyDeleted = withContext(Dispatchers.IO) {
-                requestedItems.filter { !uriStillExists(context, it.uri) }
+                itemsToCheck.filter { !uriStillExists(appContext, it.uri) }
             }
 
             var freedBytes = 0L
@@ -714,26 +822,30 @@ class MainViewModel(
             }
 
             val didDelete = records.isNotEmpty()
+            var updatedTotalItemsCleaned = _uiState.value.stats.totalItemsCleaned
             if (didDelete) {
-                val currentStats = cleanupDao.getUserStats() ?: UserStatsEntity()
-                val newStats = UserStatsEntity(
-                    id = 1,
-                    totalBytesFreed = currentStats.totalBytesFreed + freedBytes,
-                    totalItemsCleaned = currentStats.totalItemsCleaned + actuallyDeleted.size,
-                    lastCleanupMillis = System.currentTimeMillis()
-                )
-                cleanupDao.insertCleanupRecords(records)
-                cleanupDao.insertOrUpdateUserStats(newStats)
-                cleanupDao.deletePendingTrashByKeys(deletedKeys)
+                withContext(Dispatchers.IO) {
+                    val currentStats = cleanupDao.getUserStats() ?: UserStatsEntity()
+                    updatedTotalItemsCleaned = currentStats.totalItemsCleaned + actuallyDeleted.size
+                    val newStats = UserStatsEntity(
+                        id = 1,
+                        totalBytesFreed = currentStats.totalBytesFreed + freedBytes,
+                        totalItemsCleaned = updatedTotalItemsCleaned,
+                        lastCleanupMillis = System.currentTimeMillis()
+                    )
+                    cleanupDao.insertCleanupRecords(records)
+                    cleanupDao.insertOrUpdateUserStats(newStats)
+                    cleanupDao.deletePendingTrashByKeys(deletedKeys)
+                }
                 updateStreak()
                 FirebaseManager.logStorageCleaned(freedBytes, "batch_media")
             }
 
             val freedFormatted = formatStorageBytes(freedBytes)
             val msg = if (didDelete) {
-                context.getString(R.string.msg_cleaned_items_with_size, actuallyDeleted.size, freedFormatted)
+                appContext.getString(R.string.msg_cleaned_items_with_size, actuallyDeleted.size, freedFormatted)
             } else {
-                context.getString(R.string.msg_no_items_deleted)
+                appContext.getString(R.string.msg_no_items_deleted)
             }
 
             _uiState.update { state ->
@@ -750,9 +862,9 @@ class MainViewModel(
                 )
             }
 
-            scan(context)
+            scan(appContext)
             if (didDelete) {
-                checkForRatingMilestone()
+                checkForRatingMilestone(updatedTotalItemsCleaned)
             }
             callback?.invoke()
         }
@@ -760,6 +872,7 @@ class MainViewModel(
 
     fun recordExternalPhotoDeletions(context: Context, deletedItems: List<CleanedMediaSummary>) {
         if (deletedItems.isEmpty()) return
+        val appContext = context.applicationContext
         viewModelScope.launch {
             val now = System.currentTimeMillis()
             val freedBytes = deletedItems.sumOf { it.sizeBytes }
@@ -771,17 +884,23 @@ class MainViewModel(
                     cleanedAtMillis = now
                 )
             }
+            val deletedKeys = deletedItems.map {
+                if (it.roomMediaId < 0L) "v:${-it.roomMediaId}" else "i:${it.roomMediaId}"
+            }
 
+            var updatedTotalItemsCleaned = _uiState.value.stats.totalItemsCleaned
             withContext(Dispatchers.IO) {
                 val currentStats = cleanupDao.getUserStats() ?: UserStatsEntity()
+                updatedTotalItemsCleaned = currentStats.totalItemsCleaned + records.size
                 val newStats = UserStatsEntity(
                     id = 1,
                     totalBytesFreed = currentStats.totalBytesFreed + freedBytes,
-                    totalItemsCleaned = currentStats.totalItemsCleaned + records.size,
+                    totalItemsCleaned = updatedTotalItemsCleaned,
                     lastCleanupMillis = now
                 )
                 cleanupDao.insertCleanupRecords(records)
                 cleanupDao.insertOrUpdateUserStats(newStats)
+                cleanupDao.deletePendingTrashByKeys(deletedKeys)
             }
 
             updateStreak()
@@ -790,15 +909,16 @@ class MainViewModel(
             val freedFormatted = formatStorageBytes(freedBytes)
             _uiState.update { state ->
                 state.copy(
-                    userNotification = context.getString(R.string.msg_cleaned_items_with_size, records.size, freedFormatted),
+                    userNotification = appContext.getString(R.string.msg_cleaned_items_with_size, records.size, freedFormatted),
                     lastCleanupCount = records.size,
                     lastCleanupBytes = freedBytes,
-                    showCleanupCompleteDialog = true
+                    showCleanupCompleteDialog = true,
+                    galleryRefreshKey = state.galleryRefreshKey + 1
                 )
             }
 
-            scan(context)
-            checkForRatingMilestone()
+            scan(appContext)
+            checkForRatingMilestone(updatedTotalItemsCleaned)
         }
     }
 
@@ -947,6 +1067,7 @@ class MainViewModel(
     }
 
     fun onUserRatedApp(context: Context, stars: Int) {
+        val appContext = context.applicationContext
         viewModelScope.launch {
             preferencesRepository.setHasUserRatedApp(true)
         }
@@ -954,15 +1075,15 @@ class MainViewModel(
             it.copy(
                 hasUserRatedApp = true,
                 showRateDialog = false,
-                userNotification = context.getString(R.string.msg_thank_you_rating)
+                userNotification = appContext.getString(R.string.msg_thank_you_rating)
             )
         }
         FirebaseManager.logAppRated(stars)
     }
 
-    fun checkForRatingMilestone() {
+    fun checkForRatingMilestone(totalItemsCleaned: Int = _uiState.value.stats.totalItemsCleaned) {
         val currentState = _uiState.value
-        if (!currentState.hasUserRatedApp && currentState.stats.totalItemsCleaned >= 10) {
+        if (!currentState.hasUserRatedApp && totalItemsCleaned >= 10) {
             _uiState.update { it.copy(showRateDialog = true) }
         }
     }
@@ -986,35 +1107,51 @@ class MainViewModel(
     }
 
     fun triggerWeeklyWorkerNow(context: Context) {
+        val appContext = context.applicationContext
         val oneTimeRequest = androidx.work.OneTimeWorkRequestBuilder<WeeklyCleanupWorker>().build()
-        val workManager = androidx.work.WorkManager.getInstance(context)
+        val workManager = androidx.work.WorkManager.getInstance(appContext)
         workManager.enqueueUniqueWork(
             "WeeklyCleanupTestWork",
             androidx.work.ExistingWorkPolicy.REPLACE,
             oneTimeRequest
         )
 
-        _uiState.update { it.copy(weeklyWorkerMessage = context.getString(R.string.msg_weekly_enqueued)) }
+        _uiState.update { it.copy(weeklyWorkerMessage = appContext.getString(R.string.msg_weekly_enqueued)) }
 
-        viewModelScope.launch {
+        weeklyObserverJob?.cancel()
+        weeklyObserverJob = viewModelScope.launch {
             workManager.getWorkInfoByIdFlow(oneTimeRequest.id).collect { workInfo ->
-                if (workInfo != null && workInfo.state == androidx.work.WorkInfo.State.SUCCEEDED) {
-                    val itemsFound = workInfo.outputData.getInt(WeeklyCleanupWorker.KEY_ITEMS_FOUND, 0)
-                    val notified = workInfo.outputData.getBoolean(WeeklyCleanupWorker.KEY_NOTIFIED, false)
-                    val threshold = workInfo.outputData.getInt(
-                        WeeklyCleanupWorker.KEY_THRESHOLD_USED,
-                        _uiState.value.weeklyNotifyThreshold
-                    )
-                    val detail = when {
-                        notified -> context.getString(R.string.msg_weekly_notified, itemsFound, threshold)
-                        itemsFound >= threshold -> context.getString(R.string.msg_weekly_perm_disabled, itemsFound)
-                        else -> context.getString(R.string.msg_weekly_below_threshold, itemsFound, threshold)
+                if (workInfo != null) {
+                    when (workInfo.state) {
+                        androidx.work.WorkInfo.State.SUCCEEDED -> {
+                            val itemsFound = workInfo.outputData.getInt(WeeklyCleanupWorker.KEY_ITEMS_FOUND, 0)
+                            val notified = workInfo.outputData.getBoolean(WeeklyCleanupWorker.KEY_NOTIFIED, false)
+                            val threshold = workInfo.outputData.getInt(
+                                WeeklyCleanupWorker.KEY_THRESHOLD_USED,
+                                _uiState.value.weeklyNotifyThreshold
+                            )
+                            val detail = when {
+                                notified -> appContext.getString(R.string.msg_weekly_notified, itemsFound)
+                                itemsFound >= threshold -> appContext.getString(R.string.msg_weekly_perm_disabled, itemsFound)
+                                else -> appContext.getString(R.string.msg_weekly_below_threshold, itemsFound, threshold)
+                            }
+                            _uiState.update {
+                                it.copy(
+                                    weeklyWorkerMessage = detail,
+                                    userNotification = appContext.getString(R.string.msg_weekly_complete, itemsFound)
+                                )
+                            }
+                        }
+                        androidx.work.WorkInfo.State.FAILED,
+                        androidx.work.WorkInfo.State.CANCELLED -> {
+                            _uiState.update {
+                                it.copy(weeklyWorkerMessage = appContext.getString(R.string.msg_bg_scan_failed))
+                            }
+                        }
+                        else -> {}
                     }
-                    _uiState.update {
-                        it.copy(
-                            weeklyWorkerMessage = detail,
-                            userNotification = context.getString(R.string.msg_weekly_complete, itemsFound)
-                        )
+                    if (workInfo.state.isFinished) {
+                        cancel()
                     }
                 }
             }
@@ -1023,30 +1160,33 @@ class MainViewModel(
 
     /**
      * Checks items based on when they were TRASHED (trashedAtMillis), not when taken.
-     * On API 30+, surfaces them cleanly via the system delete prompt sheet rather than failing silently.
+     * Queries Room directly so cold-start races never skip expired items.
      */
     fun checkAndExecute30DayAutoPurge(context: Context) {
         if (!_uiState.value.isAutoPurgeEnabled) return
+        val appContext = context.applicationContext
 
-        val thirtyDaysAgo = System.currentTimeMillis() - THIRTY_DAYS_MILLIS
-        val expiredTrashItems = _uiState.value.pendingTrash.filter {
-            it.trashedAtMillis > 0L && it.trashedAtMillis < thirtyDaysAgo
-        }
-
-        if (expiredTrashItems.isEmpty()) return
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            _uiState.update {
-                it.copy(
-                    expiredTrashCount = expiredTrashItems.size,
-                    userNotification = context.getString(R.string.msg_expired_trash_confirm, expiredTrashItems.size)
-                )
+        viewModelScope.launch {
+            val expiredTrashItems = withContext(Dispatchers.IO) {
+                val thirtyDaysAgo = System.currentTimeMillis() - THIRTY_DAYS_MILLIS
+                cleanupDao.getPendingTrash()
+                    .map { it.toMediaItem() }
+                    .filter { it.trashedAtMillis > 0L && it.trashedAtMillis < thirtyDaysAgo }
             }
-        } else {
-            viewModelScope.launch {
-                performDirectDeletion(context, expiredTrashItems)
+
+            if (expiredTrashItems.isEmpty()) return@launch
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 _uiState.update {
-                    it.copy(userNotification = context.getString(R.string.msg_auto_purged_expired, expiredTrashItems.size))
+                    it.copy(
+                        expiredTrashCount = expiredTrashItems.size,
+                        userNotification = appContext.getString(R.string.msg_expired_trash_confirm, expiredTrashItems.size)
+                    )
+                }
+            } else {
+                performDirectDeletion(appContext, expiredTrashItems)
+                _uiState.update {
+                    it.copy(userNotification = appContext.getString(R.string.msg_auto_purged_expired, expiredTrashItems.size))
                 }
             }
         }

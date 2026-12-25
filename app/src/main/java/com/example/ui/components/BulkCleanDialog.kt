@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.R
+import com.example.data.model.formatStorageBytes
 
 @Composable
 fun BulkCleanDialog(
@@ -52,8 +53,7 @@ fun BulkCleanDialog(
     val totalCount = screenshotsCount + blurryCount
     val totalBytes = screenshotsSize + blurrySize
     val formattedTotalSize = remember(totalBytes) {
-        val mb = totalBytes / (1024f * 1024f)
-        if (mb >= 1024) String.format("%.2f GB", mb / 1024f) else String.format("%.1f MB", mb)
+        formatStorageBytes(totalBytes)
     }
 
     Dialog(onDismissRequest = onDismiss) {

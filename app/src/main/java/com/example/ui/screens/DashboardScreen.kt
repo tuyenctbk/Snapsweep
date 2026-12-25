@@ -57,6 +57,7 @@ import com.example.data.model.CleanedMediaSummary
 import com.example.data.model.MediaCategory
 import com.example.data.model.MediaItem
 import com.example.data.model.StorageStats
+import com.example.data.model.formatStorageBytes
 import com.example.ui.components.CategoryCard
 import com.example.ui.components.GalleryPermissionCard
 import com.example.ui.components.PhotoGallery
@@ -91,6 +92,7 @@ fun DashboardScreen(
     bgWorkerMessage: String? = null,
     showBulkCleanDialog: Boolean = false,
     cleanupStreakDays: Int = 0,
+    galleryRefreshKey: Int = 0,
     onRunBackgroundWorker: () -> Unit = {},
     onRequestPermission: () -> Unit = {},
     onRefreshScan: () -> Unit,
@@ -120,8 +122,17 @@ fun DashboardScreen(
     val duplicatesSummary = categories.firstOrNull { it.category == MediaCategory.SIMILAR_BURSTS }
     val heavySummary = categories.firstOrNull { it.category == MediaCategory.HEAVY_MEDIA }
 
-    val bulkCleanItemCount = (screenshotsSummary?.count ?: 0) + (blurrySummary?.count ?: 0)
-    val bulkCleanBytes = (screenshotsSummary?.totalSizeBytes ?: 0L) + (blurrySummary?.totalSizeBytes ?: 0L)
+    val pendingKeys = remember(pendingTrash) { pendingTrash.map { it.uniqueKey }.toSet() }
+    val unqueuedScreenshots = remember(screenshotsSummary, pendingKeys) {
+        screenshotsSummary?.items?.filter { !pendingKeys.contains(it.uniqueKey) } ?: emptyList()
+    }
+    val unqueuedBlurry = remember(blurrySummary, pendingKeys) {
+        blurrySummary?.items?.filter { !pendingKeys.contains(it.uniqueKey) } ?: emptyList()
+    }
+    val unqueuedScreenshotsBytes = remember(unqueuedScreenshots) { unqueuedScreenshots.sumOf { it.sizeBytes } }
+    val unqueuedBlurryBytes = remember(unqueuedBlurry) { unqueuedBlurry.sumOf { it.sizeBytes } }
+
+    val bulkCleanItemCount = unqueuedScreenshots.size + unqueuedBlurry.size
 
     val onThisDaySummary = categories.firstOrNull { it.category == MediaCategory.ON_THIS_DAY }
     val standardCategories = categories.filter { it.category != MediaCategory.ON_THIS_DAY }
@@ -399,7 +410,7 @@ fun DashboardScreen(
                         ) {
                             PhotoGallery(
                                 columnsCount = 4,
-                                refreshTrigger = stats.totalItemsCleaned,
+                                refreshTrigger = galleryRefreshKey + stats.totalItemsCleaned,
                                 onPhotosDeleted = onGalleryPhotosDeleted
                             )
                         }
@@ -557,7 +568,7 @@ fun DashboardScreen(
                         ) {
                             PhotoGallery(
                                 columnsCount = 3,
-                                refreshTrigger = stats.totalItemsCleaned,
+                                refreshTrigger = galleryRefreshKey + stats.totalItemsCleaned,
                                 onPhotosDeleted = onGalleryPhotosDeleted
                             )
                         }
@@ -579,10 +590,10 @@ fun DashboardScreen(
         // Render Bulk Clean Confirmation Dialog if triggered
         if (showBulkCleanDialog) {
             BulkCleanDialog(
-                screenshotsCount = screenshotsSummary?.count ?: 0,
-                screenshotsSize = screenshotsSummary?.totalSizeBytes ?: 0L,
-                blurryCount = blurrySummary?.count ?: 0,
-                blurrySize = blurrySummary?.totalSizeBytes ?: 0L,
+                screenshotsCount = unqueuedScreenshots.size,
+                screenshotsSize = unqueuedScreenshotsBytes,
+                blurryCount = unqueuedBlurry.size,
+                blurrySize = unqueuedBlurryBytes,
                 onConfirmBulkClean = onConfirmBulkClean,
                 onDismiss = onDismissBulkCleanDialog
             )
@@ -996,11 +1007,6 @@ fun ScanResultsSummaryCard(
 @Composable
 private fun rememberFormattedBytes(bytes: Long): String {
     return androidx.compose.runtime.remember(bytes) {
-        val mb = bytes / (1024f * 1024f)
-        if (mb >= 1024) {
-            String.format("%.2f GB", mb / 1024f)
-        } else {
-            String.format("%.1f MB", mb)
-        }
+        formatStorageBytes(bytes)
     }
 }

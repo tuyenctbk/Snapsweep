@@ -67,12 +67,7 @@ fun MonthlyReportDialog(
     val context = LocalContext.current
     val currentMonthYear = SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(Date())
 
-    val rankTitle = when {
-        stats.totalBytesFreed > 5L * 1024 * 1024 * 1024 -> stringResource(R.string.rank_storage_master)
-        stats.totalBytesFreed > 1L * 1024 * 1024 * 1024 -> stringResource(R.string.rank_storage_hero)
-        stats.totalBytesFreed > 250L * 1024 * 1024 -> stringResource(R.string.rank_space_cadet)
-        else -> stringResource(R.string.rank_storage_starter)
-    }
+    val rankTitle = stringResource(stats.rankTitleResId)
 
     Dialog(
         onDismissRequest = onDismiss,

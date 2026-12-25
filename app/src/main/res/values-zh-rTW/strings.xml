@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">隱私與安全</string>
-    <string name="privacy_info_subtitle">100% 本機掃描</string>
+    <string name="privacy_info_subtitle" formatted="false">100% 本機掃描</string>
     <string name="privacy_on_device_title">零雲端上傳</string>
     <string name="privacy_on_device_desc">所有掃描與清理皆在手機本機執行，照片絕不會離開裝置。</string>
     <string name="privacy_files_scanned_title">僅限本機檔案</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">省電保護</string>
-    <string name="power_saving_desc">電量低於 20% 時暫停背景掃描</string>
-    <string name="power_saving_status_active">已暫停（電量低於 20%）</string>
+    <string name="power_saving_desc" formatted="false">電量低於 20% 時暫停背景掃描</string>
+    <string name="power_saving_status_active" formatted="false">已暫停（電量低於 20%）</string>
     <string name="power_saving_status_normal">運作中（電量正常）</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">數秒內找出模糊照片、舊截圖、重複連拍和大影片。</string>
     <string name="onboarding_badge_1">極速相簿清理</string>
 
-    <string name="onboarding_title_2">100% 私密離線</string>
+    <string name="onboarding_title_2" formatted="false">100% 私密離線</string>
     <string name="onboarding_sub_2">照片始終留在手機內，所有功能完全離線運作。</string>
     <string name="onboarding_badge_2">零雲端上傳</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">指南</string>
     <string name="reset_btn">重設</string>
     <string name="rate_app_btn">評分</string>
-    <string name="privacy_seal_title">100% 本機掃描</string>
+    <string name="privacy_seal_title" formatted="false">100% 本機掃描</string>
     <string name="privacy_seal_desc">照片不離開裝置。點擊查看詳情。</string>
     <string name="info_btn">詳情</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">發現 %1$d 張重複與 %2$d 張截圖</string>
     <string name="media_scan_notif_clean">掃描完成，未發現多餘檔案。</string>
     <string name="power_saving_notif_title">SnapSweep 省電模式</string>
-    <string name="power_saving_notif_body">電量低於 20%，掃描已暫停</string>
+    <string name="power_saving_notif_body" formatted="false">電量低於 20%，掃描已暫停</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">重新掃描</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">已準備掃描照片與影片</string>
     <string name="perm_card_partial_title">正在掃描已選照片</string>
     <string name="perm_card_required_title">允許存取照片與影片</string>
-    <string name="perm_card_offline_badge">100% 離線</string>
+    <string name="perm_card_offline_badge" formatted="false">100% 離線</string>
     <string name="perm_card_granted_desc">已開啟完整存取權限，全部檢測於本機執行。</string>
     <string name="perm_card_partial_desc">正在掃描已選照片。點擊「管理照片」可新增更多。</string>
     <string name="perm_card_required_desc">允許存取即可找出重複、模糊照片與舊截圖，全程離線。</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">已清理 %1$d • %2$s</string>
     <string name="header_scanning_mediastore">正在掃描照片…</string>
     <string name="header_analyzing_metadata">正在檢查重複與雜項</string>
-    <string name="header_privacy_strip">100% 離線 • 私密 • 無廣告</string>
+    <string name="header_privacy_strip" formatted="false">100% 離線 • 私密 • 無廣告</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">全部清理完成！</string>

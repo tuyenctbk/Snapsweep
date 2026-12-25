@@ -30,7 +30,7 @@
 
     <!-- Privacy Info -->
     <string name="privacy_info_title">Privacy e sicurezza</string>
-    <string name="privacy_info_subtitle">Scansione 100% sul dispositivo</string>
+    <string name="privacy_info_subtitle" formatted="false">Scansione 100% sul dispositivo</string>
     <string name="privacy_on_device_title">Zero caricamenti cloud</string>
     <string name="privacy_on_device_desc">Scansione e pulizia avvengono sul telefono. Le foto non escono mai dal dispositivo.</string>
     <string name="privacy_files_scanned_title">Solo file locali</string>
@@ -42,8 +42,8 @@
 
     <!-- Power Saving Mode -->
     <string name="power_saving_title">Risparmio batteria</string>
-    <string name="power_saving_desc">Pausa scansioni sotto il 20% di batteria</string>
-    <string name="power_saving_status_active">In pausa (batteria &lt; 20%)</string>
+    <string name="power_saving_desc" formatted="false">Pausa scansioni sotto il 20% di batteria</string>
+    <string name="power_saving_status_active" formatted="false">In pausa (batteria &lt; 20%)</string>
     <string name="power_saving_status_normal">Attivo (batteria normale)</string>
 
     <!-- Onboarding Screen -->
@@ -51,7 +51,7 @@
     <string name="onboarding_sub_1">Trova foto sfocate, vecchi screenshot, duplicati e video pesanti in pochi secondi.</string>
     <string name="onboarding_badge_1">PULIZIA RAPIDA</string>
 
-    <string name="onboarding_title_2">100% privato e offline</string>
+    <string name="onboarding_title_2" formatted="false">100% privato e offline</string>
     <string name="onboarding_sub_2">Le tue foto restano sul telefono. Tutto funziona offline senza caricamenti.</string>
     <string name="onboarding_badge_2">ZERO CLOUD</string>
 
@@ -236,7 +236,7 @@
     <string name="guide_btn">Guida</string>
     <string name="reset_btn">Ripristina</string>
     <string name="rate_app_btn">Valuta</string>
-    <string name="privacy_seal_title">Scansione 100% sul dispositivo</string>
+    <string name="privacy_seal_title" formatted="false">Scansione 100% sul dispositivo</string>
     <string name="privacy_seal_desc">Le foto restano sul telefono. Tocca per dettagli.</string>
     <string name="info_btn">INFO</string>
 
@@ -286,7 +286,7 @@
     <string name="media_scan_notif_found">%1$d duplicati e %2$d screenshot trovati</string>
     <string name="media_scan_notif_clean">Scansione completata. Tutto pulito.</string>
     <string name="power_saving_notif_title">Risparmio batteria SnapSweep</string>
-    <string name="power_saving_notif_body">In pausa con batteria sotto il 20%</string>
+    <string name="power_saving_notif_body" formatted="false">In pausa con batteria sotto il 20%</string>
 
     <!-- Dashboard Compact Cards & Scan Summary -->
     <string name="refresh_scan_desc">Aggiorna</string>
@@ -334,7 +334,7 @@
     <string name="perm_card_granted_title">Pronto per la scansione</string>
     <string name="perm_card_partial_title">Scansione foto scelte</string>
     <string name="perm_card_required_title">Consenti foto e video</string>
-    <string name="perm_card_offline_badge">100% OFFLINE</string>
+    <string name="perm_card_offline_badge" formatted="false">100% OFFLINE</string>
     <string name="perm_card_granted_desc">Accesso completo attivo. Tutto avviene sul telefono.</string>
     <string name="perm_card_partial_desc">Scansione delle foto scelte. Tocca Gestisci per aggiungerne altre.</string>
     <string name="perm_card_required_desc">Consenti accesso per trovare duplicati, foto sfocate e screenshot. Tutto offline.</string>
@@ -401,7 +401,7 @@
     <string name="header_items_cleaned_target">%1$d puliti • %2$s</string>
     <string name="header_scanning_mediastore">Scansione foto…</string>
     <string name="header_analyzing_metadata">Ricerca duplicati e file inutili</string>
-    <string name="header_privacy_strip">100% Offline • Privato • Senza pubblicità</string>
+    <string name="header_privacy_strip" formatted="false">100% Offline • Privato • Senza pubblicità</string>
 
     <!-- Swipe Card Stack -->
     <string name="card_all_clean_title">TUTTO PULITO!</string>

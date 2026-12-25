@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -352,29 +353,31 @@ private fun VideoPreviewPlayer(
             }
         }
     } else {
-        AndroidView(
-            modifier = modifier.testTag("fullscreen_video_player"),
-            factory = { ctx ->
-                VideoView(ctx).apply {
-                    val controller = MediaController(ctx).also { mc ->
-                        mc.setAnchorView(this)
+        key(item.uniqueKey) {
+            AndroidView(
+                modifier = modifier.testTag("fullscreen_video_player"),
+                factory = { ctx ->
+                    VideoView(ctx).apply {
+                        val controller = MediaController(ctx).also { mc ->
+                            mc.setAnchorView(this)
+                        }
+                        setMediaController(controller)
+                        setVideoURI(item.uri)
+                        setOnPreparedListener { mp ->
+                            mp.isLooping = true
+                            start()
+                        }
+                        setOnErrorListener { _, _, _ ->
+                            onError()
+                            true
+                        }
+                        videoViewRef = this
                     }
-                    setMediaController(controller)
-                    setVideoURI(item.uri)
-                    setOnPreparedListener { mp ->
-                        mp.isLooping = true
-                        start()
-                    }
-                    setOnErrorListener { _, _, _ ->
-                        onError()
-                        true
-                    }
-                    videoViewRef = this
+                },
+                update = { view ->
+                    videoViewRef = view
                 }
-            },
-            update = { view ->
-                videoViewRef = view
-            }
-        )
+            )
+        }
     }
 }
