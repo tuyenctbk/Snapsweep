@@ -15,4 +15,21 @@
 .cxx
 local.properties
 .env
-debug.keystore
+
+# Keystores, certificates & signing secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.bks
+*.pem
+*.key
+keystore.properties
+signing.properties
+
+# Release / build bundles
+*.aab
+*.apk
+
+# Editor settings
+.vscode/
