@@ -25,8 +25,8 @@ android {
     applicationId = "com.soloprono.snapsweep"
     minSdk = 24
     targetSdk = 36
-    versionCode = 6
-    versionName = "1.6"
+    versionCode = 7
+    versionName = "1.7"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -80,6 +80,8 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+    implementation(libs.play.review)
+    implementation(libs.play.review.ktx)
     implementation(libs.play.app.update)
     implementation(libs.play.app.update.ktx)
   implementation(platform(libs.androidx.compose.bom))
